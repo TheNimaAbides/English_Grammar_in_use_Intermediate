@@ -18,8 +18,9 @@ body.en-ui{font-family:var(--font-en);direction:ltr}
 body.en-ui .sidebar{direction:rtl}
 svg{direction:ltr}
 .topbar{position:fixed;top:0;left:0;right:0;height:var(--topbar-height);background:var(--bg-secondary);border-bottom:1px solid var(--border-color);display:flex;align-items:center;padding:0 20px;gap:16px;z-index:100;box-shadow:var(--shadow-sm)}
-.topbar-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--accent-primary)}
-.topbar-brand .logo{width:36px;height:36px;background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
+.topbar-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--accent-primary);cursor:pointer}
+.topbar-brand:hover .logo{transform:scale(1.08)}
+.topbar-brand .logo{width:36px;height:36px;background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;transition:transform .2s}
 .topbar-nav{display:flex;align-items:center;gap:8px;flex:1;overflow-x:auto}
 .breadcrumb{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-secondary);white-space:nowrap}
 .breadcrumb-sep{color:var(--text-tertiary)}
@@ -62,7 +63,47 @@ body.en-ui .tree-unit .check{margin-right:0;margin-left:auto}
 body.en-ui .main{right:0;left:var(--sidebar-width)}
 .main::-webkit-scrollbar{width:8px}
 .main::-webkit-scrollbar-thumb{background:var(--border-color);border-radius:4px}
-.content-wrapper{max-width:900px;margin:0 auto}
+.content-wrapper{max-width:960px;margin:0 auto}
+/* ===== HOME ===== */
+.home-hero{background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));border-radius:var(--radius-lg);padding:32px;color:#fff;box-shadow:var(--shadow-lg);display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.home-hero-txt{flex:1;min-width:240px}
+.home-title{font-size:26px;font-weight:800;margin-bottom:8px}
+.home-sub{font-size:14px;opacity:.92;margin-bottom:16px;line-height:1.7}
+.home-continue{padding:12px 22px;background:#fff;color:var(--accent-primary);border:none;border-radius:var(--radius-md);font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;transition:all .2s;box-shadow:var(--shadow-md)}
+.home-continue:hover{transform:translateY(-3px) scale(1.03)}
+.home-ring-wrap{position:relative;width:150px;height:150px;flex-shrink:0}
+.hring{width:150px;height:150px}
+.hring-bg{fill:none;stroke:rgba(255,255,255,.25);stroke-width:10}
+.hring-fg{fill:none;stroke:#fff;stroke-width:10;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,255,255,.6))}
+.hring-comet{fill:#ffd54a;filter:drop-shadow(0 0 7px rgba(255,213,74,.95));animation:twinkle 1.7s ease-in-out infinite}
+.hring-comet2{fill:rgba(255,213,74,.5);filter:blur(1px)}
+.hring-txt{font-family:var(--font-en);font-size:24px;font-weight:800;fill:#fff;text-anchor:middle}
+.home-clock{width:100%;margin-top:4px;background:rgba(255,255,255,.16);border-radius:var(--radius-md);padding:10px 16px;text-align:center;font-family:var(--font-en);direction:ltr;font-size:14px;font-weight:600}
+.home-clock .verb{font-weight:800;text-decoration:underline wavy}
+.home-clock .tm{font-weight:800;font-size:16px}
+.home-sec{font-size:15px;font-weight:800;color:var(--text-primary);margin:22px 0 12px;display:flex;align-items:center;gap:8px}
+.home-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.home-cat{background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:14px;cursor:pointer;transition:all .2s;box-shadow:var(--shadow-sm)}
+.home-cat:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--accent-primary)}
+.home-cat h4{font-size:13px;font-weight:700;color:var(--text-primary);margin-bottom:8px;font-family:var(--font-en);direction:ltr;text-align:left}
+.home-cat .bar{height:6px;background:var(--bg-tertiary);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.home-cat .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent-primary),var(--accent-secondary));border-radius:3px;transition:width .5s}
+.home-cat .cnt{font-size:11px;color:var(--text-tertiary);font-family:var(--font-en);direction:ltr;text-align:left}
+.home-chips{display:flex;flex-wrap:wrap;gap:8px}
+.home-chip{padding:9px 16px;background:var(--bg-secondary);border:2px solid var(--border-color);border-radius:20px;cursor:pointer;font-family:var(--font-en);font-weight:800;font-size:13px;color:var(--text-secondary);transition:all .2s;direction:ltr}
+.home-chip:hover{border-color:var(--accent-primary);transform:translateY(-2px)}
+.home-chip.done{border-color:var(--accent-success);color:var(--accent-success)}
+.home-feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.home-feat{background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:18px;cursor:pointer;text-align:center;transition:all .2s;box-shadow:var(--shadow-sm)}
+.home-feat:hover{transform:translateY(-4px) scale(1.02);box-shadow:var(--shadow-lg);border-color:var(--accent-secondary)}
+.home-feat .em{font-size:38px;display:block;margin-bottom:8px}
+.home-feat h4{font-size:14px;font-weight:800;color:var(--text-primary);margin-bottom:4px}
+.home-feat p{font-size:11px;color:var(--text-tertiary)}
+.home-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.home-stat{background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:16px;text-align:center}
+.home-stat .n{font-size:26px;font-weight:800;color:var(--accent-primary);font-family:var(--font-en)}
+.home-stat .l{font-size:12px;color:var(--text-secondary);margin-top:4px}
+/* ===== LESSON ===== */
 .lesson-card{background:var(--bg-secondary);border-radius:var(--radius-lg);padding:32px;margin-bottom:24px;box-shadow:var(--shadow-md);border:1px solid var(--border-color)}
 .lesson-header{display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid var(--border-color)}
 .unit-badge{min-width:60px;height:60px;background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));border-radius:var(--radius-md);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:11px;line-height:1}
@@ -98,11 +139,12 @@ body.en-ui .example-list li::before{right:auto;left:0}
 .example-list .wrong{color:var(--accent-danger);font-style:italic;font-size:13px;font-family:var(--font-en);direction:ltr}
 .verb-groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
 .verb-group{background:var(--bg-tertiary);padding:12px;border-radius:var(--radius-md);font-family:var(--font-en);direction:ltr;text-align:left;font-size:13px;font-weight:600;color:var(--text-primary);line-height:1.8}
-.scene-3d-container{width:100%;height:360px;border-radius:var(--radius-md);overflow:hidden;margin:16px 0;position:relative;background:linear-gradient(180deg,#cfe8ff,#f8fafc);border:1px solid var(--border-color);cursor:grab}
+.scene-3d-container{width:100%;height:360px;border-radius:var(--radius-md);overflow:hidden;margin:16px 0;position:relative;background:linear-gradient(180deg,#cfe8ff,#f8fafc);border:1px solid var(--border-color);cursor:grab;touch-action:none}
 .scene-3d-container:active{cursor:grabbing}
 .scene-3d-container canvas{width:100%!important;height:100%!important;display:block}
 .scene-3d-overlay{position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,.65);color:#fff;padding:6px 12px;border-radius:20px;font-size:11px;pointer-events:none;direction:ltr}
 body.en-ui .scene-3d-overlay{right:auto;left:12px}
+.moz-tip{position:absolute;display:none;pointer-events:none;background:rgba(15,23,42,.88);color:#fde047;padding:4px 12px;border-radius:12px;font-family:var(--font-en);font-size:12px;font-weight:800;transform:translate(-50%,-135%);direction:ltr;z-index:5;box-shadow:0 0 14px rgba(253,224,71,.45);white-space:nowrap}
 .stage-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
 .stage-chip{padding:8px 14px;border:2px solid var(--border-color);background:var(--bg-tertiary);border-radius:20px;cursor:pointer;font-family:var(--font-en);font-weight:700;font-size:13px;color:var(--text-secondary);transition:all .2s;direction:ltr}
 .stage-chip:hover{border-color:var(--accent-primary);transform:translateY(-2px)}
@@ -113,12 +155,57 @@ body.en-ui .scene-3d-overlay{right:auto;left:12px}
 .stage-tools{display:flex;gap:8px;justify-content:center;margin-top:10px}
 .stage-tools button{padding:8px 16px;border:1px solid var(--border-color);background:var(--bg-secondary);border-radius:20px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;color:var(--text-secondary);transition:all .2s}
 .stage-tools button.on{background:var(--accent-success);color:#fff;border-color:var(--accent-success)}
-.exercise-card{background:var(--bg-secondary);border-radius:var(--radius-lg);padding:28px;margin-bottom:20px;box-shadow:var(--shadow-md);border:1px solid var(--border-color);border-top:4px solid var(--accent-secondary)}
-.exercise-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border-color)}
-.exercise-num{width:44px;height:44px;background:linear-gradient(135deg,var(--accent-secondary),var(--accent-primary));border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px}
-.exercise-title{flex:1}
-.exercise-title h3{font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:2px}
-.exercise-title p{font-size:13px;color:var(--text-secondary)}
+/* ===== ACCORDION ===== */
+.acc-tools{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin:0 0 14px}
+.acc-tools .lbl{font-size:13px;font-weight:700;color:var(--text-secondary);margin-left:auto}
+body.en-ui .acc-tools .lbl{margin-left:0;margin-right:auto}
+.acc-tools button{padding:6px 14px;border:1px solid var(--border-color);background:var(--bg-secondary);border-radius:14px;font-family:inherit;font-size:12px;font-weight:600;color:var(--text-secondary);cursor:pointer;transition:all .2s}
+.acc-tools button:hover{background:var(--accent-primary);color:#fff;border-color:var(--accent-primary)}
+.acc{background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:var(--radius-lg);margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow-md);transition:border-color .3s}
+.acc.done{border-color:var(--accent-success)}
+.acc-head{width:100%;display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--bg-secondary);cursor:pointer;transition:background .2s;user-select:none;outline:none}
+.acc-head:hover{background:var(--bg-tertiary)}
+.acc-head:focus-visible{box-shadow:0 0 0 3px rgba(59,130,246,.35) inset}
+.acc.done .acc-head{background:rgba(16,185,129,.07)}
+.acc-num{min-width:42px;height:32px;background:linear-gradient(135deg,var(--accent-secondary),var(--accent-primary));color:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;font-family:var(--font-en);flex-shrink:0}
+.acc.done .acc-num{background:linear-gradient(135deg,var(--accent-success),#059669)}
+.acc-title{flex:1;font-size:14px;font-weight:700;color:var(--text-primary)}
+.acc-track{position:relative;width:96px;height:6px;background:var(--border-color);border-radius:3px;direction:ltr;flex-shrink:0}
+.acc-comet{position:absolute;top:50%;left:0%;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff,#ffd54a 55%,#f59e0b);box-shadow:0 0 10px 3px rgba(255,213,74,.75),0 0 24px 8px rgba(255,213,74,.3);transform:translate(-50%,-50%);transition:left .5s cubic-bezier(.4,0,.2,1);animation:twinkle 1.7s ease-in-out infinite}
+.acc-comet::after{content:'';position:absolute;top:50%;right:55%;width:36px;height:4px;transform:translateY(-50%);background:linear-gradient(270deg,rgba(255,213,74,.85),rgba(255,213,74,0));border-radius:2px;filter:blur(1.2px);transition:opacity .3s}
+.acc-comet.start::after{opacity:0}
+.acc.done .acc-comet{background:radial-gradient(circle at 35% 32%,#fff,#6ee7b7 55%,#10b981);box-shadow:0 0 10px 3px rgba(16,185,129,.7),0 0 24px 8px rgba(16,185,129,.3)}
+.acc.done .acc-comet::after{background:linear-gradient(270deg,rgba(16,185,129,.85),rgba(16,185,129,0))}
+@keyframes twinkle{0%,100%{filter:brightness(1)}50%{filter:brightness(1.6)}}
+.acc-count{font-size:11px;font-weight:800;color:var(--text-tertiary);font-family:var(--font-en);min-width:36px;text-align:center;direction:ltr}
+.acc.done .acc-count{color:var(--accent-success)}
+.acc-reset{width:28px;height:28px;border-radius:50%;background:var(--bg-tertiary);border:1px solid var(--border-color);display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;transition:all .2s;flex-shrink:0}
+.acc-reset:hover{background:var(--accent-danger);border-color:var(--accent-danger);transform:rotate(180deg)}
+.acc-chev{transition:transform .35s;color:var(--text-tertiary);font-size:13px;flex-shrink:0}
+.acc.open .acc-chev{transform:rotate(180deg)}
+.acc-body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s ease,visibility .4s}
+.acc.open .acc-body{grid-template-rows:1fr;visibility:visible}
+.acc-inner{overflow:hidden}
+.acc-pad{padding:8px 22px 24px}
+.acc-desc{font-size:13px;color:var(--text-secondary);margin-bottom:14px}
+/* ===== tennis slider ===== */
+.tls-card{background:var(--bg-tertiary);border-radius:var(--radius-lg);padding:20px;margin:16px 0;border:1px solid var(--border-color)}
+.tls-clock{font-family:var(--font-en);font-size:36px;font-weight:800;text-align:center;color:var(--accent-primary);direction:ltr;text-shadow:0 0 20px rgba(59,130,246,.45)}
+.tls-court{width:100%;height:auto;display:block;margin:6px 0}
+.tls-ball{animation:ballmove 1.15s ease-in-out infinite;animation-play-state:paused}
+.tls-card.playing .tls-ball{animation-play-state:running}
+@keyframes ballmove{0%,100%{transform:translate(0,0)}50%{transform:translate(170px,-30px)}}
+.tls-swing{transform-box:fill-box;transform-origin:50% 85%;animation:swing 1.15s ease-in-out infinite;animation-play-state:paused}
+.tls-card.playing .tls-swing{animation-play-state:running}
+@keyframes swing{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(24deg)}}
+#tlsRange{width:100%;accent-color:var(--accent-primary);cursor:pointer}
+.tls-marks{position:relative;height:18px;margin-top:4px;direction:ltr}
+.tls-marks span{position:absolute;transform:translateX(-50%);font-size:11px;color:var(--text-tertiary);font-family:var(--font-en);white-space:nowrap}
+.tls-marks span::before{content:'';position:absolute;top:-6px;left:50%;width:2px;height:5px;background:var(--text-tertiary);transform:translateX(-50%)}
+.tls-sent{margin-top:12px;padding:12px;background:var(--bg-secondary);border-radius:var(--radius-md);text-align:center;font-family:var(--font-en);font-size:16px;font-weight:700;color:var(--text-primary);direction:ltr}
+.tls-sent b{color:var(--accent-primary);background:rgba(59,130,246,.12);padding:2px 6px;border-radius:6px}
+.tls-zone{text-align:center;font-size:12px;font-weight:700;margin-top:6px}
+/* ===== exercises ===== */
 .exercise-images{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
 .exercise-image{background:var(--bg-tertiary);border-radius:var(--radius-md);overflow:hidden;border:2px solid var(--border-color);aspect-ratio:4/3;position:relative}
 .exercise-image svg{width:100%;height:100%;display:block}
@@ -151,6 +238,8 @@ body.en-ui .answer-reveal{border-right:none;border-left:4px solid var(--accent-s
 .answer-reveal .ans-item{padding:6px 0;border-bottom:1px dashed var(--border-color);font-family:var(--font-en);direction:ltr;text-align:left}
 body.en-ui .answer-reveal .ans-item{text-align:right;direction:rtl}
 .answer-reveal .ans-num{color:var(--accent-primary);font-weight:700;margin-right:8px}
+.verb-bank2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;background:var(--bg-tertiary);border-radius:var(--radius-md);margin-bottom:14px}
+.vchip{padding:7px 14px;background:var(--bg-secondary);border:2px solid var(--border-color);border-radius:20px;font-family:var(--font-en);font-size:13px;font-weight:700;transition:all .15s;direction:ltr}
 .live-clock{background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));color:#fff;padding:20px;border-radius:var(--radius-lg);margin:20px 0;text-align:center;box-shadow:var(--shadow-lg)}
 .live-clock .time{font-size:32px;font-weight:800;font-family:var(--font-en);direction:ltr;margin-bottom:4px}
 .live-clock .date{font-size:14px;opacity:.9;margin-bottom:12px}
@@ -178,7 +267,7 @@ body.en-ui .toast{border-right:none;border-left:4px solid var(--accent-primary)}
 .nav-btn{padding:12px 24px;background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:var(--radius-md);font-family:inherit;font-size:14px;font-weight:600;color:var(--text-primary);cursor:pointer;transition:all .2s}
 .nav-btn:hover{background:var(--accent-primary);color:#fff;border-color:var(--accent-primary);transform:translateY(-2px)}
 .nav-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
-@media(max-width:900px){.sidebar{transform:translateX(100%)!important}body.en-ui .sidebar{transform:translateX(-100%)!important}.sidebar.open{transform:translateX(0)!important}.main{right:0!important;left:0!important;padding:20px}.exercise-images{grid-template-columns:repeat(2,1fr)}.verb-groups{grid-template-columns:1fr}}
+@media(max-width:900px){.sidebar{transform:translateX(100%)!important}body.en-ui .sidebar{transform:translateX(-100%)!important}.sidebar.open{transform:translateX(0)!important}.main{right:0!important;left:0!important;padding:20px}.exercise-images{grid-template-columns:repeat(2,1fr)}.verb-groups{grid-template-columns:1fr}.acc-track{display:none}.home-stats{grid-template-columns:1fr}}
 mark{background:rgba(245,158,11,.3);color:var(--text-primary);padding:2px 4px;border-radius:3px}
 .scroll-top{position:fixed;bottom:24px;left:24px;width:44px;height:44px;background:var(--accent-primary);color:#fff;border:none;border-radius:50%;cursor:pointer;box-shadow:var(--shadow-lg);display:none;align-items:center;justify-content:center;font-size:18px;z-index:50;transition:all .2s}
 body.en-ui .scroll-top{left:auto;right:24px}
@@ -224,11 +313,6 @@ body.en-ui .compare-fab{right:auto;left:24px}
 .drop-zone .placed{display:inline-block;margin:3px;padding:5px 10px;border-radius:14px;font-family:var(--font-en);font-size:12px;font-weight:700;direction:ltr}
 .placed.ok{background:rgba(16,185,129,.2);color:var(--accent-success)}
 .placed.bad{background:rgba(239,68,68,.2);color:var(--accent-danger)}
-.verb-bank2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;background:var(--bg-tertiary);border-radius:var(--radius-md)}
-.vchip{padding:7px 14px;background:var(--bg-secondary);border:2px solid var(--border-color);border-radius:20px;font-family:var(--font-en);font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;direction:ltr}
-.vchip:hover{transform:translateY(-2px);border-color:var(--accent-primary)}
-.vchip.sel{background:var(--accent-primary);color:#fff;border-color:var(--accent-primary)}
-.vchip.done{opacity:.35;pointer-events:none}
 .game-score{text-align:center;font-weight:800;font-size:15px;margin-top:10px;color:var(--accent-secondary)}
 .think-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
 .think-card{padding:16px;border:2px solid var(--border-color);border-radius:var(--radius-md);cursor:pointer;text-align:center;font-family:var(--font-en);direction:ltr;font-weight:700;transition:all .2s;background:var(--bg-tertiary)}
@@ -240,9 +324,10 @@ body.en-ui .compare-fab{right:auto;left:24px}
 <body>
 <div class="loading-screen" id="loadingScreen"><div class="loading-spinner"></div><div class="loading-text">در حال بارگذاری...</div></div>
 <div class="topbar">
-  <div class="topbar-brand"><div class="logo">📚</div><span id="brandText">گرامر انگلیسی</span></div>
+  <div class="topbar-brand" id="brandHome" title="خانه / Home"><div class="logo">📚</div><span id="brandText">گرامر انگلیسی</span></div>
   <div class="topbar-nav"><div class="breadcrumb" id="breadcrumb"></div></div>
   <div class="topbar-actions">
+    <button class="icon-btn" id="btnHome" title="خانه / Home (H)">🏠</button>
     <button class="icon-btn" id="btnMenu" title="منو">☰</button>
     <button class="icon-btn" id="btnTheme" title="تم">🌙</button>
     <button class="icon-btn" id="btnLang" title="زبان">EN</button>
@@ -372,17 +457,19 @@ const UNITS_DATA=[
 {id:145,title:"Phrasal verbs 9 · away/back",pages:290}]}];
 const APPENDICES=[{id:'A1',title:'Regular and irregular verbs'},{id:'A2',title:'Present and past tenses'},{id:'A3',title:'The future'},{id:'A4',title:'Modal verbs'},{id:'A5',title:'Short forms'},{id:'A6',title:'Spelling'},{id:'A7',title:'American English'}];
 
-const STATE={currentUnit:1,theme:'light',lang:'fa',progress:{},exerciseAnswers:{},expandedCategories:{},sidebarOpen:false};
-const STORAGE_KEY='eng_grammar_app_v4';
+const STATE={currentUnit:0,continueUnit:1,theme:'light',lang:'fa',progress:{},exerciseAnswers:{},expandedCategories:{},sidebarOpen:false};
+const STORAGE_KEY='eng_grammar_app_v8';
+const openAccs=new Set();
+function T(fa,en){return STATE.lang==='fa'?fa:en}
 function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(STATE))}catch(e){}}
 function loadState(){try{const d=localStorage.getItem(STORAGE_KEY);if(d)Object.assign(STATE,JSON.parse(d))}catch(e){}}
-function exportBackup(){const b=new Blob([JSON.stringify(STATE,null,2)],{type:'application/json'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='grammar_backup.json';a.click();URL.revokeObjectURL(u);showToast('پشتیبان دانلود شد','success')}
-function importBackup(f){const r=new FileReader();r.onload=e=>{try{Object.assign(STATE,JSON.parse(e.target.result));saveState();applyTheme();applyLang();applySidebarPos();renderSidebar();renderContent();updateStats();showToast('بازیابی شد','success')}catch(err){showToast('فایل نامعتبر','error')}};r.readAsText(f)}
-function resetProgress(){if(confirm('تمام پیشرفت پاک شود؟')){STATE.progress={};STATE.exerciseAnswers={};saveState();renderSidebar();renderContent();updateStats();showToast('بازنشانی شد','success')}}
+function exportBackup(){const b=new Blob([JSON.stringify(STATE,null,2)],{type:'application/json'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='grammar_backup.json';a.click();URL.revokeObjectURL(u);showToast(T('پشتیبان دانلود شد','Backup downloaded'),'success')}
+function importBackup(f){const r=new FileReader();r.onload=e=>{try{Object.assign(STATE,JSON.parse(e.target.result));saveState();applyTheme();applyLang();applySidebarPos();renderSidebar();renderContent();updateStats();showToast(T('بازیابی شد','Restored'),'success')}catch(err){showToast(T('فایل نامعتبر','Invalid file'),'error')}};r.readAsText(f)}
+function resetProgress(){if(confirm(T('تمام پیشرفت پاک شود؟','Clear all progress?'))){STATE.progress={};STATE.exerciseAnswers={};saveState();renderSidebar();renderContent();updateStats();showToast(T('بازنشانی شد','Reset done'),'success')}}
 function showToast(m,t='info'){const c=document.getElementById('toastContainer');const d=document.createElement('div');d.className='toast '+t;d.textContent=m;c.appendChild(d);setTimeout(()=>{d.style.opacity='0';setTimeout(()=>d.remove(),300)},3000)}
 function applyTheme(){document.documentElement.setAttribute('data-theme',STATE.theme);document.getElementById('btnTheme').textContent=STATE.theme==='dark'?'☀️':'🌙'}
 function cycleTheme(){const t=['light','dark','sepia'];STATE.theme=t[(t.indexOf(STATE.theme)+1)%3];applyTheme();saveState()}
-function applyLang(){document.body.classList.toggle('en-ui',STATE.lang==='en');document.getElementById('btnLang').textContent=STATE.lang==='fa'?'EN':'FA';document.getElementById('brandText').textContent=STATE.lang==='fa'?'گرامر انگلیسی':'English Grammar';document.getElementById('searchInput').placeholder=STATE.lang==='fa'?'جستجو در یونیت‌ها...':'Search units...';document.getElementById('btnPrev').textContent=STATE.lang==='fa'?'→ قبلی':'← Previous';document.getElementById('btnNext').textContent=STATE.lang==='fa'?'بعدی ←':'Next →';document.getElementById('compareFab').textContent=STATE.lang==='fa'?'📊 مقایسه زمان‌ها':'📊 Compare';applySidebarPos()}
+function applyLang(){document.body.classList.toggle('en-ui',STATE.lang==='en');document.getElementById('btnLang').textContent=STATE.lang==='fa'?'EN':'FA';document.getElementById('brandText').textContent=T('گرامر انگلیسی','English Grammar');document.getElementById('searchInput').placeholder=T('جستجو در یونیت‌ها...','Search units...');document.getElementById('btnPrev').textContent=T('→ قبلی','← Previous');document.getElementById('btnNext').textContent=T('بعدی ←','Next →');document.getElementById('compareFab').textContent=T('📊 مقایسه زمان‌ها','📊 Compare');applySidebarPos()}
 function toggleLang(){STATE.lang=STATE.lang==='fa'?'en':'fa';applyLang();renderSidebar();renderContent();saveState()}
 function findUnit(id){for(const c of UNITS_DATA){const u=c.units.find(x=>x.id===id);if(u)return{unit:u,category:c.category}}return null}
 function getAllUnits(){const l=[];UNITS_DATA.forEach(c=>c.units.forEach(u=>l.push(u)));return l}
@@ -392,6 +479,8 @@ function applySidebarPos(){const sb=document.getElementById('sidebar'),mn=docume
  else{sb.style.transform=STATE.lang==='fa'?'translateX(100%)':'translateX(-100%)';mn.style.right='0';mn.style.left='0'}}
 function toggleSidebar(){STATE.sidebarOpen=!STATE.sidebarOpen;if(window.innerWidth<=900)document.getElementById('sidebar').classList.toggle('open',STATE.sidebarOpen);else applySidebarPos();saveState()}
 window.addEventListener('resize',applySidebarPos);
+function goHome(){STATE.currentUnit=0;saveState();renderSidebar();renderContent();document.getElementById('main').scrollTop=0}
+function gotoUnit(id){STATE.currentUnit=id;STATE.continueUnit=id;saveState();renderSidebar();renderContent();document.getElementById('main').scrollTop=0}
 function renderSidebar(filter=''){const c=document.getElementById('sidebarContent');c.innerHTML='';const fl=filter.toLowerCase();
  UNITS_DATA.forEach(cat=>{const units=cat.units.filter(u=>!fl||u.title.toLowerCase().includes(fl)||String(u.id).includes(fl));
   if(fl&&units.length===0)return;
@@ -405,7 +494,7 @@ function renderSidebar(filter=''){const c=document.getElementById('sidebarConten
   const ul=document.createElement('div');ul.className='tree-units';
   units.forEach(u=>{const it=document.createElement('div');it.className='tree-unit'+(u.id===STATE.currentUnit?' active':'');
    it.innerHTML=`<span class="unit-num">${u.id}</span><span style="flex:1">${u.title}</span>${STATE.progress[u.id]?'<span class="check">✓</span>':''}`;
-   it.onclick=()=>{STATE.currentUnit=u.id;saveState();renderSidebar(filter);renderContent();if(window.innerWidth<=900){document.getElementById('sidebar').classList.remove('open');STATE.sidebarOpen=false}document.getElementById('main').scrollTop=0};
+   it.onclick=()=>{gotoUnit(u.id);if(window.innerWidth<=900){document.getElementById('sidebar').classList.remove('open');STATE.sidebarOpen=false}};
    ul.appendChild(it)});
   cd.appendChild(ul);c.appendChild(cd)});
  if(!fl){const ad=document.createElement('div');ad.className='tree-category collapsed';ad.style.cssText='margin-top:16px;padding-top:12px;border-top:1px solid var(--border-color)';
@@ -415,16 +504,20 @@ function renderSidebar(filter=''){const c=document.getElementById('sidebarConten
   APPENDICES.forEach(a=>{const i=document.createElement('div');i.className='tree-appendix';i.innerHTML=`<span style="min-width:32px;font-weight:700;color:var(--accent-secondary)">${a.id}</span><span>${a.title}</span>`;al.appendChild(i)});
   ad.appendChild(al);c.appendChild(ad)}}
 function updateStats(){const total=getAllUnits().length;const done=getAllUnits().filter(u=>STATE.progress[u.id]).length;const p=Math.round(done/total*100);
- document.getElementById('statCompleted').textContent=done;document.getElementById('statTotal').textContent=total;document.getElementById('statPercent').textContent=p;document.getElementById('progressBar').style.width=p+'%'}
-function updateBreadcrumb(){const i=findUnit(STATE.currentUnit);if(!i)return;
- document.getElementById('breadcrumb').innerHTML=`<span>${i.category}</span><span class="breadcrumb-sep">›</span><span style="color:var(--accent-primary);font-weight:600">Unit ${i.unit.id}</span><span class="breadcrumb-sep">›</span><span style="color:var(--text-primary)">${i.unit.title}</span>`}
+ document.getElementById('statCompleted').textContent=done;document.getElementById('statTotal').textContent=total;document.getElementById('statPercent').textContent=p;document.getElementById('progressBar').style.width=p+'%';return p}
+function updateBreadcrumb(){const bc=document.getElementById('breadcrumb');
+ if(STATE.currentUnit===0){bc.innerHTML=`<span style="color:var(--accent-primary);font-weight:700">🏠 ${T('خانه','Home')}</span>`;return}
+ const i=findUnit(STATE.currentUnit);if(!i)return;
+ bc.innerHTML=`<span style="cursor:pointer" onclick="goHome()">🏠</span><span class="breadcrumb-sep">›</span><span>${i.category}</span><span class="breadcrumb-sep">›</span><span style="color:var(--accent-primary);font-weight:600">Unit ${i.unit.id}</span>`}
 
-/* ===== SVG ===== */
+/* ===== SVG (FIX: mozart plaques resized, numbers centered inside) ===== */
 const SVG={
 sarah_car:`<svg viewBox="0 0 420 240"><defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient></defs><rect width="420" height="150" fill="url(#sky1)"/><rect y="150" width="420" height="90" fill="#475569"/><line x1="0" y1="200" x2="420" y2="200" stroke="#fbbf24" stroke-width="4" stroke-dasharray="24,18"/><path d="M70 175 L70 150 L95 122 L150 108 L235 108 L300 122 L330 150 L330 175 Z" fill="#dc2626" stroke="#991b1b" stroke-width="2"/><path d="M140 135 L150 114 L228 114 L242 135 Z" fill="#7dd3fc" opacity=".85"/><circle cx="188" cy="122" r="11" fill="#fcd34d"/><path d="M177 121 Q177 110 188 110 Q199 110 199 121 L199 116 Q199 106 188 106 Q177 106 177 116 Z" fill="#78350f"/><rect x="176" y="130" width="24" height="6" rx="3" fill="#3b82f6"/><circle cx="184" cy="121" r="1.4" fill="#000"/><circle cx="192" cy="121" r="1.4" fill="#000"/><circle cx="252" cy="140" r="8" fill="none" stroke="#1e293b" stroke-width="2.5"/><rect x="322" y="140" width="10" height="8" rx="2" fill="#fde047"/><circle cx="115" cy="175" r="21" fill="#1e293b"/><circle cx="115" cy="175" r="9" fill="#94a3b8"/><circle cx="285" cy="175" r="21" fill="#1e293b"/><circle cx="285" cy="175" r="9" fill="#94a3b8"/><line x1="30" y1="140" x2="62" y2="140" stroke="#94a3b8" stroke-width="2.5" opacity=".7"/><line x1="20" y1="158" x2="58" y2="158" stroke="#94a3b8" stroke-width="2.5" opacity=".7"/></svg>`,
 steve_phone:`<svg viewBox="0 0 320 260"><defs><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef9c3"/><stop offset="1" stop-color="#fde68a"/></linearGradient></defs><rect width="320" height="260" rx="10" fill="url(#bg2)"/><path d="M110 260 L110 190 Q110 165 140 160 L180 160 Q210 165 210 190 L210 260 Z" fill="#3b82f6"/><path d="M155 165 L165 165 L169 215 L160 226 L151 215 Z" fill="#dc2626"/><circle cx="160" cy="125" r="32" fill="#fcd34d"/><path d="M128 118 Q128 93 160 93 Q192 93 192 118 L192 108 Q192 88 160 88 Q128 88 128 108 Z" fill="#451a03"/><circle cx="149" cy="123" r="2.6" fill="#000"/><circle cx="171" cy="123" r="2.6" fill="#000"/><path d="M151 135 Q160 142 169 135" stroke="#000" stroke-width="2" fill="none"/><path d="M112 195 Q95 175 102 148" stroke="#fcd34d" stroke-width="12" fill="none" stroke-linecap="round"/><rect x="92" y="112" width="20" height="34" rx="4" fill="#1e293b"/><rect x="95" y="116" width="14" height="22" rx="2" fill="#60a5fa"/><path d="M196 40 L300 40 Q310 40 310 50 L310 100 Q310 110 300 110 L225 110 L205 128 L212 110 L196 110 Q186 110 186 100 L186 50 Q186 40 196 40 Z" fill="#fff" stroke="#3b82f6" stroke-width="2.5"/><text x="196" y="60" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#0f172a">I'm reading a really</text><text x="196" y="78" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#0f172a">good book at the</text><text x="196" y="96" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#0f172a">moment.</text></svg>`,
 alex_bed:`<svg viewBox="0 0 320 220"><rect width="320" height="220" rx="10" fill="#ede9fe"/><rect x="30" y="60" width="20" height="130" rx="4" fill="#7c3aed"/><rect x="40" y="120" width="240" height="60" rx="8" fill="#a78bfa"/><rect x="40" y="95" width="90" height="40" rx="10" fill="#f5f3ff"/><circle cx="95" cy="105" r="18" fill="#fcd34d"/><path d="M78 102 Q78 86 95 86 Q112 86 112 102 L112 96 Q112 82 95 82 Q78 82 78 96 Z" fill="#1e293b"/><circle cx="89" cy="104" r="1.6" fill="#000"/><circle cx="101" cy="104" r="1.6" fill="#000"/><path d="M90 112 Q95 115 100 112" stroke="#000" stroke-width="1.4" fill="none"/><text x="118" y="92" font-size="14" fill="#7c3aed" font-weight="700">z</text><text x="128" y="80" font-size="11" fill="#7c3aed" font-weight="700">z</text><path d="M120 120 L280 120 L280 165 Q280 175 268 175 L120 175 Z" fill="#22d3ee"/><rect x="270" y="50" width="14" height="140" rx="4" fill="#7c3aed"/><rect x="238" y="40" width="34" height="26" rx="4" fill="#fbbf24"/><rect x="252" y="66" width="6" height="20" fill="#92400e"/><text x="55" y="205" font-family="Inter" font-size="12" font-weight="700" fill="#5b21b6">Alex is in bed asleep. He is not driving.</text></svg>`,
 keys_svg:`<svg viewBox="0 0 300 160"><rect width="300" height="160" rx="10" fill="#fef3c7"/><circle cx="80" cy="60" r="22" fill="#fcd34d"/><path d="M58 56 Q58 36 80 36 Q102 36 102 56 L102 48 Q102 32 80 32 Q58 32 58 48 Z" fill="#78350f"/><circle cx="73" cy="58" r="2" fill="#000"/><circle cx="87" cy="58" r="2" fill="#000"/><path d="M74 68 Q80 64 86 68" stroke="#000" stroke-width="1.6" fill="none"/><path d="M58 85 L58 150 L102 150 L102 85 Q102 78 80 78 Q58 78 58 85 Z" fill="#0ea5e9"/><path d="M102 95 Q120 90 128 100" stroke="#fcd34d" stroke-width="8" fill="none" stroke-linecap="round"/><rect x="120" y="110" width="60" height="34" rx="6" fill="#be185d"/><text x="200" y="60" font-family="Inter" font-size="13" font-weight="700" fill="#b45309">I've lost my keys</text><text x="200" y="78" font-family="Inter" font-size="13" font-weight="700" fill="#b45309">again!</text><text x="205" y="120" font-size="22">🔑</text></svg>`,
+mozart_bust:`<svg viewBox="0 0 260 200"><defs><linearGradient id="mz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef3c7"/><stop offset="1" stop-color="#fde68a"/></linearGradient></defs><rect width="260" height="200" rx="10" fill="url(#mz)"/><rect x="105" y="150" width="50" height="26" rx="4" fill="#b45309"/><path d="M95 150 L165 150 L158 120 L102 120 Z" fill="#d97706"/><circle cx="130" cy="85" r="34" fill="#fcd34d"/><path d="M96 82 Q96 46 130 46 Q164 46 164 82 L164 74 Q164 40 130 40 Q96 40 96 74 Z" fill="#f8fafc"/><circle cx="100" cy="88" r="9" fill="#f8fafc"/><circle cx="160" cy="88" r="9" fill="#f8fafc"/><circle cx="120" cy="84" r="2.4" fill="#000"/><circle cx="140" cy="84" r="2.4" fill="#000"/><path d="M122 98 Q130 104 138 98" stroke="#000" stroke-width="1.6" fill="none"/><rect x="20" y="58" width="82" height="22" rx="4" fill="#b45309"/><text x="61" y="73" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#fef3c7">W.A. Mozart</text><rect x="166" y="58" width="76" height="22" rx="4" fill="#b45309"/><text x="204" y="73" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#fef3c7">1756-1791</text></svg>`,
+laura_day:`<svg viewBox="0 0 300 170"><rect width="300" height="170" rx="10" fill="#e0f2fe"/><circle cx="70" cy="70" r="26" fill="#fcd34d"/><path d="M44 66 Q44 40 70 40 Q96 40 96 66 L96 56 Q96 34 70 34 Q44 34 44 56 Z" fill="#78350f"/><circle cx="62" cy="68" r="2.2" fill="#000"/><circle cx="78" cy="68" r="2.2" fill="#000"/><path d="M63 80 Q70 86 77 80" stroke="#000" stroke-width="1.6" fill="none"/><path d="M46 98 L46 160 L94 160 L94 98 Q94 90 70 90 Q46 90 46 98 Z" fill="#0ea5e9"/><path d="M110 40 L280 40 Q290 40 290 50 L290 120 Q290 130 280 130 L140 130 L120 146 L126 130 L110 130 Q100 130 100 120 L100 50 Q100 40 110 40 Z" fill="#fff" stroke="#0ea5e9" stroke-width="2"/><text x="112" y="60" font-family="Inter" font-size="10" font-weight="600" fill="#0f172a">I usually get up at 7 o'clock...</text><text x="112" y="76" font-family="Inter" font-size="10" font-weight="600" fill="#0f172a">I start work at 8.45.</text><text x="112" y="92" font-family="Inter" font-size="10" font-weight="600" fill="#0f172a">I finish work at 5 o'clock.</text><text x="112" y="108" font-family="Inter" font-size="10" font-weight="600" fill="#0f172a">I usually cook a meal.</text><text x="112" y="122" font-family="Inter" font-size="9" font-style="italic" fill="#64748b">...but YESTERDAY?</text></svg>`,
 ex1_1:`<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#dbeafe"/><circle cx="100" cy="60" r="25" fill="#fcd34d"/><path d="M75 60 Q75 35 100 35 Q125 35 125 60 L125 50 Q125 30 100 30 Q75 30 75 50 Z" fill="#78350f"/><circle cx="92" cy="58" r="2" fill="#000"/><circle cx="108" cy="58" r="2" fill="#000"/><path d="M95 68 Q100 72 105 68" stroke="#000" stroke-width="1.5" fill="none"/><path d="M70 90 L70 140 L130 140 L130 90 Q130 80 100 80 Q70 80 70 90 Z" fill="#ec4899"/><rect x="110" y="75" width="35" height="25" rx="3" fill="#1e293b"/><circle cx="127" cy="87" r="8" fill="#475569"/><circle cx="127" cy="87" r="4" fill="#0f172a"/><circle cx="115" cy="100" r="6" fill="#fcd34d"/><circle cx="140" cy="100" r="6" fill="#fcd34d"/></svg>`,
 ex1_2:`<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#fef3c7"/><circle cx="100" cy="50" r="20" fill="#fcd34d"/><path d="M80 50 Q80 30 100 30 Q120 30 120 50 L120 42 Q120 25 100 25 Q80 25 80 42 Z" fill="#451a03"/><circle cx="93" cy="48" r="2" fill="#000"/><circle cx="107" cy="48" r="2" fill="#000"/><path d="M95 56 Q100 59 105 56" stroke="#000" stroke-width="1.5" fill="none"/><path d="M75 75 L75 110 L125 110 L125 75 Q125 68 100 68 Q75 68 75 75 Z" fill="#3b82f6"/><path d="M85 110 L85 140 L100 140 L100 110 Z" fill="#1e3a8a"/><path d="M100 110 L100 140 L115 140 L115 110 Z" fill="#1e3a8a"/><ellipse cx="92" cy="142" rx="12" ry="6" fill="#78350f"/><ellipse cx="108" cy="142" rx="12" ry="6" fill="#78350f"/><circle cx="95" cy="130" r="5" fill="#fcd34d"/><circle cx="105" cy="130" r="5" fill="#fcd34d"/><path d="M90 138 Q100 132 110 138" stroke="#fff" stroke-width="2" fill="none"/></svg>`,
 ex1_3:`<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#e0f2fe"/><rect y="100" width="200" height="50" fill="#475569"/><rect x="70" y="100" width="15" height="50" fill="#fff"/><rect x="95" y="100" width="15" height="50" fill="#fff"/><rect x="120" y="100" width="15" height="50" fill="#fff"/><circle cx="100" cy="70" r="12" fill="#fcd34d"/><path d="M88 70 Q88 58 100 58 Q112 58 112 70 L112 64 Q112 55 100 55 Q88 55 88 64 Z" fill="#1e293b"/><path d="M92 85 L92 110 L108 110 L108 85 Q108 80 100 80 Q92 80 92 85 Z" fill="#dc2626"/><path d="M95 110 L93 125 M105 110 L107 125" stroke="#1e3a8a" stroke-width="4"/><path d="M92 90 L85 100 M108 90 L115 100" stroke="#fcd34d" stroke-width="3"/></svg>`,
@@ -432,7 +525,7 @@ ex1_4:`<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#fce7f3"/
 ex1_5:`<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#dcfce7"/><rect x="90" y="80" width="20" height="70" fill="#78350f"/><circle cx="100" cy="60" r="45" fill="#16a34a"/><circle cx="80" cy="70" r="25" fill="#15803d"/><circle cx="120" cy="70" r="25" fill="#15803d"/><circle cx="140" cy="95" r="12" fill="#fcd34d"/><path d="M128 95 Q128 83 140 83 Q152 83 152 95 L152 90 Q152 80 140 80 Q128 80 128 90 Z" fill="#78350f"/><circle cx="136" cy="94" r="1.5" fill="#000"/><circle cx="144" cy="94" r="1.5" fill="#000"/><path d="M125 110 L125 140 L155 140 L155 110 Q155 105 140 105 Q125 105 125 110 Z" fill="#ec4899"/><path d="M125 115 Q115 110 110 100" stroke="#fcd34d" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
 ex1_6:`<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#fef3c7"/><circle cx="70" cy="55" r="18" fill="#fcd34d"/><path d="M52 55 Q52 37 70 37 Q88 37 88 55 L88 48 Q88 33 70 33 Q52 33 52 48 Z" fill="#451a03"/><circle cx="64" cy="53" r="2" fill="#000"/><circle cx="76" cy="53" r="2" fill="#000"/><path d="M65 62 Q70 66 75 62" stroke="#000" stroke-width="1.5" fill="none"/><path d="M50 78 L50 140 L90 140 L90 78 Q90 72 70 72 Q50 72 50 78 Z" fill="#3b82f6"/><path d="M90 85 Q105 75 100 55" stroke="#fcd34d" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="100" cy="52" r="6" fill="#fcd34d"/><circle cx="140" cy="60" r="18" fill="#fcd34d"/><path d="M122 60 Q122 42 140 42 Q158 42 158 60 L158 53 Q158 38 140 38 Q122 38 122 53 Z" fill="#1e293b"/><circle cx="134" cy="58" r="2" fill="#000"/><circle cx="146" cy="58" r="2" fill="#000"/><path d="M135 67 Q140 71 145 67" stroke="#000" stroke-width="1.5" fill="none"/><path d="M120 83 L120 140 L160 140 L160 83 Q160 77 140 77 Q120 77 120 83 Z" fill="#10b981"/><path d="M120 90 Q105 80 110 60" stroke="#fcd34d" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="110" cy="57" r="6" fill="#fcd34d"/></svg>`};
 
-/* ===== 3D STAGE: pure "view of the actor" (no wall, no window) ===== */
+/* ===== 3D core ===== */
 const MODES=[
 {id:'reading',emoji:'📖',en:"I am <span class='v'>reading</span> a book right now.",fa:'من همین الان دارم کتاب می‌خوانم.'},
 {id:'cooking',emoji:'🍳',en:"She is <span class='v'>cooking</span> dinner.",fa:'او دارد شام می‌پزد.'},
@@ -440,14 +533,12 @@ const MODES=[
 {id:'drinking',emoji:'☕',en:"I am <span class='v'>drinking</span> coffee.",fa:'من دارم قهوه می‌نوشم.'},
 {id:'writing',emoji:'✍️',en:"She is <span class='v'>writing</span> a letter.",fa:'او دارد نامه می‌نویسد.'},
 {id:'music',emoji:'🎧',en:"He is <span class='v'>listening</span> to music.",fa:'او دارد به موسیقی گوش می‌دهد.'}];
-let stage=null;
-function initStage(container){
- if(!window.THREE){container.innerHTML='<div style="padding:40px;text-align:center;color:#334155">3D unavailable</div>';return null}
+let stage=null,mozScene=null;
+function makeBase(container,bgTop,bgBottom){
  const scene=new THREE.Scene();
- const bgCv=document.createElement('canvas');bgCv.width=2;bgCv.height=256;
- const bx=bgCv.getContext('2d');const gr=bx.createLinearGradient(0,0,0,256);
- gr.addColorStop(0,'#cfe8ff');gr.addColorStop(1,'#f8fafc');bx.fillStyle=gr;bx.fillRect(0,0,2,256);
- scene.background=new THREE.CanvasTexture(bgCv);
+ const cv=document.createElement('canvas');cv.width=2;cv.height=256;const cx=cv.getContext('2d');
+ const g=cx.createLinearGradient(0,0,0,256);g.addColorStop(0,bgTop);g.addColorStop(1,bgBottom);cx.fillStyle=g;cx.fillRect(0,0,2,256);
+ scene.background=new THREE.CanvasTexture(cv);
  const camera=new THREE.PerspectiveCamera(55,container.clientWidth/container.clientHeight,.1,100);
  const renderer=new THREE.WebGLRenderer({antialias:true});
  renderer.setSize(container.clientWidth,container.clientHeight);
@@ -456,65 +547,69 @@ function initStage(container){
  container.appendChild(renderer.domElement);
  scene.add(new THREE.AmbientLight(0xffffff,.75));
  const dl=new THREE.DirectionalLight(0xfff2cc,.95);dl.position.set(4,8,6);dl.castShadow=true;dl.shadow.mapSize.set(1024,1024);scene.add(dl);
- const pmat=c=>new THREE.MeshStandardMaterial({color:c});
- /* shadow-only ground + stage ring = the "frame" of our view */
  const ground=new THREE.Mesh(new THREE.CircleGeometry(6,40),new THREE.ShadowMaterial({opacity:.28}));
  ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
  const ring=new THREE.Mesh(new THREE.RingGeometry(2.05,2.2,64),new THREE.MeshBasicMaterial({color:0x3b82f6,transparent:true,opacity:.4,side:THREE.DoubleSide}));
  ring.rotation.x=-Math.PI/2;ring.position.y=.01;scene.add(ring);
- /* person rig */
- const person=new THREE.Group();scene.add(person);
- const body=new THREE.Mesh(new THREE.CylinderGeometry(.34,.44,1.1,16),pmat(0x3b82f6));body.position.y=1.05;body.castShadow=true;person.add(body);
+ return{scene,camera,renderer,ring}}
+function addOrbit(el,cam,opt){
+ let theta=opt.theta,phi=opt.phi,rad=opt.rad,down=false,lx=0,ly=0;
+ el.addEventListener('pointerdown',e=>{down=true;lx=e.clientX;ly=e.clientY;el.setPointerCapture(e.pointerId)});
+ el.addEventListener('pointermove',e=>{if(!down)return;theta=Math.min(opt.tMax,Math.max(-opt.tMax,theta-(e.clientX-lx)*.005));phi=Math.min(1.45,Math.max(.7,phi-(e.clientY-ly)*.004));lx=e.clientX;ly=e.clientY});
+ el.addEventListener('pointerup',()=>down=false);el.addEventListener('pointerleave',()=>down=false);
+ el.addEventListener('wheel',e=>{e.preventDefault();rad=Math.min(opt.rMax,Math.max(opt.rMin,rad+e.deltaY*.01))},{passive:false});
+ el.addEventListener('dblclick',()=>{theta=opt.theta;phi=opt.phi;rad=opt.rad});
+ return{apply(){cam.position.set(rad*Math.sin(phi)*Math.sin(theta),rad*Math.cos(phi)+opt.lift,rad*Math.sin(phi)*Math.cos(theta));cam.lookAt(0,opt.lookY,0)}}}
+function mkPerson(parent,coat){
+ const pmat=c=>new THREE.MeshStandardMaterial({color:c});
+ const person=new THREE.Group();parent.add(person);
+ const body=new THREE.Mesh(new THREE.CylinderGeometry(.34,.44,1.1,16),pmat(coat));body.position.y=1.05;body.castShadow=true;person.add(body);
  const head=new THREE.Mesh(new THREE.SphereGeometry(.32,16,16),pmat(0xfcd34d));head.position.y=1.85;head.castShadow=true;person.add(head);
  const hair=new THREE.Mesh(new THREE.SphereGeometry(.33,16,10,0,Math.PI*2,0,Math.PI/2),pmat(0x451a03));hair.position.y=1.87;person.add(hair);
  const mkLimb=(px,py,len,rad,c)=>{const piv=new THREE.Group();piv.position.set(px,py,0);person.add(piv);
   const m=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,len,8),pmat(c));m.position.y=-len/2;m.castShadow=true;piv.add(m);return piv};
- const shL=mkLimb(-.45,1.5,.7,.09,0xfcd34d),shR=mkLimb(.45,1.5,.7,.09,0xfcd34d);
- const hipL=mkLimb(-.18,.55,.55,.11,0x1e3a8a),hipR=mkLimb(.18,.55,.55,.11,0x1e3a8a);
- /* props */
+ return{g:person,body,head,shL:mkLimb(-.45,1.5,.7,.09,0xfcd34d),shR:mkLimb(.45,1.5,.7,.09,0xfcd34d),hipL:mkLimb(-.18,.55,.55,.11,0x1e3a8a),hipR:mkLimb(.18,.55,.55,.11,0x1e3a8a)}}
+function disposeObj(o){o.traverse(n=>{if(n.geometry)n.geometry.dispose();if(n.material)n.material.dispose()})}
+function initStage(container){
+ if(!window.THREE){container.innerHTML='<div style="padding:40px;text-align:center;color:#334155">3D unavailable</div>';return null}
+ const B=makeBase(container,'#cfe8ff','#f8fafc');const{scene,camera,renderer}=B;
+ const P=mkPerson(scene,0x3b82f6);
  let propsWorld=null,handItems=[],propIdle=()=>{};
- const clearProps=()=>{if(propsWorld){scene.remove(propsWorld);propsWorld.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()})}
-  handItems.forEach(m=>m.parent&&m.parent.remove(m));handItems=[];propIdle=()=>{}};
- const hand=m=>{person.add(m);handItems.push(m);return m};
+ const clearProps=()=>{if(propsWorld){scene.remove(propsWorld);disposeObj(propsWorld)}
+  handItems.forEach(m=>{disposeObj(m);m.parent&&m.parent.remove(m)});handItems=[];propIdle=()=>{}};
+ const hand=m=>{P.g.add(m);handItems.push(m);return m};
+ const pmat=c=>new THREE.MeshStandardMaterial({color:c});
  function setProps(id){clearProps();propsWorld=new THREE.Group();scene.add(propsWorld);
   const W=(geo,mat,x=0,y=0,z=0)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;propsWorld.add(m);return m};
   const wb=(w,h,d,c,x,y,z)=>W(new THREE.BoxGeometry(w,h,d),pmat(c),x,y,z);
   const wc=(rt,rb,h,c,x,y,z)=>W(new THREE.CylinderGeometry(rt,rb,h,14),pmat(c),x,y,z);
-  if(id==='reading'){
-   const bg2=new THREE.Group();bg2.position.set(0,1.14,.44);hand(bg2);
+  if(id==='reading'){const bg2=new THREE.Group();bg2.position.set(0,1.14,.44);hand(bg2);
    const cover=new THREE.Mesh(new THREE.BoxGeometry(.5,.05,.36),pmat(0x8b5cf6));cover.castShadow=true;bg2.add(cover);
    const pg=new THREE.Mesh(new THREE.BoxGeometry(.4,.02,.32),pmat(0xffffff));pg.position.y=.045;bg2.add(pg);
    propIdle=t=>{pg.rotation.y=Math.sin(t*.9)*.08}}
-  else if(id==='cooking'){
-   wb(.8,.5,.55,0x334155,0,.25,.8);wc(.28,.26,.3,0x1e293b,0,.63,.8);
-   const spoon=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.5,8),pmat(0x94a3b8));hand(spoon);spoon.position.set(.45,.85,.1);shR.add(spoon);spoon.position.set(0,-.75,0);
+  else if(id==='cooking'){wb(.8,.5,.55,0x334155,0,.25,.8);wc(.28,.26,.3,0x1e293b,0,.63,.8);
+   const spoon=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.5,8),pmat(0x94a3b8));hand(spoon);P.shR.add(spoon);spoon.position.set(0,-.75,0);
    const steam=[];for(let i=0;i<3;i++){const s=W(new THREE.SphereGeometry(.07,8,8),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.6}),0,1,.8);steam.push(s)}
-   propIdle=t=>{shR.rotation.x=-1+Math.sin(t*5)*.12;
+   propIdle=t=>{P.shR.rotation.x=-1+Math.sin(t*5)*.12;
     steam.forEach((s,i)=>{const f=((t*.45)+(i/3))%1;s.position.y=.85+f*.9;s.material.opacity=.6*(1-f);s.position.x=Math.sin(f*6+i)*.1})}}
-  else if(id==='talking'){
-   const phone=new THREE.Mesh(new THREE.BoxGeometry(.09,.2,.06),pmat(0x1e293b));hand(phone);shR.add(phone);phone.position.set(0,-.72,.06);
-   propIdle=t=>{shL.rotation.z=.35+Math.sin(t*3)*.4;head.rotation.y=Math.sin(t*1.6)*.18}}
-  else if(id==='drinking'){
-   const cup=new THREE.Mesh(new THREE.CylinderGeometry(.08,.06,.14,12),pmat(0xef4444));hand(cup);shR.add(cup);cup.position.set(0,-.76,0);
-   propIdle=t=>{const r=Math.max(0,Math.sin(t*1.1));shR.rotation.x=-1.25-r*.85;head.rotation.x=r*.15}}
-  else if(id==='writing'){
-   wb(1.1,.08,.65,0x92400e,0,.72,.75);
+  else if(id==='talking'){const phone=new THREE.Mesh(new THREE.BoxGeometry(.09,.2,.06),pmat(0x1e293b));hand(phone);P.shR.add(phone);phone.position.set(0,-.72,.06);
+   propIdle=t=>{P.shL.rotation.z=.35+Math.sin(t*3)*.4;P.head.rotation.y=Math.sin(t*1.6)*.18}}
+  else if(id==='drinking'){const cup=new THREE.Mesh(new THREE.CylinderGeometry(.08,.06,.14,12),pmat(0xef4444));hand(cup);P.shR.add(cup);cup.position.set(0,-.76,0);
+   propIdle=t=>{const r=Math.max(0,Math.sin(t*1.1));P.shR.rotation.x=-1.25-r*.85;P.head.rotation.x=r*.15}}
+  else if(id==='writing'){wb(1.1,.08,.65,0x92400e,0,.72,.75);
    for(const sx of[-.45,.45])for(const sz of[.45,1.05])wb(.07,.7,.07,0x78350f,sx,.35,sz);
    wb(.45,.02,.32,0xffffff,0,.77,.75);
-   propIdle=t=>{shR.rotation.z=Math.sin(t*9)*.12}}
-  else if(id==='music'){
-   const band=new THREE.Mesh(new THREE.TorusGeometry(.34,.045,8,20,Math.PI),pmat(0x1e293b));hand(band);band.position.y=1.85;
+   propIdle=t=>{P.shR.rotation.z=Math.sin(t*9)*.12}}
+  else if(id==='music'){const band=new THREE.Mesh(new THREE.TorusGeometry(.34,.045,8,20,Math.PI),pmat(0x1e293b));hand(band);band.position.y=1.85;
    for(const sx of[-.33,.33]){const e=new THREE.Mesh(new THREE.SphereGeometry(.09,10,10),pmat(0x1e293b));hand(e);e.position.set(sx,1.83,0)}
-   propIdle=t=>{person.rotation.z=Math.sin(t*4)*.07;shL.rotation.z=1.1+Math.sin(t*4)*.25;shR.rotation.z=-1.1-Math.sin(t*4)*.25;head.position.y=1.85+Math.abs(Math.sin(t*4))*.06}}
- }
- function zeroPose(){[shL,shR,hipL,hipR].forEach(l=>l.rotation.set(0,0,0));head.rotation.set(0,0,0);person.rotation.z=0;person.position.y=0;head.position.y=1.85}
+   propIdle=t=>{P.g.rotation.z=Math.sin(t*4)*.07;P.shL.rotation.z=1.1+Math.sin(t*4)*.25;P.shR.rotation.z=-1.1-Math.sin(t*4)*.25;P.head.position.y=1.85+Math.abs(Math.sin(t*4))*.06}}}
+ function zeroPose(){[P.shL,P.shR,P.hipL,P.hipR].forEach(l=>l.rotation.set(0,0,0));P.head.rotation.set(0,0,0);P.g.rotation.z=0;P.g.position.y=0;P.head.position.y=1.85}
  function pose(id){zeroPose();
-  if(id==='reading'){shL.rotation.x=-1.25;shR.rotation.x=-1.25;head.rotation.x=.25}
-  else if(id==='cooking'){shR.rotation.x=-1;shL.rotation.x=-.15;head.rotation.x=.15}
-  else if(id==='talking'){shR.rotation.x=-2.3;shR.rotation.z=-.25;shL.rotation.z=.3}
-  else if(id==='drinking'){shR.rotation.x=-1.25;shL.rotation.z=.12}
-  else if(id==='writing'){shR.rotation.x=-1.05;shL.rotation.x=-.95;head.rotation.x=.3}}
- /* state machine */
+  if(id==='reading'){P.shL.rotation.x=-1.25;P.shR.rotation.x=-1.25;P.head.rotation.x=.25}
+  else if(id==='cooking'){P.shR.rotation.x=-1;P.shL.rotation.x=-.15;P.head.rotation.x=.15}
+  else if(id==='talking'){P.shR.rotation.x=-2.3;P.shR.rotation.z=-.25;P.shL.rotation.z=.3}
+  else if(id==='drinking'){P.shR.rotation.x=-1.25;P.shL.rotation.z=.12}
+  else if(id==='writing'){P.shR.rotation.x=-1.05;P.shL.rotation.x=-.95;P.head.rotation.x=.3}}
  let mode=0,phase='enter',px=4.6,auto=false,showFA=false,idleAcc=0;
  const chipsBox=document.getElementById('stageChips');chipsBox.innerHTML='';
  MODES.forEach((m,i)=>{const b=document.createElement('button');b.className='stage-chip'+(i===0?' on':'');b.textContent=m.emoji+' '+m.id;
@@ -529,87 +624,335 @@ function initStage(container){
   chipsBox.querySelectorAll('.stage-chip').forEach((c,k)=>c.classList.toggle('on',k===mode));
   caption();phase='exit'}
  caption();setProps(MODES[0].id);pose(MODES[0].id);
- /* orbit (clamped front view) */
- let theta=.3,phi=1.2,rad=7.5,down=false,lx=0,ly=0;
- const el=renderer.domElement;
- el.addEventListener('pointerdown',e=>{down=true;lx=e.clientX;ly=e.clientY;el.setPointerCapture(e.pointerId)});
- el.addEventListener('pointermove',e=>{if(!down)return;theta=Math.min(1.2,Math.max(-1.2,theta-(e.clientX-lx)*.005));phi=Math.min(1.45,Math.max(.7,phi-(e.clientY-ly)*.004));lx=e.clientX;ly=e.clientY});
- el.addEventListener('pointerup',()=>down=false);el.addEventListener('pointerleave',()=>down=false);
- el.addEventListener('wheel',e=>{e.preventDefault();rad=Math.min(12,Math.max(4,rad+e.deltaY*.01))},{passive:false});
- el.addEventListener('dblclick',()=>{theta=.3;phi=1.2;rad=7.5});
+ const orb=addOrbit(renderer.domElement,camera,{theta:.3,phi:1.2,rad:7.5,tMax:1.2,rMin:4,rMax:12,lift:1.2,lookY:1.2});
  let anim,last=performance.now();
- function walk(t){const s=Math.sin(t*11);hipL.rotation.x=s*.6;hipR.rotation.x=-s*.6;shL.rotation.x=-s*.5;shR.rotation.x=s*.5;person.position.y=Math.abs(Math.sin(t*11))*.06}
+ function walk(t){const s=Math.sin(t*11);P.hipL.rotation.x=s*.6;P.hipR.rotation.x=-s*.6;P.shL.rotation.x=-s*.5;P.shR.rotation.x=s*.5;P.g.position.y=Math.abs(Math.sin(t*11))*.06}
  function animate(){anim=requestAnimationFrame(animate);
   const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;const t=now*.001;
   if(phase==='exit'){px-=dt*4.2;walk(t);if(px<-4.6){setProps(MODES[mode].id);pose(MODES[mode].id);phase='enter';px=4.6}}
   else if(phase==='enter'){px-=dt*3.4;walk(t);if(px<=0){px=0;phase='idle';zeroPose();pose(MODES[mode].id)}}
   else{propIdle(t);idleAcc+=dt;if(auto&&idleAcc>5){idleAcc=0;stageSet((mode+1)%MODES.length)}}
-  person.position.x=px;
-  camera.position.set(rad*Math.sin(phi)*Math.sin(theta),rad*Math.cos(phi)+1.2,rad*Math.sin(phi)*Math.cos(theta));
-  camera.lookAt(0,1.2,0);renderer.render(scene,camera)}
+  P.g.position.x=px;orb.apply();renderer.render(scene,camera)}
  animate();
  const ro=new ResizeObserver(()=>{if(!container.clientWidth)return;camera.aspect=container.clientWidth/container.clientHeight;camera.updateProjectionMatrix();renderer.setSize(container.clientWidth,container.clientHeight)});
  ro.observe(container);
- return{dispose(){cancelAnimationFrame(anim);ro.disconnect();renderer.dispose();if(renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement)}}
-}
+ return{dispose(){cancelAnimationFrame(anim);ro.disconnect();renderer.dispose();if(renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement)}}}
 
-/* ===== EXERCISES ===== */
+/* ===== 3D MOZART: 4 stages + clickable year orbs + beam + halo ===== */
+const MOZ_EVENTS=[
+{y:1756,en:"Mozart <span class='v'>was born</span> in Salzburg in 1756.",fa:'نوزادِ نابغه در زالتسبورگ به دنیا آمد.'},
+{y:1761,en:"He <span class='v'>started</span> composing at the age of five.",fa:'کودک پنج‌ساله پشت هارپسیکورد، آهنگسازی را شروع کرد.'},
+{y:1780,en:"He <span class='v'>wrote</span> more than 600 pieces of music.",fa:'آهنگساز بزرگ، ارکستر را رهبری می‌کند و شاهکار می‌آفریند.'},
+{y:1791,en:"He <span class='v'>died</span> in 1791. He <span class='v'>was</span> only 35 years old.",fa:'بر بستر مرگ؛ شمعی روشن و سکوت... او تنها 35 ساله بود.'}];
+function initMozart(container){
+ if(!window.THREE){container.innerHTML='<div style="padding:40px;text-align:center;color:#334155">3D unavailable</div>';return null}
+ const B=makeBase(container,'#fff7e0','#fdf6e3');const{scene,camera,renderer}=B;
+ B.ring.material.color.set(0xf59e0b);
+ const pmat=c=>new THREE.MeshStandardMaterial({color:c});
+ const stages=[];
+ const mkStage=()=>{const g=new THREE.Group();scene.add(g);stages.push({g,s:0,v:0,t:0,idle:()=>{}});return g};
+ /* stage 0: baby */
+ const gB=mkStage();
+ {const cradle=new THREE.Mesh(new THREE.BoxGeometry(.95,.34,.55),pmat(0xb45309));cradle.position.y=.42;cradle.castShadow=true;gB.add(cradle);
+  for(const sx of[-.4,.4]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.25,8),pmat(0x78350f));leg.position.set(sx,.12,0);gB.add(leg)}
+  const blanket=new THREE.Mesh(new THREE.BoxGeometry(.72,.12,.45),pmat(0xf472b6));blanket.position.y=.62;gB.add(blanket);
+  const bhead=new THREE.Mesh(new THREE.SphereGeometry(.2,14,14),pmat(0xfcd34d));bhead.position.set(-.3,.72,0);bhead.castShadow=true;gB.add(bhead);
+  const curl=new THREE.Mesh(new THREE.SphereGeometry(.06,8,8),pmat(0xf59e0b));curl.position.set(-.3,.9,0);gB.add(curl);
+  const mobile=new THREE.Group();mobile.position.set(.25,1.25,0);gB.add(mobile);
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,.7,6),pmat(0x78350f));pole.position.set(.25,.9,0);gB.add(pole);
+  const bar=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,.5,6),pmat(0x78350f));bar.rotation.z=Math.PI/2;mobile.add(bar);
+  for(const hx of[-.2,0,.2]){const str=new THREE.Mesh(new THREE.CylinderGeometry(.006,.006,.18,4),pmat(0x94a3b8));str.position.set(hx,-.09,0);mobile.add(str);
+   const star=new THREE.Mesh(new THREE.SphereGeometry(.05,8,8),pmat(hx===0?0xfde047:0x8b5cf6));star.position.set(hx,-.2,0);mobile.add(star)}
+  stages[0].idle=t=>{mobile.rotation.y=t*.9;bhead.position.y=.72+Math.sin(t*2)*.02}}
+ /* stage 1: child */
+ const gC=mkStage();let C=null;
+ {C=mkPerson(gC,0xf59e0b);C.g.scale.setScalar(.6);
+  const hbody=new THREE.Mesh(new THREE.BoxGeometry(1.05,.55,.5),pmat(0x78350f));hbody.position.set(0,.42,.62);hbody.castShadow=true;gC.add(hbody);
+  const kb=new THREE.Mesh(new THREE.BoxGeometry(.85,.06,.2),pmat(0xf8fafc));kb.position.set(0,.72,.42);gC.add(kb);
+  for(let i=0;i<5;i++){const bk=new THREE.Mesh(new THREE.BoxGeometry(.06,.03,.09),pmat(0x1e293b));bk.position.set(-.3+i*.15,.76,.4);gC.add(bk)}
+  const quill=new THREE.Mesh(new THREE.ConeGeometry(.03,.35,6),pmat(0xf8fafc));C.shR.add(quill);quill.position.set(0,-.75,0);quill.rotation.x=Math.PI/2;
+  const paper=new THREE.Mesh(new THREE.BoxGeometry(.3,.02,.22),pmat(0xffffff));paper.position.set(.35,.75,.42);gC.add(paper);
+  C.shR.rotation.x=-1.1;C.shL.rotation.x=-.9;C.head.rotation.x=.3;
+  stages[1].idle=t=>{C.shR.rotation.z=Math.sin(t*7)*.14;C.head.position.y=1.85+Math.sin(t*3)*.01}}
+ /* stage 2: adult */
+ const gA=mkStage();let A=null;
+ {A=mkPerson(gA,0xb91c1c);
+  const wig=new THREE.Mesh(new THREE.SphereGeometry(.36,16,12,0,Math.PI*2,0,Math.PI*.6),pmat(0xf8fafc));wig.position.y=1.9;A.g.add(wig);
+  for(const sx of[-.34,.34]){const curl=new THREE.Mesh(new THREE.SphereGeometry(.11,10,10),pmat(0xf8fafc));curl.position.set(sx,1.78,0);A.g.add(curl)}
+  const baton=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,.6,6),pmat(0x1e293b));A.shR.add(baton);baton.position.set(0,-.95,0);baton.rotation.x=Math.PI/2;
+  stages[2].idle=t=>{A.shR.rotation.x=-1.4+Math.sin(t*3)*.5;A.shR.rotation.z=-.4+Math.cos(t*3)*.25;
+   A.shL.rotation.x=-1+Math.sin(t*3+Math.PI)*.4;A.shL.rotation.z=.4;
+   A.head.rotation.y=Math.sin(t*1.5)*.2;A.g.position.y=Math.abs(Math.sin(t*3))*.04}}
+ /* stage 3: deathbed */
+ const gD=mkStage();let candleLight=null,flame=null;
+ {const frame=new THREE.Mesh(new THREE.BoxGeometry(2.3,.22,1.05),pmat(0x78350f));frame.position.y=.22;frame.castShadow=true;gD.add(frame);
+  for(const sx of[-1.05,1.05])for(const sz of[-.42,.42]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.22,8),pmat(0x5b3a1e));leg.position.set(sx,.1,sz);gD.add(leg)}
+  const headboard=new THREE.Mesh(new THREE.BoxGeometry(.14,.75,1.05),pmat(0x78350f));headboard.position.set(-1.15,.5,0);gD.add(headboard);
+  const mattress=new THREE.Mesh(new THREE.BoxGeometry(2.1,.16,.92),pmat(0xf8fafc));mattress.position.y=.41;gD.add(mattress);
+  const pillow=new THREE.Mesh(new THREE.BoxGeometry(.36,.12,.5),pmat(0xfef3c7));pillow.position.set(-.82,.53,0);pillow.rotation.z=.12;gD.add(pillow);
+  const lbody=new THREE.Mesh(new THREE.CylinderGeometry(.26,.3,1.15,14),pmat(0xf8fafc));lbody.rotation.z=Math.PI/2;lbody.position.set(.15,.56,0);lbody.castShadow=true;gD.add(lbody);
+  const lhead=new THREE.Mesh(new THREE.SphereGeometry(.27,16,16),pmat(0xf5e0b8));lhead.position.set(-.78,.62,0);lhead.castShadow=true;gD.add(lhead);
+  const lwig=new THREE.Mesh(new THREE.SphereGeometry(.29,16,10,0,Math.PI*2,0,Math.PI*.55),pmat(0xf8fafc));lwig.position.set(-.78,.66,0);lwig.rotation.z=Math.PI/2;gD.add(lwig);
+  for(const ez of[-.09,.09]){const eye=new THREE.Mesh(new THREE.BoxGeometry(.05,.012,.012),pmat(0x78350f));eye.position.set(-.98,.66,ez);gD.add(eye)}
+  const blanket=new THREE.Mesh(new THREE.BoxGeometry(1.3,.14,.98),pmat(0x8b5cf6));blanket.position.set(.5,.66,0);gD.add(blanket);
+  const candle=new THREE.Mesh(new THREE.CylinderGeometry(.045,.05,.26,10),pmat(0xfef3c7));candle.position.set(1.35,.62,.42);gD.add(candle);
+  flame=new THREE.Mesh(new THREE.SphereGeometry(.05,8,8),new THREE.MeshBasicMaterial({color:0xffb020}));flame.position.set(1.35,.8,.42);gD.add(flame);
+  candleLight=new THREE.PointLight(0xffa040,0,7);candleLight.position.set(1.35,.9,.42);gD.add(candleLight);
+  stages[3].idle=t=>{const f=.85+Math.sin(t*13)*.18+Math.sin(t*7.3)*.12;
+   candleLight.intensity=f;flame.scale.set(1,1+Math.sin(t*15)*.25,1);
+   lbody.scale.y=1+Math.sin(t*1.2)*.02}}
+ /* timeline + clickable markers + labels */
+ const y2x=y=>-4+((y-1756)/35)*8;
+ const tube=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,8.4,8),pmat(0x94a3b8));
+ tube.rotation.z=Math.PI/2;tube.position.set(0,2.5,-1.6);scene.add(tube);
+ const markers=[],labels=[];
+ MOZ_EVENTS.forEach((ev,i)=>{
+  const m=new THREE.Mesh(new THREE.SphereGeometry(.17,18,18),new THREE.MeshStandardMaterial({color:0xf59e0b,emissive:0xf59e0b,emissiveIntensity:.35}));
+  m.position.set(y2x(ev.y),2.5,-1.6);m.userData.idx=i;scene.add(m);markers.push(m);
+  const cv=document.createElement('canvas');cv.width=128;cv.height=64;const cx=cv.getContext('2d');
+  cx.fillStyle='rgba(30,41,59,.85)';cx.beginPath();if(cx.roundRect)cx.roundRect(4,4,120,56,12);else cx.rect(4,4,120,56);cx.fill();
+  cx.fillStyle='#fde047';cx.font='bold 30px Inter, sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(String(ev.y),64,34);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv)}));
+  sp.position.set(y2x(ev.y),3.1,-1.6);sp.scale.set(1.1,.55,1);sp.userData.idx=i;scene.add(sp);labels.push(sp)});
+ /* halo + beam */
+ const haloCv=document.createElement('canvas');haloCv.width=128;haloCv.height=128;
+ {const hx=haloCv.getContext('2d');const hg=hx.createRadialGradient(64,64,4,64,64,60);
+  hg.addColorStop(0,'rgba(255,235,150,.95)');hg.addColorStop(.4,'rgba(255,213,74,.5)');hg.addColorStop(1,'rgba(255,213,74,0)');
+  hx.fillStyle=hg;hx.fillRect(0,0,128,128)}
+ const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(haloCv),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+ halo.scale.set(1.2,1.2,1);scene.add(halo);
+ let beam=null;
+ function setBeam(from){if(beam){scene.remove(beam);beam.geometry.dispose();beam.material.dispose()}
+  const to=new THREE.Vector3(0,2.1,0);
+  const dir=new THREE.Vector3().subVectors(to,from);const len=dir.length();
+  beam=new THREE.Mesh(new THREE.CylinderGeometry(.05,.015,len,8,1,true),
+   new THREE.MeshBasicMaterial({color:0xffd54a,transparent:true,opacity:.4,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+  beam.position.copy(from).add(to).multiplyScalar(.5);
+  beam.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize());
+  scene.add(beam)}
+ let sel=-1,hover=-1;
+ function select(i){if(i===sel)return;sel=i;
+  stages.forEach((st,k)=>st.t=k===i?1:0);
+  setBeam(markers[i].position.clone());
+  halo.position.copy(markers[i].position);
+  document.getElementById('mozCapEn').innerHTML=MOZ_EVENTS[i].en;
+  document.getElementById('mozCapFa').textContent=MOZ_EVENTS[i].fa}
+ /* picking: click on orbs/labels inside the 3D view */
+ const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
+ const pickables=markers.concat(labels);
+ const tip=document.createElement('div');tip.className='moz-tip';container.appendChild(tip);
+ let downX=0,downY=0;
+ function pick(e){const r=container.getBoundingClientRect();
+  ptr.x=((e.clientX-r.left)/r.width)*2-1;ptr.y=-((e.clientY-r.top)/r.height)*2+1;
+  ray.setFromCamera(ptr,camera);
+  const h=ray.intersectObjects(pickables,false);
+  return h.length?h[0].object.userData.idx:-1}
+ container.addEventListener('pointermove',e=>{
+  const i=pick(e);hover=i;
+  if(i>=0){container.style.cursor='pointer';
+   const r=container.getBoundingClientRect();
+   tip.style.display='block';tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px';
+   tip.textContent=MOZ_EVENTS[i].y}
+  else{container.style.cursor='';tip.style.display='none'}});
+ container.addEventListener('pointerleave',()=>{hover=-1;tip.style.display='none';container.style.cursor=''});
+ container.addEventListener('pointerdown',e=>{downX=e.clientX;downY=e.clientY});
+ container.addEventListener('pointerup',e=>{
+  if(Math.hypot(e.clientX-downX,e.clientY-downY)<6){const i=pick(e);if(i>=0)select(i)}});
+ select(0);stages[0].s=1;stages[0].v=0;
+ const orb=addOrbit(renderer.domElement,camera,{theta:0,phi:1.15,rad:8.5,tMax:1.3,rMin:4,rMax:14,lift:1.4,lookY:1.4});
+ let anim,last=performance.now();
+ const tv=new THREE.Vector3();
+ function animate(){anim=requestAnimationFrame(animate);
+  const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;const t=now*.001;
+  stages.forEach((st,i)=>{
+   st.v+=(st.t-st.s)*.16;st.v*=.78;st.s+=st.v;
+   if(st.s<0)st.s=0;if(st.s>1.12)st.s=1.12;
+   const vis=st.s>.02;st.g.visible=vis;
+   if(vis)st.idle(t);
+   else if(i===3&&candleLight)candleLight.intensity=0});
+  markers.forEach((m,i)=>{
+   const tgt=i===sel?1.45+Math.sin(t*6)*.12:(i===hover?1.22:1);
+   const s=m.scale.x+(tgt-m.scale.x)*.2;m.scale.set(s,s,s);
+   m.material.emissiveIntensity=i===sel?.95:(i===hover?.6:.35)});
+  halo.material.opacity=.55+Math.sin(t*5)*.25;
+  const hs=1.1+Math.sin(t*5)*.1;halo.scale.set(hs,hs,1);
+  if(beam)beam.material.opacity=.32+Math.sin(t*4)*.1;
+  orb.apply();renderer.render(scene,camera)}
+ animate();
+ const ro=new ResizeObserver(()=>{if(!container.clientWidth)return;camera.aspect=container.clientWidth/container.clientHeight;camera.updateProjectionMatrix();renderer.setSize(container.clientWidth,container.clientHeight)});
+ ro.observe(container);
+ return{dispose(){cancelAnimationFrame(anim);ro.disconnect();renderer.dispose();
+  if(beam){beam.geometry.dispose();beam.material.dispose()}
+  if(tip.parentNode)tip.parentNode.removeChild(tip);
+  if(renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement)}}}
+
+/* ===== EX DATA ===== */
 const EX={
-'1.1':{type:'fill',imgs:['ex1_1','ex1_2','ex1_3','ex1_4','ex1_5','ex1_6'],verbs:['cross','hide','scratch','take','tie','wave'],items:[
+'1.1':{imgs:['ex1_1','ex1_2','ex1_3','ex1_4','ex1_5','ex1_6'],verbs:['cross','hide','scratch','take','tie','wave'],items:[
  {a:"She's taking",h:'a picture'},{a:"He's tying",h:'a shoelace'},{a:"They're crossing",h:'the road'},
  {a:"He's scratching",h:'his head'},{a:"She's hiding",h:'behind a tree'},{a:"They're waving",h:'to somebody'}]},
 '1.2':{type:'match',left:["Please don't make so much noise.","We need to leave soon.","I don't have anywhere to live right now.","I need to eat something soon.","They don't need their car any more.","Things are not so good at work.","It isn't true what they say.","We're going to get wet."],
  right:["I'm getting hungry.","They're lying.","It's starting to rain.","They're trying to sell it.","It's getting late.","I'm trying to work.","I'm staying with friends.","The company is losing money."],pairs:{0:5,1:4,2:6,3:0,4:3,5:7,6:1,7:2}},
-'1.3':{type:'fill',items:[{q:"What's all that noise?",a:"What's happening?",h:'what / happen?'},{q:"What's the matter?",a:"Why are you crying?",h:'why / you / cry?'},{q:"Where's your mother?",a:"Is she working today?",h:'she / work / today?'},{q:"I haven't seen you for ages.",a:"What are you doing these days?",h:'what / you / do / these days?'},{q:"Amy is a student.",a:"What is she studying?",h:'what / she / study?'},{q:"Who are those people?",a:"What are they doing?",h:'what / they / do?'},{q:"I heard you started a new job.",a:"Are you enjoying it?",h:'you / enjoy / it?'},{q:"We're not in a hurry.",a:"Why are you walking so fast?",h:'why / you / walk / so fast?'}]},
-'1.4':{type:'fill',items:[{t:"Please don't make so much noise.",a:"I'm trying",h:'(I / try) to work.'},{t:"Let's go out now.",a:"It isn't raining",alt:["it's not raining"],h:'(it / rain) any more.'},{t:"You can turn off the radio.",a:"I'm not listening",h:'(I / listen) to it.'},{t:"Kate phoned last night. She's on holiday.",a:"She's having",h:"(She / have) a great time."},{t:"Andrew started evening classes recently.",a:"He's learning",h:'(He / learn) Japanese.'},{t:"Paul and Sarah have had an argument and now",a:"they're not speaking",alt:["they aren't speaking"],h:'(they / speak) to one another.'},{t:"The situation is already very bad and now",a:"it's getting",h:'(it / get) worse.'},{t:"Tim ... today. He's taken the day off.",a:"isn't working",h:'(work)'},{t:"... for Sophie. Do you know where she is?",a:"I'm looking",h:'(I / look)'},{t:"The washing machine has been repaired.",a:"It's working",h:'(it / work) now.'},{t:"... a new hospital. It will be finished next year.",a:"They're building",h:'(they / build)'},{t:"Ben is a student, but he's not very happy.",a:"He isn't enjoying",h:'(He / enjoy) his course.'},{t:"Look at those clouds.",a:"The weather is changing",h:'(The weather / change)'},{t:"Dan has been in the same job for a long time.",a:"He's starting",h:'(He / start) to get bored.'}]},
-'2.1':{type:'fill',verbs:['cause(s)','close(s)','connect(s)','go(es)','live(s)','speak(s)','take(s)'],items:[
+'1.3':{items:[{q:"What's all that noise?",a:"What's happening?",h:'what / happen?'},{q:"What's the matter?",a:"Why are you crying?",h:'why / you / cry?'},{q:"Where's your mother?",a:"Is she working today?",h:'she / work / today?'},{q:"I haven't seen you for ages.",a:"What are you doing these days?",h:'what / you / do / these days?'},{q:"Amy is a student.",a:"What is she studying?",h:'what / she / study?'},{q:"Who are those people?",a:"What are they doing?",h:'what / they / do?'},{q:"I heard you started a new job.",a:"Are you enjoying it?",h:'you / enjoy / it?'},{q:"We're not in a hurry.",a:"Why are you walking so fast?",h:'why / you / walk / so fast?'}]},
+'1.4':{items:[{t:"Please don't make so much noise.",a:"I'm trying",h:'(I / try) to work.'},{t:"Let's go out now.",a:"It isn't raining",alt:["it's not raining"],h:'(it / rain) any more.'},{t:"You can turn off the radio.",a:"I'm not listening",h:'(I / listen) to it.'},{t:"Kate phoned last night. She's on holiday.",a:"She's having",h:"(She / have) a great time."},{t:"Andrew started evening classes recently.",a:"He's learning",h:'(He / learn) Japanese.'},{t:"Paul and Sarah have had an argument and now",a:"they're not speaking",alt:["they aren't speaking"],h:'(they / speak) to one another.'},{t:"The situation is already very bad and now",a:"it's getting",h:'(it / get) worse.'},{t:"Tim ... today. He's taken the day off.",a:"isn't working",h:'(work)'},{t:"... for Sophie. Do you know where she is?",a:"I'm looking",h:'(I / look)'},{t:"The washing machine has been repaired.",a:"It's working",h:'(it / work) now.'},{t:"... a new hospital. It will be finished next year.",a:"They're building",h:'(they / build)'},{t:"Ben is a student, but he's not very happy.",a:"He isn't enjoying",h:'(He / enjoy) his course.'},{t:"Look at those clouds.",a:"The weather is changing",h:'(The weather / change)'},{t:"Dan has been in the same job for a long time.",a:"He's starting",h:'(He / start) to get bored.'}]},
+'2.1':{verbs:['cause(s)','close(s)','connect(s)','go(es)','live(s)','speak(s)','take(s)'],items:[
  {t:'Tanya ... German very well.',a:'speaks'},{t:'Ben and Jack ... to the same school.',a:'go'},
  {t:'Bad driving ... many accidents.',a:'causes'},{t:"The museum ... at 4 o'clock on Sundays.",a:'closes'},
  {t:'My parents ... in a very small flat.',a:'live'},{t:'The Olympic Games ... place every four years.',a:'take'},
  {t:'The Panama Canal ... the Atlantic and Pacific oceans.',a:'connects'}]},
-'2.2':{type:'fill',items:[{t:'Julia ... tea very often.',a:"doesn't drink",h:'(not / drink)'},{t:'What time ... here?',a:'do the banks close',h:'(the banks / close)'},{t:'I have a car, but I ... it much.',a:"don't use",h:'(not / use)'},{t:'Where ... ? Is she Spanish?',a:'does Maria come',h:'(Maria / come)'},{t:"'What ... ?' 'I'm an electrician.'",a:'do you do',h:'(you / do)'},{t:'Look at this sentence. What ... ?',a:'does this word mean',h:'(this word / mean)'},{t:"David isn't very fit. He ... any sport.",a:"doesn't do",h:'(not / do)'},{t:'It ... me an hour to get to work. How long ... you?',a:'takes ... does it take',h:'(it / take)'}]},
-'2.3':{type:'fill',verbs:['believe','eat','flow','go','grow','make','rise','tell','translate'],items:[
+'2.2':{items:[{t:'Julia ... tea very often.',a:"doesn't drink",h:'(not / drink)'},{t:'What time ... here?',a:'do the banks close',h:'(the banks / close)'},{t:'I have a car, but I ... it much.',a:"don't use",h:'(not / use)'},{t:'Where ... ? Is she Spanish?',a:'does Maria come',h:'(Maria / come)'},{t:"'What ... ?' 'I'm an electrician.'",a:'do you do',h:'(you / do)'},{t:'Look at this sentence. What ... ?',a:'does this word mean',h:'(this word / mean)'},{t:"David isn't very fit. He ... any sport.",a:"doesn't do",h:'(not / do)'},{t:'It ... me an hour to get to work. How long ... you?',a:'takes ... does it take',h:'(it / take)'}]},
+'2.3':{verbs:['believe','eat','flow','go','grow','make','rise','tell','translate'],items:[
  {t:'The earth ... round the sun.',a:'goes'},{t:'Rice ... in cold climates.',a:"doesn't grow"},
  {t:'The sun ... in the east.',a:'rises'},{t:'Bees ... honey.',a:'make'},
  {t:'Vegetarians ... meat.',a:"don't eat"},{t:'An atheist ... in God.',a:"doesn't believe"},
  {t:'An interpreter ... from one language into another.',a:'translates'},
  {t:'Liars are people who ... the truth.',a:"don't tell"},{t:'The River Amazon ... into the Atlantic Ocean.',a:'flows'}]},
-'2.4':{type:'fill',items:[{t:'You know Lisa plays tennis. Ask how often.',a:'How often do you play tennis?'},{t:"Perhaps Lisa's sister plays tennis too. Ask Lisa.",a:'Does your sister play tennis?'},{t:'Lisa goes to the cinema a lot. Ask how often.',a:'How often do you go to the cinema?'},{t:"Lisa's brother works. Ask what he does.",a:'What does your brother do?'},{t:"You're not sure whether Lisa speaks Spanish. Ask.",a:'Does Lisa speak Spanish?'},{t:"You don't know where Lisa's grandparents live. Ask.",a:'Where do your grandparents live?'}]},
-'2.5':{type:'fill',verbs:['I agree','I apologise','I insist','I promise','I recommend','I suggest'],items:[
+'2.4':{items:[{t:'You know Lisa plays tennis. Ask how often.',a:'How often do you play tennis?'},{t:"Perhaps Lisa's sister plays tennis too. Ask Lisa.",a:'Does your sister play tennis?'},{t:'Lisa goes to the cinema a lot. Ask how often.',a:'How often do you go to the cinema?'},{t:"Lisa's brother works. Ask what he does.",a:'What does your brother do?'},{t:"You're not sure whether Lisa speaks Spanish. Ask.",a:'Does Lisa speak Spanish?'},{t:"You don't know where Lisa's grandparents live. Ask.",a:'Where do your grandparents live?'}]},
+'2.5':{verbs:['I agree','I apologise','I insist','I promise','I recommend','I suggest'],items:[
  {t:'Mr Evans is not in the office today. ... you try calling him tomorrow.',a:'I suggest'},
  {t:"I won't tell anybody what you said. ...",a:'I promise'},
  {t:'(in a restaurant) You must let me pay for the meal. ...',a:'I insist'},
  {t:"... for what I said. I shouldn't have said it.",a:'I apologise'},
  {t:'The new restaurant in Baker Street is very good. ... it.',a:'I recommend'},
  {t:"I think you're absolutely right. ... with you.",a:'I agree'}]},
-'3.1':{type:'fill',items:[{t:'Water boils at 100 degrees Celsius.',a:'OK'},{t:'How often are you going to the cinema?',a:'do you go'},{t:'Ben tries to find a job, but no luck yet.',a:'is trying'},{t:'Martina is phoning her mother every day.',a:'phones'},{t:'The moon goes round the earth in about 27 days.',a:'OK'},{t:'What do they talk about?',a:'are they talking'},{t:'What do you do in your spare time?',a:'OK'},{t:"Sarah is a vegetarian. She doesn't eat meat.",a:'OK'},{t:'I must go now. It gets late.',a:'is getting'},{t:"'OK, I come.'",a:"I'm coming"},{t:"He's always starting work on time.",a:'always starts'},{t:"They're always arguing.",a:'OK'}]},
-'3.2':{type:'fill',items:[{t:'a) I ... hungry in the afternoon.',a:'usually get',h:'(I / usually / get)'},{t:"b) ... hungry. Let's eat.",a:"I'm getting",h:'(I / get)'},{t:"a) ... to the radio? 'No, turn it off.'",a:'Are you listening',h:'(you / listen)'},{t:'b) ... to the radio a lot?',a:'Do you listen',h:'(you / listen)'},{t:'a) The River Nile ... into the Mediterranean.',a:'flows',h:'(flow)'},{t:'b) The river ... very fast today.',a:'is flowing',h:'(flow)'},{t:"a) I'm not very active. I ... any sport.",a:"don't do",h:'(I / not / do)'},{t:'b) What ... at weekends?',a:'do you usually do',h:'(you / usually / do)'},{t:"a) Rachel is in New York now. She ... at the Park Hotel.",a:"is staying",h:'(She / stay)'},{t:"b) She ... there when she's in New York.",a:'always stays',h:'(She / always / stay)'}]},
-'3.3':{type:'fill',items:[{t:'Why are all these people here? What ...?',a:"What's happening",h:'(What / happen)'},{t:'Julia is good at languages. She ... four languages.',a:'speaks',h:'(She / speak)'},{t:'Are you ready yet? ... for you?',a:'Is everybody waiting',h:'(Everybody / wait)'},{t:"I've never heard this word. How ... it?",a:'do you pronounce',h:'(you / pronounce)'},{t:"Kate ... this week. She's on holiday.",a:"isn't working",h:'(not / work)'},{t:'I think my English ... slowly.',a:'is improving',h:'(improve)'},{t:'Nicola ... in Manchester.',a:'lives',h:'(live)'},{t:'Can we stop walking soon? I ... tired.',a:"am starting",h:'(I / start)'},{t:'Sam and Tina are in Madrid now. They ... a friend.',a:"are visiting",h:'(They / visit)'},{t:"'What ... ?' 'He's an architect.'",a:'does your father do',h:'(your father / do)'},{t:'Most days ... so long.',a:"it doesn't take",h:'(it / not / take)'},{t:'I ... to drive. My father ... me.',a:"am learning ... is teaching",h:'(I / learn) (teach)'}]},
-'3.4':{type:'fill',items:[{t:"A: I've lost my keys again. B: ...",a:"You're always losing your keys"},{t:'A: The car has broken down again. B: It ...',a:"'s always breaking down"},{t:"A: You've made the same mistake again. B: I ...",a:"'m always making the same mistake"},{t:"A: I've left my phone at home again. B: You ...",a:"'re always leaving your phone at home"}]}
+'3.1':{items:[{t:'Water boils at 100 degrees Celsius.',a:'OK'},{t:'How often are you going to the cinema?',a:'do you go'},{t:'Ben tries to find a job, but no luck yet.',a:'is trying'},{t:'Martina is phoning her mother every day.',a:'phones'},{t:'The moon goes round the earth in about 27 days.',a:'OK'},{t:'What do they talk about?',a:'are they talking'},{t:'What do you do in your spare time?',a:'OK'},{t:"Sarah is a vegetarian. She doesn't eat meat.",a:'OK'},{t:'I must go now. It gets late.',a:'is getting'},{t:"'OK, I come.'",a:"I'm coming"},{t:"He's always starting work on time.",a:'always starts'},{t:"They're always arguing.",a:'OK'}]},
+'3.2':{items:[{t:'a) I ... hungry in the afternoon.',a:'usually get',h:'(I / usually / get)'},{t:"b) ... hungry. Let's eat.",a:"I'm getting",h:'(I / get)'},{t:"a) ... to the radio? 'No, turn it off.'",a:'Are you listening',h:'(you / listen)'},{t:'b) ... to the radio a lot?',a:'Do you listen',h:'(you / listen)'},{t:'a) The River Nile ... into the Mediterranean.',a:'flows',h:'(flow)'},{t:'b) The river ... very fast today.',a:'is flowing',h:'(flow)'},{t:"a) I'm not very active. I ... any sport.",a:"don't do",h:'(I / not / do)'},{t:'b) What ... at weekends?',a:'do you usually do',h:'(you / usually / do)'},{t:"a) Rachel is in New York now. She ... at the Park Hotel.",a:"is staying",h:'(She / stay)'},{t:"b) She ... there when she's in New York.",a:'always stays',h:'(She / always / stay)'}]},
+'3.3':{items:[{t:'Why are all these people here? What ...?',a:"What's happening",h:'(What / happen)'},{t:'Julia is good at languages. She ... four languages.',a:'speaks',h:'(She / speak)'},{t:'Are you ready yet? ... for you?',a:'Is everybody waiting',h:'(Everybody / wait)'},{t:"I've never heard this word. How ... it?",a:'do you pronounce',h:'(you / pronounce)'},{t:"Kate ... this week. She's on holiday.",a:"isn't working",h:'(not / work)'},{t:'I think my English ... slowly.',a:'is improving',h:'(improve)'},{t:'Nicola ... in Manchester.',a:'lives',h:'(live)'},{t:'Can we stop walking soon? I ... tired.',a:"am starting",h:'(I / start)'},{t:'Sam and Tina are in Madrid now. They ... a friend.',a:"are visiting",h:'(They / visit)'},{t:"'What ... ?' 'He's an architect.'",a:'does your father do',h:'(your father / do)'},{t:'Most days ... so long.',a:"it doesn't take",h:'(it / not / take)'},{t:'I ... to drive. My father ... me.',a:"am learning ... is teaching",h:'(I / learn) (teach)'}]},
+'3.4':{items:[{t:"A: I've lost my keys again. B: ...",a:"You're always losing your keys"},{t:'A: The car has broken down again. B: It ...',a:"'s always breaking down"},{t:"A: You've made the same mistake again. B: I ...",a:"'m always making the same mistake"},{t:"A: I've left my phone at home again. B: You ...",a:"'re always leaving your phone at home"}]},
+'5.1':{items:[{t:'She ... at 7 o\'clock.',a:'got up'},{t:'She ... a big breakfast.',a:'had'},{t:'She ... to work.',a:'walked'},{t:'It ... about half an hour to get to work.',a:'took'},{t:'She ... work at 8.45.',a:'started'},{t:'She ... lunch.',a:"didn't have"},{t:'She ... work at 5 o\'clock.',a:'finished'},{t:'She ... tired when she ... home.',a:'was ... got home'},{t:'She ... a meal yesterday evening.',a:'cooked'},{t:'She ... out yesterday evening.',a:"didn't go"},{t:'She ... to bed at 11 o\'clock.',a:'went'},{t:'She ... well last night.',a:'slept'}]},
+'5.2':{verbs:['buy','catch','cost','fall','hurt','sell','spend','teach','throw','write'],items:[
+ {t:'Mozart ... more than 600 pieces of music.',a:'wrote'},
+ {t:'\'How did you learn to drive?\' \'My father ... me.\'',a:'taught'},
+ {t:'We couldn\'t afford to keep our car, so we ... it.',a:'sold'},
+ {t:'Dave ... down the stairs this morning and ... his leg.',a:'fell ... hurt'},
+ {t:'Joe ... the ball to Sue, who ... it.',a:'threw ... caught'},
+ {t:'Kate ... a lot of money yesterday. She ... a dress which ... £100.',a:'spent ... bought ... cost'}]},
+'5.3':{items:[{t:'YOU: Where ... ? JAMES: To the US.',a:'did you go'},{t:'YOU: How ... ? By car? JAMES: Yes, we hired a car.',a:'did you travel',alt:['did you go']},{t:'YOU: How long ... ? JAMES: Two weeks.',a:'was the trip',alt:['did the trip take']},{t:'YOU: Where ... ? In hotels? JAMES: Yes, small hotels or motels.',a:'did you stay'},{t:'YOU: ... good? JAMES: Yes, but it was very hot.',a:'Was the weather'},{t:'YOU: ... the Grand Canyon? JAMES: Of course. It was wonderful.',a:'Did you see'}]},
+'5.4':{items:[{t:'It was warm, so I ... off my coat.',a:'took',h:'(take)'},{t:'The film wasn\'t very good. I ... it much.',a:"didn't enjoy",h:'(enjoy)'},{t:'I knew Sarah was busy, so I ... her.',a:"didn't disturb",h:'(disturb)'},{t:'We were very tired, so we ... the party early.',a:'left',h:'(leave)'},{t:'It was hard carrying the bags. They ... really heavy.',a:'were',h:'(be)'},{t:'The bed was very uncomfortable. I ... well.',a:"didn't sleep",h:'(sleep)'},{t:'This watch wasn\'t expensive. It ... much.',a:"didn't cost",h:'(cost)'},{t:'The window was open and a bird ... into the room.',a:'flew',h:'(fly)'},{t:'I was in a hurry, so I ... time to call you.',a:"didn't have",h:'(have)'},{t:'I didn\'t like the hotel. The room ... very clean.',a:"wasn't",h:'(be)'}]},
+'6.1':{verbs:['was looking','was wearing','was working',"wasn't listening","weren't looking",'was snowing','were sitting','were going'],items:[
+ {t:'Today Helen is wearing a skirt. Yesterday she ... trousers.',a:'was wearing'},
+ {t:'\'What did he say?\' \'I don\'t know. I ...\'.',a:"wasn't listening"},
+ {t:'We ... at the back of the theatre. We couldn\'t hear very well.',a:'were sitting'},
+ {t:'This time last year Steve ... on a farm.',a:'was working'},
+ {t:'They didn\'t see me. They ... in my direction.',a:"weren't looking"},
+ {t:'The weather was bad. It was very cold and it ...',a:'was snowing'},
+ {t:'I saw you in your car. Where ... ?',a:'were you going'},
+ {t:'I saw Kate a few minutes ago. She ... for you.',a:'was looking'}]},
+'6.2':{type:'match',left:['When I got to the cafe','We fell asleep','Amy learnt Italian',"Tom didn't come out with us",'The car began to make a strange noise','The TV was on','When I first met Jessica'],
+ right:['when she was living in Rome.','she was working in a clothes shop.','when I was driving home.','but nobody was watching it.','while we were watching a film.','my friends were waiting for me.',"because he wasn't feeling well."],pairs:{0:5,1:4,2:0,3:6,4:2,5:3,6:1}},
+'6.3':{items:[{t:'I ... (see) Sue in town yesterday, but she ... (not/see) me. She ... (look) the other way.',a:"saw ... didn't see ... was looking"},{t:'I ... (cycle) home yesterday when a man ... (step) out into the road. I ... (go) quite fast, but luckily I ... (manage) to stop in time and ... (not/hit) him.',a:'was cycling ... stepped ... was going ... managed ... didn\'t hit'}]},
+'6.4':{items:[{t:'Jenny ... (wait) for me when I ... (arrive).',a:'was waiting ... arrived'},{t:'\'What ... (you/do) at this time yesterday?\' \'I was asleep.\'',a:'were you doing'},{t:'... (you/go) out last night? \'No, I was too tired.\'',a:'Did you go'},{t:'How fast ... (you/drive) when the accident ... (happen)?',a:'were you driving ... happened'},{t:'Sam ... (take) a picture of me while I ... (not/look).',a:"took ... wasn't looking"},{t:'We ... (not/know) what to do, so we ... (do) nothing.',a:"didn't know ... did"},{t:'When I last ... (see) him, he ... (try) to find a job.',a:'saw ... was trying'},{t:'I ... (walk) along the street when suddenly I ... (hear) something. Somebody ... (follow) me. I was scared and I ... (start) to run.',a:'was walking ... heard ... was following ... started'},{t:'When I was young, I ... (want) to be a pilot. Later I ... (change) my mind.',a:'wanted ... changed'},{t:'Last night I ... (drop) a plate when I ... (do) the washing up. Fortunately it ... (not/break).',a:"dropped ... was doing ... didn't break"}]}
 };
+
+/* ===== ACCORDION ===== */
+function accWrap(id,title,desc,inner){
+ const k=id.replace('.','-');
+ return `<div class="acc" data-excard="${id}" id="acc-${k}">
+ <div class="acc-head" onclick="accToggle('${k}')" tabindex="0" role="button" aria-expanded="false">
+  <span class="acc-num">${id}</span><span class="acc-title">${title}</span>
+  <span class="acc-track"><span class="acc-comet start"></span></span>
+  <span class="acc-count">0/0</span>
+  <span class="acc-reset" title="${T('بازنشانی تمرین','Reset exercise')}" onclick="event.stopPropagation();exReset('${id}')">🔄</span>
+  <span class="acc-chev">▼</span>
+ </div>
+ <div class="acc-body"><div class="acc-inner"><div class="acc-pad">
+  <div class="acc-desc">${desc}</div>${inner}
+ </div></div></div></div>`}
+function accToggle(k){const el=document.getElementById('acc-'+k);if(!el)return;
+ el.classList.toggle('open');
+ const head=el.querySelector('.acc-head');if(head)head.setAttribute('aria-expanded',el.classList.contains('open'));
+ if(el.classList.contains('open'))openAccs.add(k);else openAccs.delete(k)}
+function accAll(open){document.querySelectorAll('#contentWrapper .acc').forEach(a=>{const k=a.id.slice(4);
+ a.classList.toggle('open',open);const h=a.querySelector('.acc-head');if(h)h.setAttribute('aria-expanded',open);
+ if(open)openAccs.add(k);else openAccs.delete(k)})}
+function accTools(){return `<div class="acc-tools"><span class="lbl">${T('📝 تمرین‌ها / Exercises','📝 Exercises')}</span><button onclick="accAll(true)">${T('باز کردن همه','Open all')}</button><button onclick="accAll(false)">${T('بستن همه','Close all')}</button></div>`}
+function restoreAccs(){openAccs.forEach(k=>{const el=document.getElementById('acc-'+k);if(el){el.classList.add('open');const h=el.querySelector('.acc-head');if(h)h.setAttribute('aria-expanded','true')}})}
+function updateExProgress(id){
+ const card=document.querySelector(`[data-excard="${id}"]`);if(!card)return;
+ let total=0,ok=0;
+ const inputs=card.querySelectorAll('.fill-input');
+ if(inputs.length){total=inputs.length;ok=card.querySelectorAll('.fill-input.correct').length}
+ else{total=card.querySelectorAll('.match-item[data-side="left"]').length;ok=card.querySelectorAll('.match-item[data-side="left"].matched').length}
+ const p=total?Math.round(ok/total*100):0;
+ const comet=card.querySelector('.acc-comet');
+ if(comet){comet.style.left=p+'%';comet.classList.toggle('start',p===0)}
+ const cnt=card.querySelector('.acc-count');if(cnt)cnt.textContent=ok+'/'+total;
+ card.classList.toggle('done',total>0&&ok===total)}
+function exReset(id){
+ const card=document.querySelector(`[data-excard="${id}"]`);if(!card)return;
+ card.querySelectorAll('.fill-input').forEach(i=>{i.value='';i.classList.remove('correct','wrong')});
+ card.querySelectorAll('.match-item').forEach(m=>m.classList.remove('matched','selected','wrong-match'));
+ matchSel.L=null;matchSel.R=null;
+ Object.keys(STATE.exerciseAnswers).forEach(k=>{if(k.startsWith(id+'_'))delete STATE.exerciseAnswers[k]});
+ saveState();updateExProgress(id);showToast(T('تمرین بازنشانی شد 🔄','Exercise reset 🔄'),'success')}
 function fillRows(id,items){return items.map((it,i)=>`
  <div class="fill-row"><span class="fill-num">${i+1}</span><div style="flex:2;font-size:13px;color:var(--text-secondary)">${it.q||it.t||''}</div></div>
  <div class="fill-row" style="padding-top:0"><span class="fill-num" style="visibility:hidden">·</span>
  <input type="text" class="fill-input" data-ex="${id}" data-idx="${i}" placeholder="..." autocomplete="off">
  <span class="fill-hint">${it.h||''}</span></div>`).join('')}
 function fillCard(id,title,desc,items,verbBank,imgs){
- return `<div class="exercise-card"><div class="exercise-header"><div class="exercise-num">${id}</div>
- <div class="exercise-title"><h3>${title}</h3><p>${desc}</p></div></div>
- ${verbBank?`<div class="verb-bank2" style="margin-bottom:14px">${verbBank.map(v=>`<span class="vchip" style="cursor:default">${v}</span>`).join('')}</div>`:''}
+ return accWrap(id,title,desc,`
+ ${verbBank?`<div class="verb-bank2">${verbBank.map(v=>`<span class="vchip">${v}</span>`).join('')}</div>`:''}
  ${imgs?`<div class="exercise-images">${imgs.map((s,i)=>`<div class="exercise-image"><div class="img-num">${i+1}</div>${SVG[s]}</div>`).join('')}</div>`:''}
  ${fillRows(id,items)}
  <button class="show-answer-btn" onclick="toggleAnswer('ans${id.replace('.','_')}')">نمایش پاسخ / Show Answer</button>
- <div class="answer-reveal" id="ans${id.replace('.','_')}">${items.map((it,i)=>`<div class="ans-item"><span class="ans-num">${i+1}.</span> ${it.a}</div>`).join('')}</div></div>`}
+ <div class="answer-reveal" id="ans${id.replace('.','_')}">${items.map((it,i)=>`<div class="ans-item"><span class="ans-num">${i+1}.</span> ${it.a}</div>`).join('')}</div>`)}
 function matchCard(id,title,desc,d){
  const L=d.left.map((s,i)=>`<div class="match-item" data-side="left" data-idx="${i}">${i+1}. ${s}</div>`).join('');
  const R=d.right.map((s,i)=>`<div class="match-item" data-side="right" data-idx="${i}">${String.fromCharCode(97+i)}. ${s}</div>`).join('');
  const ans=Object.keys(d.pairs).map(k=>`<div class="ans-item"><span class="ans-num">${+k+1}.</span> ${String.fromCharCode(97+d.pairs[k])}</div>`).join('');
- return `<div class="exercise-card"><div class="exercise-header"><div class="exercise-num">${id}</div>
- <div class="exercise-title"><h3>${title}</h3><p>${desc}</p></div></div>
+ return accWrap(id,title,desc,`
  <div class="match-container"><div class="match-col">${L}</div><div class="match-connector">⟷</div><div class="match-col">${R}</div></div>
  <button class="show-answer-btn" onclick="toggleAnswer('ans${id.replace('.','_')}')">نمایش پاسخ / Show Answer</button>
- <div class="answer-reveal" id="ans${id.replace('.','_')}">${ans}</div></div>`}
+ <div class="answer-reveal" id="ans${id.replace('.','_')}">${ans}</div>`)}
 function toggleAnswer(id){document.getElementById(id).classList.toggle('show')}
+
+/* ===== HOME ===== */
+function renderHome(){
+ const units=getAllUnits();const done=units.filter(u=>STATE.progress[u.id]).length;
+ const pct=Math.round(done/units.length*100);
+ const C=2*Math.PI*56;const deg=pct*3.6;
+ const answered=Object.keys(STATE.exerciseAnswers).length;
+ const cats=UNITS_DATA.map(cat=>{const d=cat.units.filter(u=>STATE.progress[u.id]).length;
+  return `<div class="home-cat" onclick="gotoUnit(${cat.units[0].id})"><h4>${cat.category}</h4>
+  <div class="bar"><i style="width:${Math.round(d/cat.units.length*100)}%"></i></div>
+  <div class="cnt">${d} / ${cat.units.length} ${T('تکمیل','done')}</div></div>`}).join('');
+ const chips=units.slice(0,6).map(u=>`<span class="home-chip ${STATE.progress[u.id]?'done':''}" onclick="gotoUnit(${u.id})">Unit ${u.id} ${STATE.progress[u.id]?'✓':''}</span>`).join('');
+ const feats=[
+  {e:'🎭',t:T('صحنه کنش‌ها','Action Stage'),d:T('یونیت 1 - سه‌بعدی','Unit 1 - 3D'),u:1},
+  {e:'🎻',t:T('موتزارت','Mozart Life'),d:T('یونیت 5 - سه‌بعدی','Unit 5 - 3D'),u:5},
+  {e:'⏰',t:T('اسلایدر تنیس','Tennis Slider'),d:T('یونیت 6','Unit 6'),u:6},
+  {e:'🎮',t:T('بازی State/Action','State/Action Game'),d:T('یونیت 4','Unit 4'),u:4}
+ ].map(f=>`<div class="home-feat" onclick="gotoUnit(${f.u})"><span class="em">${f.e}</span><h4>${f.t}</h4><p>${f.d}</p></div>`).join('');
+ return `
+ <div class="home-hero">
+  <div class="home-hero-txt">
+   <div class="home-title">📚 ${T('گرامر انگلیسی تعاملی','Interactive English Grammar')}</div>
+   <div class="home-sub">${T('یادگیری زبان با صحنه‌های سه‌بعدی، تمرین‌های تعاملی و توضیح فارسی — بر پایه English Grammar in Use','Language learning with 3D scenes, interactive exercises & Persian notes — based on English Grammar in Use')}</div>
+   <button class="home-continue" onclick="gotoUnit(${STATE.continueUnit||1})">▶️ ${T('ادامه یادگیری: یونیت '+(STATE.continueUnit||1),'Continue: Unit '+(STATE.continueUnit||1))}</button>
+  </div>
+  <div class="home-ring-wrap">
+   <svg viewBox="0 0 140 140" class="hring">
+    <circle cx="70" cy="70" r="56" class="hring-bg"/>
+    <circle cx="70" cy="70" r="56" class="hring-fg" transform="rotate(-90 70 70)" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C*(1-pct/100)).toFixed(2)}"/>
+    <g transform="rotate(${deg} 70 70)"><circle cx="70" cy="22" r="4" class="hring-comet2"/><circle cx="70" cy="14" r="6" class="hring-comet"/></g>
+    <text x="70" y="78" class="hring-txt">${pct}%</text>
+   </svg>
+  </div>
+  <div class="home-clock"><span class="tm" id="liveTime">--:--:--</span> · <span id="liveDate">--</span><br>Right now, you <span class="verb">are studying</span> English grammar 📚</div>
+ </div>
+ <div class="home-sec">📊 ${T('آمار شما','Your stats')}</div>
+ <div class="home-stats">
+  <div class="home-stat"><div class="n">${done}</div><div class="l">${T('یونیت تکمیل‌شده','Units completed')}</div></div>
+  <div class="home-stat"><div class="n">${answered}</div><div class="l">${T('پاسخ ثبت‌شده','Answers saved')}</div></div>
+  <div class="home-stat"><div class="n">${units.length}</div><div class="l">${T('کل یونیت‌ها','Total units')}</div></div>
+ </div>
+ <div class="home-sec">🚀 ${T('یونیت‌های دارای محتوا','Units with content')}</div>
+ <div class="home-chips">${chips}</div>
+ <div class="home-sec">✨ ${T('تجربه‌های تعاملی','Interactive experiences')}</div>
+ <div class="home-feats">${feats}</div>
+ <div class="home-sec">🗂️ ${T('دسته‌بندی‌ها','Categories')}</div>
+ <div class="home-cats">${cats}</div>`}
 
 /* ===== UNIT RENDERERS ===== */
 function renderUnit1(){return `
@@ -619,185 +962,228 @@ function renderUnit1(){return `
 <div class="section-content">
 <div class="example-box"><div class="en">Sarah is in her car. She is on her way to work.<br>She's <mark>driving</mark> to work. (= She is driving ...)</div><div class="fa">سارا در ماشینش است و دارد رانندگی می‌کند - همین الان، در لحظه صحبت.</div></div>
 <p dir="ltr">This means: she is driving now, at the time of speaking. The action is not finished.</p>
-<p dir="ltr" style="margin-top:10px"><span class="verb-form">am/is/are</span> + <span class="verb-form">-ing</span> = <b>present continuous</b>:</p>
 <div class="grammar-table"><div class="cell header">I</div><div class="cell header">am</div><div class="cell header">(= I'm)</div>
 <div class="verb-list"><div>driving</div><div>working</div><div>doing etc.</div></div>
 <div class="cell">he/she/it</div><div class="cell">is</div><div class="cell">(= he's etc.)</div>
 <div class="cell">we/you/they</div><div class="cell">are</div><div class="cell">(= we're etc.)</div></div>
 <div class="image-container">${SVG.sarah_car}</div>
-<div class="example-box"><div class="en" style="font-weight:700">مثال‌های بیشتر / More examples:</div></div>
-<ul class="example-list"><li><span class="en">Look! The bus <b>is coming</b>. 🚌</span></li><li><span class="en">I <b>am reading</b> a great book right now. 📖</span></li><li><span class="en">They <b>are playing</b> football in the park. ⚽</span></li><li><span class="en">She <b>is cooking</b> dinner for her family. 🍳</span></li><li><span class="en">The children <b>are sleeping</b> quietly. 😴</span></li></ul>
 </div></div>
-<div class="section"><div class="section-header"><div class="section-letter">B</div><div class="section-title">I am doing = started but not finished (in the middle of it)</div></div>
+<div class="section"><div class="section-header"><div class="section-letter">B</div><div class="section-title">I am doing = started but not finished</div></div>
 <div class="section-content">
-<ul class="example-list"><li><span class="en">Please don't make so much noise. <b>I'm trying</b> to work. <span class="wrong">(not try)</span></span></li><li><span class="en">'Where's Mark?' '<b>He's having</b> a shower.' <span class="wrong">(not He has)</span></span></li><li><span class="en">Let's go out now. It <b>isn't raining</b> any more.</span></li><li><span class="en">How's your new job? <b>Are you enjoying</b> it?</span></li><li><span class="en">What's all that noise? What's <b>going on</b>? / What's <b>happening</b>?</span></li></ul>
-<p dir="ltr" style="margin-top:12px">Sometimes the action is <i>not</i> happening at the time of speaking:</p>
+<ul class="example-list"><li><span class="en">Please don't make so much noise. <b>I'm trying</b> to work. <span class="wrong">(not try)</span></span></li><li><span class="en">'Where's Mark?' '<b>He's having</b> a shower.'</span></li><li><span class="en">It <b>isn't raining</b> any more.</span></li><li><span class="en">What's <b>going on</b>? / What's <b>happening</b>?</span></li></ul>
 <div class="image-container">${SVG.steve_phone}</div>
-<p dir="ltr">Steve says <b>'I'm reading ...'</b> but he is <i>not</i> reading the book at the time of speaking. He has started it and is in the middle of it.</p>
-<ul class="example-list"><li><span class="en">Kate wants to work in Italy, so she's <b>learning</b> Italian.</span></li><li><span class="en">Some friends of mine are <b>building</b> their own house.</span></li></ul>
-<div class="example-box"><div class="en" style="font-weight:700">مثال‌های بیشتر / More examples:</div></div>
-<ul class="example-list"><li><span class="en">I <b>am studying</b> medicine at university. 🎓</span></li><li><span class="en">She <b>is writing</b> a novel this year. ✍️</span></li><li><span class="en">They <b>are renovating</b> their kitchen. 🔨</span></li><li><span class="en">He <b>is training</b> for the marathon. 🏃</span></li></ul>
+<p dir="ltr">Steve says <b>'I'm reading ...'</b> but he is <i>not</i> reading at the time of speaking. He is in the middle of the book.</p>
 </div></div>
-<div class="section"><div class="section-header"><div class="section-letter">C</div><div class="section-title">with today / this week / this year (periods around now)</div></div>
-<div class="section-content">
-<ul class="example-list"><li><span class="en">A: You're <b>working</b> hard <b>today</b>. <span class="wrong">(not You work hard today)</span></span></li><li><span class="en">B: Yes, I have a lot to do.</span></li><li><span class="en">The company I work for <b>isn't doing</b> so well <b>this year</b>.</span></li></ul>
-<div class="example-box"><div class="en" style="font-weight:700">مثال‌های بیشتر / More examples:</div></div>
-<ul class="example-list"><li><span class="en">I <b>am reading</b> three books <b>this month</b>. 📚</span></li><li><span class="en">She <b>is staying</b> with her parents <b>this week</b>. 🏠</span></li><li><span class="en">We <b>are saving</b> money <b>this year</b> for a new car. 💰</span></li></ul>
-</div></div>
+<div class="section"><div class="section-header"><div class="section-letter">C</div><div class="section-title">with today / this week / this year</div></div>
+<div class="section-content"><ul class="example-list"><li><span class="en">You're <b>working</b> hard <b>today</b>.</span></li><li><span class="en">The company <b>isn't doing</b> so well <b>this year</b>.</span></li></ul></div></div>
 <div class="section"><div class="section-header"><div class="section-letter">D</div><div class="section-title">A change that has started to happen</div></div>
 <div class="section-content">
 <div class="verb-groups"><div class="verb-group">getting, becoming<br>starting, beginning</div><div class="verb-group">changing, improving<br>increasing, rising, falling, growing</div></div>
-<ul class="example-list"><li><span class="en">Is your English <b>getting</b> better? <span class="wrong">(not Does ... get)</span></span></li><li><span class="en">The population of the world <b>is increasing</b> very fast.</span></li><li><span class="en">At first I didn't like my job, but I'm <b>starting</b> to enjoy it now.</span></li></ul>
-<div class="example-box"><div class="en" style="font-weight:700">مثال‌های بیشتر / More examples:</div></div>
-<ul class="example-list"><li><span class="en">The weather <b>is getting</b> warmer. 🌡️</span></li><li><span class="en">Your pronunciation <b>is improving</b> every day. 🗣️</span></li><li><span class="en">The cost of living <b>is rising</b> quickly. 💸</span></li><li><span class="en">Technology <b>is changing</b> our lives rapidly. 💻</span></li></ul>
+<ul class="example-list"><li><span class="en">Is your English <b>getting</b> better?</span></li><li><span class="en">The population <b>is increasing</b> very fast.</span></li></ul>
 </div></div>
 <div class="live-clock"><div class="time" id="liveTime">--:--:--</div><div class="date" id="liveDate">--</div><div class="sentence">Right now, you <span class="verb">are studying</span> English grammar. 📚</div></div>
 <div class="section"><div class="section-header"><div class="section-letter" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)">3D</div><div class="section-title">صحنه تعاملی - هر جمله، یک کنش</div></div>
 <div class="section-content">
-<p dir="ltr">Click a chip: the actor walks in and performs the action. 🖱️ Drag = rotate · Wheel = zoom · Double-click = reset view</p>
+<p dir="ltr">Click a chip: the actor walks in and performs the action. 🖱️ Drag = rotate · Wheel = zoom · DblClick = reset</p>
 <div class="stage-chips" id="stageChips"></div>
 <div class="scene-3d-container" id="scene3d"><div class="scene-3d-overlay">🎮 Drag = rotate · Wheel = zoom · DblClick = reset</div></div>
 <div class="stage-cap"><span id="stageCapEn"></span></div>
 <div class="stage-cap-fa" id="stageCapFa" hidden></div>
 <div class="stage-tools"><button id="btnAuto">▶️ Auto</button><button id="btnFA">🌐 فارسی</button></div>
 </div></div></div>
+${accTools()}
 ${fillCard('1.1',"What's happening in the pictures?",'Choose from these verbs:',EX['1.1'].items,EX['1.1'].verbs,EX['1.1'].imgs)}
 ${matchCard('1.2','Match the sentences','The sentences on the right follow those on the left.',EX['1.2'])}
 ${fillCard('1.3','Write questions','Use the present continuous.',EX['1.3'].items)}
-${fillCard('1.4','Put the verb into the correct form','positive (I\'m doing) or negative (I\'m not doing)',EX['1.4'].items)}`}
+${fillCard('1.4','Correct form','positive (I\'m doing) or negative (I\'m not doing)',EX['1.4'].items)}`}
 function renderUnit2(){return `
 <div class="lesson-card"><div class="lesson-header"><div class="unit-badge"><span class="big">2</span><span>UNIT</span></div>
 <div class="lesson-title"><h1>Present simple (I do)</h1><div class="subtitle">حال ساده - عادت‌ها و حقایق کلی</div></div></div>
 <div class="section"><div class="section-header"><div class="section-letter">A</div><div class="section-title">Study this example situation</div></div>
 <div class="section-content">
 <div class="image-container">${SVG.alex_bed}</div>
-<div class="example-box"><div class="en">Alex is a bus driver, but now he is in bed asleep.<br>He is not driving a bus. (He is asleep.)<br>but He <mark>drives</mark> a bus. He is a bus driver.</div><div class="fa">الکس راننده اتوبوس است - نه یعنی الان رانندگی می‌کند، یعنی شغل او این است.</div></div>
+<div class="example-box"><div class="en">Alex is a bus driver, but now he is in bed asleep.<br>He is not driving a bus. but He <mark>drives</mark> a bus.</div><div class="fa">الکس راننده اتوبوس است - شغل او این است، نه اینکه الان رانندگی کند.</div></div>
 <div class="grammar-table" style="grid-template-columns:auto auto auto"><div class="cell">I/we/you/they</div><div class="cell header">drive / work / do</div><div class="cell">etc.</div>
 <div class="cell">he/she/it</div><div class="cell header">drives / works / does</div><div class="cell">etc.</div></div>
 </div></div>
 <div class="section"><div class="section-header"><div class="section-letter">B</div><div class="section-title">Things in general / repeated / always true</div></div>
 <div class="section-content">
-<ul class="example-list"><li><span class="en">Nurses <b>look</b> after patients in hospitals.</span></li><li><span class="en">I usually <b>go</b> away at weekends.</span></li><li><span class="en">The earth <b>goes</b> round the sun.</span></li><li><span class="en">The cafe <b>opens</b> at 7.30 in the morning.</span></li></ul>
+<ul class="example-list"><li><span class="en">Nurses <b>look</b> after patients in hospitals.</span></li><li><span class="en">The earth <b>goes</b> round the sun.</span></li><li><span class="en">The cafe <b>opens</b> at 7.30.</span></li></ul>
 <div class="verb-groups"><div class="verb-group">I <b>work</b> · but · he <b>works</b><br>they <b>teach</b> · but · my sister <b>teaches</b></div><div class="verb-group">you <b>go</b> · but · it <b>goes</b><br>I <b>have</b> · but · he <b>has</b></div></div>
-<p dir="ltr">For spelling (-s or -es), see Appendix 6.</p>
-<div class="example-box"><div class="en" style="font-weight:700">مثال‌های بیشتر / More examples:</div></div>
-<ul class="example-list"><li><span class="en">Water <b>boils</b> at 100 degrees Celsius. 💧</span></li><li><span class="en">Banks <b>open</b> at 9 o'clock in Iran. 🏦</span></li><li><span class="en">My father <b>watches</b> the news every night. 📺</span></li><li><span class="en">Cats <b>hate</b> getting wet. 🐱</span></li></ul>
 </div></div>
 <div class="section"><div class="section-header"><div class="section-letter">C</div><div class="section-title">do / does for questions and negatives</div></div>
 <div class="section-content">
-<div class="grammar-table" style="grid-template-columns:auto auto auto"><div class="cell header">do</div><div class="cell">I/we/you/they</div><div class="cell">work? / drive? / do?</div>
-<div class="cell header">does</div><div class="cell">he/she/it</div><div class="cell"></div>
-<div class="cell">I/we/you/they<br>he/she/it</div><div class="cell header">don't<br>doesn't</div><div class="cell">work / drive / do</div></div>
-<ul class="example-list"><li><span class="en">I come from Canada. Where <b>do</b> you <b>come</b> from?</span></li><li><span class="en">I <b>don't go</b> away very often.</span></li><li><span class="en">What <b>does</b> this word <b>mean</b>? <span class="wrong">(not What means ...)</span></span></li><li><span class="en">Rice <b>doesn't grow</b> in cold climates.</span></li></ul>
-<p dir="ltr" style="margin-top:10px"><b>do</b> can also be the main verb:</p>
-<ul class="example-list"><li><span class="en">'What <b>do</b> you <b>do</b>?' 'I work in a shop.'</span></li><li><span class="en">He's always so lazy. He <b>doesn't do</b> anything to help.</span></li></ul>
+<ul class="example-list"><li><span class="en">Where <b>do</b> you <b>come</b> from?</span></li><li><span class="en">I <b>don't go</b> away very often.</span></li><li><span class="en">What <b>does</b> this word <b>mean</b>? <span class="wrong">(not What means ...)</span></span></li><li><span class="en">'What <b>do</b> you <b>do</b>?' 'I work in a shop.'</span></li></ul>
 </div></div>
-<div class="section"><div class="section-header"><div class="section-letter">D</div><div class="section-title">How often: every morning / usually / always ...</div></div>
+<div class="section"><div class="section-header"><div class="section-letter">D</div><div class="section-title">How often: every morning / usually ...</div></div>
 <div class="section-content">
-<ul class="example-list"><li><span class="en">I <b>get up</b> at 8 o'clock <b>every morning</b>.</span></li><li><span class="en"><b>How often do</b> you <b>go</b> to the dentist?</span></li><li><span class="en">Julie <b>doesn't drink</b> tea <b>very often</b>.</span></li><li><span class="en">Robert usually <b>goes</b> away <b>two or three times a year</b>.</span></li></ul>
-<div class="example-box"><div class="en" style="font-weight:700">🛠️ Habit Builder - جمله عادت خودت را بساز:</div>
+<ul class="example-list"><li><span class="en">I <b>get up</b> at 8 o'clock <b>every morning</b>.</span></li><li><span class="en"><b>How often do</b> you <b>go</b> to the dentist?</span></li></ul>
+<div class="example-box"><div class="en" style="font-weight:700">🛠️ Habit Builder:</div>
 <div class="habit-form">
 <select id="hbSubj"><option value="I">I</option><option value="you">You</option><option value="we">We</option><option value="they">They</option><option value="he">He</option><option value="she">She</option><option value="it">It</option></select>
 <input type="text" id="hbVerb" placeholder="verb (e.g. watch / study / go)">
 <select id="hbFreq"><option>every day</option><option>every morning</option><option>at weekends</option><option>twice a week</option><option>usually</option><option>often</option><option>never</option></select>
-<button class="show-answer-btn" style="margin:0" onclick="buildHabit()">بساز جمله ✨</button>
-</div>
-<div class="habit-out" id="hbOut"></div>
-<div class="fa" style="font-size:12px;margin-top:6px">💡 قانون: برای he/she/it به فعل <b>-s</b> یا <b>-es</b> اضافه می‌شود (watch→watches، study→studies، go→goes).</div></div>
+<button class="show-answer-btn" style="margin:0" onclick="buildHabit()">بساز جمله ✨</button></div>
+<div class="habit-out" id="hbOut"></div></div>
 </div></div>
-<div class="section"><div class="section-header"><div class="section-letter">E</div><div class="section-title">I promise / I apologise / I suggest ... (performative verbs)</div></div>
+<div class="section"><div class="section-header"><div class="section-letter">E</div><div class="section-title">I promise / I apologise / I suggest (performative)</div></div>
 <div class="section-content">
-<div class="example-box" style="border-color:var(--accent-warning)"><div class="fa" style="font-size:14px">🔑 <b>نکته کلیدی به فارسی:</b> این افعال «کنشی-گفتاری» هستند؛ یعنی <b>خودِ گفتنِ جمله = انجامِ عمل</b>. وقتی می‌گویید <span class="verb-form">I promise</span>، در همان لحظه دارید قول می‌دهید. به همین دلیل با حال ساده می‌آید: <span class="wrong">(not I am promising)</span></div></div>
-<ul class="example-list"><li><span class="en">I <b>promise</b> I won't be late. <span class="wrong">(not I'm promising)</span></span></li><li><span class="en">'What do you <b>suggest</b> I do?' 'I <b>suggest</b> that you ...'</span></li></ul>
-<p dir="ltr" style="margin-top:10px">In the same way: <span class="verb-form">I apologise</span> · <span class="verb-form">I advise</span> · <span class="verb-form">I insist</span> · <span class="verb-form">I agree</span> · <span class="verb-form">I refuse</span></p>
-<div class="example-box"><div class="en" style="font-weight:700">مثال‌های بیشتر / More examples:</div></div>
-<ul class="example-list"><li><span class="en">I <b>apologise</b> for the delay. 🙏</span></li><li><span class="en">I <b>insist</b> on paying for dinner. 💳</span></li><li><span class="en">I <b>refuse</b> to argue about it. 🚫</span></li><li><span class="en">I <b>agree</b> with your opinion. ✅</span></li></ul>
+<div class="example-box" style="border-color:var(--accent-warning)"><div class="fa" style="font-size:14px">🔑 خودِ گفتنِ جمله = انجامِ عمل: وقتی می‌گویید <span class="verb-form">I promise</span> همان لحظه قول می‌دهید → حال ساده: <span class="wrong">(not I am promising)</span></div></div>
+<ul class="example-list"><li><span class="en">I <b>promise</b> I won't be late.</span></li><li><span class="en">I <b>suggest</b> that you wait.</span></li><li><span class="en">I <b>apologise</b> / I <b>insist</b> / I <b>agree</b> / I <b>refuse</b></span></li></ul>
 </div></div></div>
+${accTools()}
 ${fillCard('2.1','Complete the sentences','using the following verbs:',EX['2.1'].items,EX['2.1'].verbs)}
-${fillCard('2.2','Put the verb into the correct form','',EX['2.2'].items)}
+${fillCard('2.2','Correct form','',EX['2.2'].items)}
 ${fillCard('2.3','Complete the sentences','Sometimes you need the negative.',EX['2.3'].items,EX['2.3'].verbs)}
 ${fillCard('2.4','Ask Lisa questions','Write the questions.',EX['2.4'].items)}
 ${fillCard('2.5','Complete using the following','',EX['2.5'].items,EX['2.5'].verbs)}`}
 function renderUnit3(){return `
 <div class="lesson-card"><div class="lesson-header"><div class="unit-badge"><span class="big">3</span><span>UNIT</span></div>
-<div class="lesson-title"><h1>Present continuous and present simple 1</h1><div class="subtitle">(I am doing and I do) - مقایسه دو زمان</div></div></div>
-<div class="section"><div class="section-header"><div class="section-letter">A</div><div class="section-title">Compare - با دکمه‌ها تفاوت را ببینید</div></div>
+<div class="lesson-title"><h1>Present continuous and present simple 1</h1><div class="subtitle">(I am doing and I do)</div></div></div>
+<div class="section"><div class="section-header"><div class="section-letter">A</div><div class="section-title">Compare</div></div>
 <div class="section-content">
-<div class="tl-toggle"><button class="tl-btn on" id="tlNow" onclick="tlSet('now')">now (اکنون)</button><button class="tl-btn" id="tlAlways" onclick="tlSet('always')">always / every day (همیشه)</button></div>
+<div class="tl-toggle"><button class="tl-btn on" id="tlNow" onclick="tlSet('now')">now (اکنون)</button><button class="tl-btn" id="tlAlways" onclick="tlSet('always')">always / every day</button></div>
 <div class="timeline-wrap">
 <div class="tl-col hot" id="tlCont"><h4>present continuous (I am doing)</h4>
-<p dir="ltr" style="font-size:13px">For things happening at or around the time of speaking. The action is not complete.</p>
 <div class="tl-bar"><div class="now-dot"></div></div><div class="tl-labels"><span>past</span><span>now</span><span>future</span></div>
-<ul class="example-list"><li><span class="en">The water <b>is boiling</b>. Be careful.</span></li><li><span class="en">It <b>isn't raining</b> now.</span></li><li><span class="en">I'm <b>getting</b> hungry.</span></li></ul>
-<p dir="ltr" style="font-size:12px;margin-top:8px"><i>temporary:</i> I'm <b>living</b> with some friends until I find a place of my own.</p></div>
+<ul class="example-list"><li><span class="en">The water <b>is boiling</b>.</span></li><li><span class="en">I'm <b>getting</b> hungry.</span></li><li><span class="en">I'm <b>living</b> with friends (temporary).</span></li></ul></div>
 <div class="tl-col" id="tlSimp"><h4>present simple (I do)</h4>
-<p dir="ltr" style="font-size:13px">For things in general or things that happen repeatedly.</p>
 <div class="tl-bar"><div class="always-arrow"></div></div><div class="tl-labels"><span>past</span><span>now</span><span>future</span></div>
-<ul class="example-list"><li><span class="en">Water <b>boils</b> at 100 degrees Celsius.</span></li><li><span class="en">It <b>doesn't rain</b> much in summer.</span></li><li><span class="en">I always <b>get</b> hungry in the afternoon.</span></li></ul>
-<p dir="ltr" style="font-size:12px;margin-top:8px"><i>permanent:</i> My parents <b>live</b> in London. They have lived there all their lives.</p></div>
+<ul class="example-list"><li><span class="en">Water <b>boils</b> at 100°C.</span></li><li><span class="en">I always <b>get</b> hungry.</span></li><li><span class="en">My parents <b>live</b> in London (permanent).</span></li></ul></div>
 </div></div></div>
 <div class="section"><div class="section-header"><div class="section-letter">B</div><div class="section-title">I always do and I'm always doing</div></div>
 <div class="section-content">
-<p dir="ltr"><b>I always do</b> = I do it every time:</p>
-<ul class="example-list"><li><span class="en">I <b>always go</b> to work by car. <span class="wrong">(not I'm always going)</span></span></li></ul>
-<p dir="ltr" style="margin-top:10px"><b>I'm always doing</b> = I do it too often, more than normal (complaint):</p>
-<div class="image-container">${SVG.keys_svg}</div>
+<p dir="ltr"><b>I always do</b> = every time: I <b>always go</b> to work by car. <span class="wrong">(not I'm always going)</span></p>
+<p dir="ltr"><b>I'm always doing</b> = too often (complaint):</p>
 <div class="keys-stage"><span class="person">🧍</span><span class="key">🔑</span><span class="key k2">🔑</span><span class="key k3">🔑</span></div>
-<div class="keys-caption">I'm always losing my keys! (= I lose them too often)</div>
-<ul class="example-list"><li><span class="en">Paul is never satisfied. He's <b>always complaining</b>.</span></li><li><span class="en">You're <b>always looking</b> at your phone. Don't you have anything else to do?</span></li></ul>
-<div class="example-box"><div class="en" style="font-weight:700">مثال‌های بیشتر / More examples:</div></div>
-<ul class="example-list"><li><span class="en">She's <b>always interrupting</b> me! 😤</span></li><li><span class="en">That dog is <b>always barking</b> at night. 🐕</span></li><li><span class="en">I <b>always brush</b> my teeth before bed. 🪥</span></li></ul>
+<div class="keys-caption">I'm always losing my keys!</div>
+<ul class="example-list"><li><span class="en">He's <b>always complaining</b>.</span></li><li><span class="en">You're <b>always looking</b> at your phone.</span></li></ul>
 </div></div></div>
+${accTools()}
 ${fillCard('3.1','Are the underlined verbs OK?','Correct them where necessary.',EX['3.1'].items)}
-${fillCard('3.2','Present continuous or present simple?','',EX['3.2'].items)}
-${fillCard('3.3','Put the verb into the correct form','',EX['3.3'].items)}
+${fillCard('3.2','Continuous or simple?','',EX['3.2'].items)}
+${fillCard('3.3','Correct form','',EX['3.3'].items)}
 ${fillCard('3.4',"Finish B's sentences",'Use always + -ing.',EX['3.4'].items)}`}
 const GAME_VERBS=[{v:'like',s:1},{v:'run',s:0},{v:'know',s:1},{v:'eat',s:0},{v:'want',s:1},{v:'play',s:0},{v:'believe',s:1},{v:'sleep',s:0},{v:'understand',s:1},{v:'write',s:0},{v:'seem',s:1},{v:'drive',s:0},{v:'prefer',s:1},{v:'rain',s:0},{v:'belong',s:1},{v:'work',s:0},{v:'contain',s:1},{v:'cook',s:0},{v:'remember',s:1},{v:'dance',s:0}];
 function renderUnit4(){return `
 <div class="lesson-card"><div class="lesson-header"><div class="unit-badge"><span class="big">4</span><span>UNIT</span></div>
 <div class="lesson-title"><h1>Present continuous and present simple 2</h1><div class="subtitle">افعال State و افعال Action</div></div></div>
-<div class="section"><div class="section-header"><div class="section-letter">A</div><div class="section-title">State verbs are not normally used in the continuous</div></div>
+<div class="section"><div class="section-header"><div class="section-letter">A</div><div class="section-title">State verbs ≠ continuous</div></div>
 <div class="section-content">
-<p dir="ltr">We use continuous forms (I'm waiting, it's raining) for actions that have started but not finished. But verbs like <span class="verb-form">know</span> and <span class="verb-form">like</span> are not normally continuous:</p>
-<div class="example-box"><div class="en">We say 'I <b>know</b>', 'they <b>like</b>'. <span class="wrong">(not I am knowing / they are liking)</span></div></div>
 <div class="verb-groups"><div class="verb-group">like · want · need · prefer<br>know · realise · understand · recognise<br>believe · suppose · remember · mean</div><div class="verb-group">belong · fit · contain · consist · seem</div></div>
-<ul class="example-list"><li><span class="en">I'm hungry. I <b>want</b> something to eat. <span class="wrong">(not I'm wanting)</span></span></li><li><span class="en"><b>Do</b> you <b>understand</b> what I <b>mean</b>?</span></li><li><span class="en">Anna <b>doesn't seem</b> very happy right now.</span></li></ul>
+<ul class="example-list"><li><span class="en">I <b>want</b> something to eat. <span class="wrong">(not I'm wanting)</span></span></li><li><span class="en">Anna <b>doesn't seem</b> happy.</span></li></ul>
 </div></div>
 <div class="section"><div class="section-header"><div class="section-letter">B</div><div class="section-title">think: believe vs consider</div></div>
 <div class="section-content">
-<p dir="ltr">When <b>think</b> means 'believe / have an opinion' → <b>simple</b>:</p>
-<ul class="example-list"><li><span class="en">I <b>think</b> Mary is Canadian, but I'm not sure. <span class="wrong">(not I'm thinking)</span></span></li><li><span class="en">What do you <b>think</b> of my idea?</span></li></ul>
-<p dir="ltr" style="margin-top:10px">When <b>think</b> means 'consider' → <b>continuous</b> possible:</p>
-<ul class="example-list"><li><span class="en">I'm <b>thinking</b> about what happened.</span></li><li><span class="en">Nicky is <b>thinking</b> of giving up her job.</span></li></ul>
-<div class="example-box" style="border-color:var(--accent-warning)"><div class="fa" style="font-weight:700">🎯 چالش think: کدام یعنی «الان دارد در نظر می‌گیرد»؟ روی کارت درست کلیک کن:</div>
+<ul class="example-list"><li><span class="en">I <b>think</b> Mary is Canadian. (= opinion)</span></li><li><span class="en">I'm <b>thinking</b> about what happened. (= considering)</span></li></ul>
+<div class="example-box" style="border-color:var(--accent-warning)"><div class="fa" style="font-weight:700">🎯 چالش think: کدام یعنی «الان در نظر گرفتن»؟</div>
 <div class="think-cards"><div class="think-card" onclick="thinkPick(this,false)">I think it's a good idea.</div><div class="think-card" onclick="thinkPick(this,true)">I'm thinking about the problem.</div></div>
 <div id="thinkFb" style="font-size:13px;text-align:center"></div></div>
 </div></div>
 <div class="section"><div class="section-header"><div class="section-letter">C</div><div class="section-title">see · hear · smell · taste · look · feel</div></div>
-<div class="section-content">
-<ul class="example-list"><li><span class="en"><b>Do</b> you <b>see</b> that man over there? <span class="wrong">(not are you seeing)</span></span></li><li><span class="en">The room <b>smells</b>. Let's open a window.</span></li><li><span class="en">This soup <b>doesn't taste</b> very good.</span></li></ul>
-<p dir="ltr" style="margin-top:10px">For how somebody looks/feels now, simple or continuous both work:</p>
-<ul class="example-list"><li><span class="en">You <b>look</b> well today. / You<b>'re looking</b> well today.</span></li><li><span class="en">How <b>do</b> you <b>feel</b> now? / How <b>are</b> you <b>feeling</b> now?</span></li><li><span class="en"><i>but:</i> I usually <b>feel</b> tired in the morning. <span class="wrong">(not I'm usually feeling)</span></span></li></ul>
-</div></div>
-<div class="section"><div class="section-header"><div class="section-letter">D</div><div class="section-title">am/is/are being = behaving now (not personality)</div></div>
-<div class="section-content">
-<ul class="example-list"><li><span class="en">I can't understand why he's <b>being</b> so selfish.</span></li><li><span class="en">'The path is icy. Don't slip.' 'Don't worry. I'm <b>being</b> very careful.'</span></li></ul>
-<p dir="ltr" style="margin-top:10px">Compare:</p>
-<ul class="example-list"><li><span class="en">He never thinks about other people. He<b>'s</b> very selfish. (general)</span></li><li><span class="en">I don't like to take risks. I<b>'m</b> a very careful person.</span></li><li><span class="en">Sam <b>is</b> ill. <span class="wrong">(not is being ill)</span></span></li><li><span class="en"><b>Are</b> you tired? <span class="wrong">(not Are you being tired)</span></span></li></ul>
-</div></div>
+<div class="section-content"><ul class="example-list"><li><span class="en"><b>Do</b> you <b>see</b> that man? <span class="wrong">(not are you seeing)</span></span></li><li><span class="en">You <b>look</b> well today. / You<b>'re looking</b> well.</span></li></ul></div></div>
+<div class="section"><div class="section-header"><div class="section-letter">D</div><div class="section-title">am/is/are being = behaving now</div></div>
+<div class="section-content"><ul class="example-list"><li><span class="en">He's <b>being</b> selfish. (now)</span></li><li><span class="en">He<b>'s</b> very selfish. (general)</span></li><li><span class="en">Sam <b>is</b> ill. <span class="wrong">(not is being ill)</span></span></li></ul></div></div>
 <div class="section"><div class="section-header"><div class="section-letter" style="background:linear-gradient(135deg,#10b981,#06b6d4)">🎮</div><div class="section-title">بازی: State یا Action؟</div></div>
 <div class="section-content">
-<p>روی هر فعل کلیک کن، سپس آن را در سبد درست بگذار:</p>
-<div class="verb-bank2" id="gameBank">${GAME_VERBS.map((g,i)=>`<span class="vchip" data-i="${i}" onclick="gameSel(this)">${g.v}</span>`).join('')}</div>
+<div class="verb-bank2" id="gameBank">${GAME_VERBS.map((g,i)=>`<span class="vchip" style="cursor:pointer" data-i="${i}" onclick="gameSel(this)">${g.v}</span>`).join('')}</div>
 <div class="game-zones">
-<div class="drop-zone" id="zoneState" onclick="gameDrop(1)"><h4>🧠 STATE (حالت - بدون continuous)</h4></div>
-<div class="drop-zone" id="zoneAction" onclick="gameDrop(0)"><h4>🏃 ACTION (کنش - با continuous)</h4></div>
-</div>
+<div class="drop-zone" id="zoneState" onclick="gameDrop(1)"><h4>🧠 STATE</h4></div>
+<div class="drop-zone" id="zoneAction" onclick="gameDrop(0)"><h4>🏃 ACTION</h4></div></div>
 <div class="game-score" id="gameScore">امتیاز: 0 / ${GAME_VERBS.length}</div>
 <button class="show-answer-btn" onclick="gameReset()">شروع دوباره 🔄</button>
+</div></div>
+<div class="example-box" style="border-color:var(--accent-warning);text-align:center;padding:24px">🚧 <b>تمرین‌های کتاب یونیت 4</b><br><span style="font-size:13px">به زودی با ارسال تصویر صفحه تمرین‌ها اضافه می‌شود. فعلاً با بازی بالا تمرین کنید! 🎮</span></div></div>`}
+function renderUnit5(){return `
+<div class="lesson-card"><div class="lesson-header"><div class="unit-badge"><span class="big">5</span><span>UNIT</span></div>
+<div class="lesson-title"><h1>Past simple (I did)</h1><div class="subtitle">گذشته ساده - کارهای تمام‌شده در گذشته</div></div></div>
+<div class="section"><div class="section-header"><div class="section-letter">A</div><div class="section-title">Study this example</div></div>
+<div class="section-content">
+<div class="image-container">${SVG.mozart_bust}</div>
+<div class="example-box"><div class="en">Wolfgang Amadeus Mozart <b>was</b> an Austrian musician and composer. He <b>lived</b> from 1756 to 1791. He <b>started</b> composing at the age of five and <b>wrote</b> more than 600 pieces of music. He <b>was</b> only 35 years old when he <b>died</b>.</div>
+<div class="fa">همه این افعال گذشته ساده‌اند: زندگیِ تمام‌شده در بازه‌ای مشخص از گذشته.</div></div>
+<p dir="ltr"><span class="verb-form">lived / started / wrote / was / died</span> are all <b>past simple</b>.</p>
+</div></div>
+<div class="section"><div class="section-header"><div class="section-letter">B</div><div class="section-title">Regular (-ed) and irregular verbs</div></div>
+<div class="section-content">
+<ul class="example-list"><li><span class="en">I <b>work</b> in a travel agency now. Before that I <b>worked</b> in a department store.</span></li><li><span class="en">They <b>invited</b> us to their party, but we <b>decided</b> not to go.</span></li><li><span class="en">The police <b>stopped</b> me on my way home last night.</span></li></ul>
+<div class="verb-groups"><div class="verb-group">write → <b>wrote</b><br>see → <b>saw</b><br>go → <b>went</b><br>shut → <b>shut</b></div>
+<div class="verb-group">Mozart <b>wrote</b> 600+ pieces.<br>We <b>saw</b> Alice a few days ago.<br>I <b>went</b> to the cinema last week.<br>It was cold, so I <b>shut</b> the window.</div></div>
+</div></div>
+<div class="section"><div class="section-header"><div class="section-letter">C</div><div class="section-title">did / didn't + infinitive</div></div>
+<div class="section-content">
+<div class="grammar-table" style="grid-template-columns:auto auto auto"><div class="cell">I<br>she<br>they</div><div class="cell header">enjoyed<br>saw<br>went</div><div class="cell"></div>
+<div class="cell header">did</div><div class="cell">you<br>she<br>they</div><div class="cell">enjoy?<br>see?<br>go?</div>
+<div class="cell">I<br>she<br>they</div><div class="cell header">didn't</div><div class="cell">enjoy<br>see<br>go</div></div>
+<ul class="example-list"><li><span class="en">I enjoyed the party a lot. <b>Did</b> you <b>enjoy</b> it?</span></li><li><span class="en">I <b>didn't buy</b> anything because I <b>didn't have</b> any money.</span></li><li><span class="en">'<b>Did</b> you <b>go</b> out?' 'No, I <b>didn't</b>.'</span></li><li><span class="en">What <b>did</b> you <b>do</b> at the weekend? (did = main verb)</span></li></ul>
+</div></div>
+<div class="section"><div class="section-header"><div class="section-letter">D</div><div class="section-title">The past of be: was / were</div></div>
+<div class="section-content">
+<div class="grammar-table" style="grid-template-columns:auto auto"><div class="cell">I/he/she/it</div><div class="cell header">was / wasn't</div>
+<div class="cell">we/you/they</div><div class="cell header">were / weren't</div></div>
+<ul class="example-list"><li><span class="en">I <b>was</b> annoyed because they <b>were</b> late.</span></li><li><span class="en"><b>Was</b> the weather good when you <b>were</b> on holiday?</span></li><li><span class="en">I <b>wasn't</b> hungry, so I didn't eat anything.</span></li></ul>
+</div></div>
+<div class="section"><div class="section-header"><div class="section-letter" style="background:linear-gradient(135deg,#f59e0b,#b45309)">3D</div><div class="section-title">زندگی موتزارت در چهار صحنه 🎻</div></div>
+<div class="section-content">
+<p dir="ltr">🎯 Click the glowing year orbs (or their year labels) inside the 3D scene to travel through Mozart's life. The chosen year beams light onto the stage.</p>
+<div class="scene-3d-container" id="mozart3d" style="background:linear-gradient(180deg,#fff7e0,#fdf6e3)"><div class="scene-3d-overlay">🎯 Click a year orb · Drag = rotate · Wheel = zoom · DblClick = reset</div></div>
+<div class="stage-cap"><span id="mozCapEn"></span></div>
+<div class="stage-cap-fa" id="mozCapFa"></div>
 </div></div></div>
-<div class="exercise-card"><div class="exercise-header"><div class="exercise-num">4.x</div>
-<div class="exercise-title"><h3>تمرین‌های کتاب یونیت 4</h3><p>به زودی با ارسال تصویر صفحه تمرین‌ها اضافه می‌شود. فعلاً با بازی بالا تمرین کنید! 🎮</p></div></div></div>`}
+${accTools()}
+${fillCard('5.1',"Laura's yesterday",'Yesterday was a typical working day for Laura. Write what she did or didn\'t do.',EX['5.1'].items,null,['laura_day'])}
+${fillCard('5.2','Complete the sentences','using the following verbs in the correct form:',EX['5.2'].items,EX['5.2'].verbs)}
+${fillCard('5.3','Ask James about his holiday','Write your questions.',EX['5.3'].items)}
+${fillCard('5.4','Correct form','positive or negative.',EX['5.4'].items)}`}
+function renderUnit6(){return `
+<div class="lesson-card"><div class="lesson-header"><div class="unit-badge"><span class="big">6</span><span>UNIT</span></div>
+<div class="lesson-title"><h1>Past continuous (I was doing)</h1><div class="subtitle">گذشته استمراری - وسطِ عمل در گذشته</div></div></div>
+<div class="section"><div class="section-header"><div class="section-letter">A</div><div class="section-title">Study this example situation</div></div>
+<div class="section-content">
+<div class="example-box"><div class="en">Yesterday Karen and Joe played tennis. They started at 10 o'clock and finished at 11.30. So, at 10.30 they <mark>were playing</mark> tennis.</div>
+<div class="fa">ساعت 10:30 آن‌ها «وسطِ بازی» بودند - شروع شده بود و تمام نشده بود.</div></div>
+<div class="grammar-table" style="grid-template-columns:auto auto auto"><div class="cell">he/she/it</div><div class="cell header">was</div><div class="cell">playing / doing / working</div>
+<div class="cell">we/you/they</div><div class="cell header">were</div><div class="cell">playing / doing / working</div></div>
+<div class="tls-card" id="tlsCard">
+<div class="tls-clock" id="tlsClock">10:30</div>
+<svg viewBox="0 0 400 150" class="tls-court">
+<defs><linearGradient id="ct" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86efac"/><stop offset="1" stop-color="#4ade80"/></linearGradient></defs>
+<rect x="10" y="20" width="380" height="115" rx="10" fill="url(#ct)"/>
+<rect x="10" y="20" width="380" height="115" rx="10" fill="none" stroke="#fff" stroke-width="3"/>
+<line x1="200" y1="20" x2="200" y2="135" stroke="#fff" stroke-width="2.5" stroke-dasharray="7,6"/>
+<line x1="60" y1="20" x2="60" y2="135" stroke="#fff" stroke-width="1.5" opacity=".7"/>
+<line x1="340" y1="20" x2="340" y2="135" stroke="#fff" stroke-width="1.5" opacity=".7"/>
+<g><circle cx="90" cy="60" r="13" fill="#fcd34d"/><path d="M77 60 Q77 45 90 45 Q103 45 103 60 L103 54 Q103 41 90 41 Q77 41 77 54 Z" fill="#f59e0b"/><path d="M79 74 L79 115 L101 115 L101 74 Q101 69 90 69 Q79 69 79 74 Z" fill="#ef4444"/><g class="tls-swing"><line x1="102" y1="80" x2="120" y2="66" stroke="#fcd34d" stroke-width="5" stroke-linecap="round"/><ellipse cx="126" cy="62" rx="8" ry="11" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/></g></g>
+<g><circle cx="310" cy="60" r="13" fill="#fcd34d"/><path d="M297 60 Q297 45 310 45 Q323 45 323 60 L323 54 Q323 41 310 41 Q297 41 297 54 Z" fill="#1e293b"/><path d="M299 74 L299 115 L321 115 L321 74 Q321 69 310 69 Q299 69 299 74 Z" fill="#3b82f6"/><g class="tls-swing"><line x1="298" y1="80" x2="280" y2="66" stroke="#fcd34d" stroke-width="5" stroke-linecap="round"/><ellipse cx="274" cy="62" rx="8" ry="11" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/></g></g>
+<circle class="tls-ball" cx="120" cy="95" r="6" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
+</svg>
+<input type="range" min="570" max="735" step="5" value="630" id="tlsRange">
+<div class="tls-marks"><span style="left:0;transform:none">9:30</span><span style="left:18.2%">10:00</span><span style="left:72.7%">11:30</span><span style="left:100%;transform:translateX(-100%)">12:15</span></div>
+<div class="tls-zone" id="tlsZone"></div>
+<div class="tls-sent" id="tlsSent"></div>
+</div>
+</div></div>
+<div class="section"><div class="section-header"><div class="section-letter">B</div><div class="section-title">I was doing = in the middle at a certain time</div></div>
+<div class="section-content">
+<ul class="example-list"><li><span class="en">This time last year I <b>was living</b> in Hong Kong.</span></li><li><span class="en">What <b>were</b> you <b>doing</b> at 10 o'clock last night?</span></li><li><span class="en">I waved to Helen, but she <b>wasn't looking</b>.</span></li></ul>
+</div></div>
+<div class="section"><div class="section-header"><div class="section-letter">C</div><div class="section-title">was doing (middle) vs did (complete)</div></div>
+<div class="section-content">
+<div class="timeline-wrap">
+<div class="tl-col hot"><h4>I was doing</h4><ul class="example-list"><li><span class="en">We <b>were walking</b> home when I met Dan. (in the middle)</span></li><li><span class="en">Kate <b>was watching</b> TV when we arrived.</span></li></ul></div>
+<div class="tl-col hot"><h4>I did</h4><ul class="example-list"><li><span class="en">We <b>walked</b> home after the party. (all the way)</span></li><li><span class="en">Kate <b>watched</b> TV a lot when she was ill.</span></li></ul></div>
+</div></div></div>
+<div class="section"><div class="section-header"><div class="section-letter">D</div><div class="section-title">Something happened in the middle of something else</div></div>
+<div class="section-content">
+<ul class="example-list"><li><span class="en">Matt <b>phoned</b> while we <b>were having</b> dinner.</span></li><li><span class="en">I <b>saw</b> you in the park. You <b>were sitting</b> on the grass and <b>reading</b> a book.</span></li><li><span class="en">I <b>was walking</b> along the road when I <b>saw</b> Dan. So I <b>stopped</b> and we <b>talked</b>. (one after another → simple)</span></li></ul>
+</div></div>
+<div class="section"><div class="section-header"><div class="section-letter">E</div><div class="section-title">know / want ≠ continuous</div></div>
+<div class="section-content"><ul class="example-list"><li><span class="en">We <b>knew</b> each other well. <span class="wrong">(not we were knowing)</span></span></li><li><span class="en">Chris <b>wanted</b> to go home. <span class="wrong">(not was wanting)</span></span></li></ul></div></div></div>
+${accTools()}
+${fillCard('6.1','Complete the sentences','Choose from the box.',EX['6.1'].items,EX['6.1'].verbs)}
+${matchCard('6.2','Which goes with which?','Match the sentences.',EX['6.2'])}
+${fillCard('6.3','Correct form','past continuous or past simple.',EX['6.3'].items)}
+${fillCard('6.4','Correct form','past continuous or past simple.',EX['6.4'].items)}`}
 function renderPlaceholder(info){return `
 <div class="lesson-card"><div class="lesson-header"><div class="unit-badge"><span class="big">${info.unit.id}</span><span>UNIT</span></div>
 <div class="lesson-title"><h1>${info.unit.title}</h1><div class="subtitle">${info.category} · Page ${info.unit.pages}</div></div></div>
@@ -810,9 +1196,9 @@ function renderPlaceholder(info){return `
 /* ===== HELPERS ===== */
 function thirdPerson(v){v=v.trim().toLowerCase();if(/(s|sh|ch|x|z|o)$/.test(v))return v+'es';if(/[^aeiou]y$/.test(v))return v.slice(0,-1)+'ies';return v+'s'}
 function buildHabit(){const s=document.getElementById('hbSubj').value,v=document.getElementById('hbVerb').value.trim(),f=document.getElementById('hbFreq').value;
- if(!v){showToast('فعل را وارد کنید','error');return}
+ if(!v){showToast(T('فعل را وارد کنید','Enter a verb'),'error');return}
  const verb=(s==='he'||s==='she'||s==='it')?thirdPerson(v):v;
- const out=document.getElementById('hbOut');out.textContent=`${s.charAt(0).toUpperCase()+s.slice(1)} ${verb} ${f}.`;out.classList.add('show');showToast('جمله ساخته شد ✨','success')}
+ const out=document.getElementById('hbOut');out.textContent=`${s.charAt(0).toUpperCase()+s.slice(1)} ${verb} ${f}.`;out.classList.add('show');showToast(T('جمله ساخته شد ✨','Sentence built ✨'),'success')}
 function tlSet(m){document.getElementById('tlNow').classList.toggle('on',m==='now');document.getElementById('tlAlways').classList.toggle('on',m==='always');
  document.getElementById('tlCont').classList.toggle('hot',m==='now');document.getElementById('tlSimp').classList.toggle('hot',m==='always')}
 function thinkPick(el,ok){document.querySelectorAll('.think-card').forEach(c=>c.classList.remove('right','wrongpick'));
@@ -820,7 +1206,7 @@ function thinkPick(el,ok){document.querySelectorAll('.think-card').forEach(c=>c.
  document.getElementById('thinkFb').innerHTML=ok?'✅ درست! <b>I\'m thinking</b> = الان دارم در نظر می‌گیرم.':'❌ نه! این یعنی «به عقیده من». گزینه دیگر درست است.'}
 let gameSelIdx=null,gameScore=0,gameDone=0;
 function gameSel(el){if(el.classList.contains('done'))return;document.querySelectorAll('#gameBank .vchip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');gameSelIdx=+el.dataset.i}
-function gameDrop(zone){if(gameSelIdx===null){showToast('اول یک فعل انتخاب کن','error');return}
+function gameDrop(zone){if(gameSelIdx===null){showToast(T('اول یک فعل انتخاب کن','Pick a verb first'),'error');return}
  const g=GAME_VERBS[gameSelIdx];const chip=document.querySelector(`#gameBank .vchip[data-i="${gameSelIdx}"]`);
  const ok=g.s===zone;const z=document.getElementById(zone?'zoneState':'zoneAction');
  const tag=document.createElement('span');tag.className='placed '+(ok?'ok':'bad');tag.textContent=g.v;z.appendChild(tag);
@@ -831,17 +1217,38 @@ function gameDrop(zone){if(gameSelIdx===null){showToast('اول یک فعل ان
 function gameReset(){gameScore=0;gameDone=0;gameSelIdx=null;document.getElementById('gameScore').textContent=`امتیاز: 0 / ${GAME_VERBS.length}`;
  document.querySelectorAll('.drop-zone .placed').forEach(p=>p.remove());
  document.querySelectorAll('#gameBank .vchip').forEach(c=>c.classList.remove('done','sel'))}
+function fmtT(m){const h=Math.floor(m/60),mm=m%60;return `${h}:${String(mm).padStart(2,'0')}`}
+function bindSlider(){
+ const r=document.getElementById('tlsRange');if(!r)return;
+ const card=document.getElementById('tlsCard'),clk=document.getElementById('tlsClock'),sent=document.getElementById('tlsSent'),zone=document.getElementById('tlsZone');
+ const upd=()=>{const m=+r.value;clk.textContent=fmtT(m);
+  if(m<600){card.classList.remove('playing');zone.textContent='⏸️ قبل از شروع';zone.style.color='var(--text-tertiary)';
+   sent.innerHTML=`At ${fmtT(m)} they <b>weren't playing</b> yet. They <b>started</b> at 10:00.`}
+  else if(m<690){card.classList.add('playing');zone.textContent='🎾 وسطِ بازی (past continuous)';zone.style.color='var(--accent-success)';
+   sent.innerHTML=`At ${fmtT(m)} they <b>were playing</b> tennis.`}
+  else{card.classList.remove('playing');zone.textContent='✅ بعد از پایان';zone.style.color='var(--text-tertiary)';
+   sent.innerHTML=`They <b>finished</b> at 11:30. At ${fmtT(m)} they <b>weren't playing</b> any more.`}};
+ r.addEventListener('input',upd);upd()}
 
 /* ===== ROUTER ===== */
 function renderContent(){
  if(stage&&STATE.currentUnit!==1){stage.dispose();stage=null}
- const w=document.getElementById('contentWrapper');const info=findUnit(STATE.currentUnit);
+ if(mozScene&&STATE.currentUnit!==5){mozScene.dispose();mozScene=null}
+ const w=document.getElementById('contentWrapper');
+ if(STATE.currentUnit===0){w.innerHTML=renderHome();updateBreadcrumb();updateNavButtons();return}
+ const info=findUnit(STATE.currentUnit);
  if(!info){w.innerHTML='<div class="lesson-card">Not found</div>';return}
- const map={1:renderUnit1,2:renderUnit2,3:renderUnit3,4:renderUnit4};
+ const map={1:renderUnit1,2:renderUnit2,3:renderUnit3,4:renderUnit4,5:renderUnit5,6:renderUnit6};
  w.innerHTML=map[info.unit.id]?map[info.unit.id]():renderPlaceholder(info);
- setTimeout(()=>{const c=document.getElementById('scene3d');if(c&&!stage)stage=initStage(c);bindExercises()},80);
+ matchSel.L=null;matchSel.R=null;
+ setTimeout(()=>{
+  const c=document.getElementById('scene3d');if(c&&!stage)stage=initStage(c);
+  const mz=document.getElementById('mozart3d');if(mz&&!mozScene)mozScene=initMozart(mz);
+  bindExercises();bindSlider();restoreAccs();
+  document.querySelectorAll('[data-excard]').forEach(cd=>updateExProgress(cd.dataset.excard));
+ },80);
  updateBreadcrumb();updateNavButtons()}
-function normalize(s){return s.replace(/[^a-z']/gi,'').toLowerCase().replace(/\bim\b/,"i'm").replace(/\bisnt\b/,"isn't").replace(/\barent\b/,"aren't").replace(/\bdont\b/,"don't").replace(/\bdoesnt\b/,"doesn't").replace(/\btheyre\b/,"they're").replace(/\bshes\b/,"she's").replace(/\bhes\b/,"he's").replace(/\bits\b/,"it's").replace(/\bwhats\b/,"what's").replace(/\byoure\b/,"you're")}
+function normalize(s){return s.replace(/[^a-z']/gi,'').toLowerCase().replace(/\bim\b/,"i'm").replace(/\bisnt\b/,"isn't").replace(/\barent\b/,"aren't").replace(/\bdont\b/,"don't").replace(/\bdoesnt\b/,"doesn't").replace(/\btheyre\b/,"they're").replace(/\bshes\b/,"she's").replace(/\bhes\b/,"he's").replace(/\bits\b/,"it's").replace(/\bwhats\b/,"what's").replace(/\byoure\b/,"you're").replace(/\bwerent\b/,"weren't").replace(/\bdidnt\b/,"didn't").replace(/\bwasnt\b/,"wasn't")}
 function matchesAns(val,correct){
  const vn=normalize(val),cn=normalize(correct);
  if(vn===cn)return true;
@@ -851,31 +1258,42 @@ function checkFill(input){const id=input.dataset.ex,idx=+input.dataset.idx,val=i
  const d=EX[id];if(!d)return;const item=d.items[idx];
  const ok=matchesAns(val,item.a)||(item.alt||[]).some(a=>matchesAns(val,a));
  input.classList.toggle('correct',ok);input.classList.toggle('wrong',!ok);
- if(ok){STATE.exerciseAnswers[id+'_'+idx]=true;saveState()}}
+ if(ok){STATE.exerciseAnswers[id+'_'+idx]=true;saveState()}
+ updateExProgress(id)}
+let matchSel={L:null,R:null};
 function bindExercises(){
  document.querySelectorAll('.fill-input').forEach(i=>{i.addEventListener('keypress',e=>{if(e.key==='Enter')checkFill(i)});i.addEventListener('blur',()=>checkFill(i))});
- let sL=null,sR=null;
  document.querySelectorAll('.match-item').forEach(it=>{it.addEventListener('click',()=>{
   if(it.classList.contains('matched'))return;
   const side=it.dataset.side,idx=+it.dataset.idx;
   document.querySelectorAll(`.match-item[data-side="${side}"]`).forEach(x=>x.classList.remove('selected'));
   it.classList.add('selected');
-  if(side==='left')sL=idx;else sR=idx;
-  if(sL!==null&&sR!==null){
-   const id=it.closest('.exercise-card').querySelector('.exercise-num').textContent;const d=EX[id];
-   if(d&&d.pairs[sL]===sR){
-    document.querySelector(`.match-item[data-side="left"][data-idx="${sL}"]`).classList.add('matched');
-    document.querySelector(`.match-item[data-side="right"][data-idx="${sR}"]`).classList.add('matched');
-    showToast('✓ Correct!','success')}
+  if(side==='left')matchSel.L=idx;else matchSel.R=idx;
+  if(matchSel.L!==null&&matchSel.R!==null){
+   const id=it.closest('[data-excard]').dataset.excard;const d=EX[id];
+   if(d&&d.pairs[matchSel.L]===matchSel.R){
+    document.querySelector(`.match-item[data-side="left"][data-idx="${matchSel.L}"]`).classList.add('matched');
+    document.querySelector(`.match-item[data-side="right"][data-idx="${matchSel.R}"]`).classList.add('matched');
+    showToast('✓ Correct!','success');updateExProgress(id)}
    else{
-    document.querySelector(`.match-item[data-side="left"][data-idx="${sL}"]`).classList.add('wrong-match');
-    document.querySelector(`.match-item[data-side="right"][data-idx="${sR}"]`).classList.add('wrong-match');
+    document.querySelector(`.match-item[data-side="left"][data-idx="${matchSel.L}"]`).classList.add('wrong-match');
+    document.querySelector(`.match-item[data-side="right"][data-idx="${matchSel.R}"]`).classList.add('wrong-match');
     setTimeout(()=>document.querySelectorAll('.wrong-match').forEach(x=>x.classList.remove('wrong-match','selected')),500)}
-   sL=null;sR=null}})})}
-function updateNavButtons(){const u=getAllUnits(),i=u.findIndex(x=>x.id===STATE.currentUnit);
- document.getElementById('btnPrev').disabled=i<=0;document.getElementById('btnNext').disabled=i>=u.length-1}
-document.getElementById('btnPrev').onclick=()=>{const u=getAllUnits(),i=u.findIndex(x=>x.id===STATE.currentUnit);if(i>0){STATE.currentUnit=u[i-1].id;saveState();renderSidebar();renderContent();document.getElementById('main').scrollTop=0}};
-document.getElementById('btnNext').onclick=()=>{const u=getAllUnits(),i=u.findIndex(x=>x.id===STATE.currentUnit);if(i<u.length-1){STATE.currentUnit=u[i+1].id;STATE.progress[STATE.currentUnit]=true;saveState();renderSidebar();renderContent();updateStats();document.getElementById('main').scrollTop=0}};
+   matchSel.L=null;matchSel.R=null}})})}
+function updateNavButtons(){
+ const prev=document.getElementById('btnPrev'),next=document.getElementById('btnNext');
+ if(STATE.currentUnit===0){prev.disabled=true;next.disabled=false;return}
+ const u=getAllUnits(),i=u.findIndex(x=>x.id===STATE.currentUnit);
+ prev.disabled=i<=0;next.disabled=i>=u.length-1}
+document.getElementById('btnPrev').onclick=()=>{
+ if(STATE.currentUnit===1){goHome();return}
+ const u=getAllUnits(),i=u.findIndex(x=>x.id===STATE.currentUnit);
+ if(i>0)gotoUnit(u[i-1].id)};
+document.getElementById('btnNext').onclick=()=>{
+ const u=getAllUnits();
+ if(STATE.currentUnit===0){STATE.progress[1]=true;updateStats();gotoUnit(1);return}
+ const i=u.findIndex(x=>x.id===STATE.currentUnit);
+ if(i<u.length-1){STATE.progress[u[i+1].id]=true;saveState();updateStats();gotoUnit(u[i+1].id)}};
 function updateClock(){const n=new Date();const t=document.getElementById('liveTime'),d=document.getElementById('liveDate');
  if(t)t.textContent=n.toLocaleTimeString('en-US',{hour12:false});
  if(d)d.textContent=n.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}
@@ -885,7 +1303,9 @@ document.getElementById('modalOverlay').onclick=e=>{if(e.target.id==='modalOverl
 document.getElementById('btnTheme').onclick=cycleTheme;
 document.getElementById('btnLang').onclick=toggleLang;
 document.getElementById('btnMenu').onclick=toggleSidebar;
-document.getElementById('btnBackup').onclick=()=>showModal(`<h3>💾 Backup & Restore</h3><p style="color:var(--text-secondary)">پشتیبان‌گیری و بازیابی پیشرفت</p>
+document.getElementById('btnHome').onclick=goHome;
+document.getElementById('brandHome').onclick=goHome;
+document.getElementById('btnBackup').onclick=()=>showModal(`<h3>💾 Backup & Restore</h3>
 <div class="modal-btns" style="flex-direction:column">
 <button class="modal-btn primary" onclick="exportBackup();hideModal()">📥 دانلود پشتیبان</button>
 <label class="modal-btn" style="display:block;text-align:center;cursor:pointer">📤 بارگذاری پشتیبان<input type="file" accept=".json" style="display:none" onchange="importBackup(this.files[0]);hideModal()"></label>
@@ -895,17 +1315,18 @@ document.getElementById('btnReset').onclick=()=>showModal(`<h3>🔄 Reset Progre
 document.getElementById('searchInput').oninput=e=>renderSidebar(e.target.value);
 document.getElementById('scrollTop').onclick=()=>document.getElementById('main').scrollTo({top:0,behavior:'smooth'});
 document.getElementById('main').onscroll=e=>{document.getElementById('scrollTop').classList.toggle('show',e.target.scrollTop>300)};
-document.getElementById('compareFab').onclick=()=>showModal(`<h3>📊 مقایسه Present Simple و Present Continuous</h3>
-<table class="compare-table"><tr><th>موضوع</th><th>Present Simple (I do)</th><th>Present Continuous (I am doing)</th></tr>
-<tr><td>کاربرد</td><td><span class="en">habits, facts, routines</span>عادت‌ها و حقایق کلی</td><td><span class="en">happening now / around now</span>در جریانِ اکنون</td></tr>
-<tr><td>نشانه زمان</td><td><span class="en">always, usually, every day</span></td><td><span class="en">now, at the moment, today</span></td></tr>
-<tr><td>مثال</td><td><span class="en">I <b>work</b> every day.</span></td><td><span class="en">I <b>am working</b> now.</span></td></tr>
-<tr><td>سوالی</td><td><span class="en"><b>Do</b> you work?</span></td><td><span class="en"><b>Are</b> you working?</span></td></tr>
-<tr><td>منفی</td><td><span class="en">I <b>don't</b> work.</span></td><td><span class="en">I<b>'m not</b> working.</span></td></tr>
-<tr><td>افعال خاص</td><td><span class="en">performative: I promise / I suggest</span></td><td><span class="en">state verbs: know, like, want ...</span></td></tr>
-<tr><td>گلایه</td><td><span class="en">I always do (عادت)</span></td><td><span class="en">I'm always doing (گلایه)</span></td></tr></table>
+document.getElementById('compareFab').onclick=()=>showModal(`<h3>📊 مقایسه زمان‌ها</h3>
+<table class="compare-table"><tr><th>موضوع</th><th>Simple</th><th>Continuous</th></tr>
+<tr><td>حال</td><td><span class="en">I work (عادت)</span></td><td><span class="en">I am working (اکنون)</span></td></tr>
+<tr><td>گذشته</td><td><span class="en">I worked (تمام‌شده)</span></td><td><span class="en">I was working (وسط عمل)</span></td></tr>
+<tr><td>سوالی حال</td><td><span class="en">Do you work?</span></td><td><span class="en">Are you working?</span></td></tr>
+<tr><td>سوالی گذشته</td><td><span class="en">Did you work?</span></td><td><span class="en">Were you working?</span></td></tr>
+<tr><td>گلایه</td><td><span class="en">I always do</span></td><td><span class="en">I'm always doing</span></td></tr></table>
 <div class="modal-btns"><button class="modal-btn" onclick="hideModal()">بستن</button></div>`);
-document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+document.addEventListener('keydown',e=>{
+ if(e.target.classList&&e.target.classList.contains('acc-head')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click();return}
+ if(e.target.tagName==='INPUT')return;
+ if(e.key==='h'||e.key==='H'){goHome();return}
  if(e.key==='ArrowLeft')document.getElementById('btnNext').click();
  if(e.key==='ArrowRight')document.getElementById('btnPrev').click();
  if(e.key==='Escape')hideModal()});
