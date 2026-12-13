@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Grammar Interactive - گرامر انگلیسی تعاملی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--bg-primary:#f8fafc;--bg-secondary:#fff;--bg-tertiary:#f1f5f9;--bg-sidebar:#fff;--text-primary:#0f172a;--text-secondary:#475569;--text-tertiary:#94a3b8;--border-color:#e2e8f0;--accent-primary:#3b82f6;--accent-secondary:#8b5cf6;--accent-success:#10b981;--accent-warning:#f59e0b;--accent-danger:#ef4444;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 6px -1px rgba(0,0,0,.1);--shadow-lg:0 10px 15px -3px rgba(0,0,0,.1);--shadow-xl:0 20px 25px -5px rgba(0,0,0,.1);--radius-sm:6px;--radius-md:10px;--radius-lg:16px;--font-fa:'Vazirmatn',sans-serif;--font-en:'Inter',sans-serif;--sidebar-width:340px;--topbar-height:64px}
+[data-theme="dark"]{--bg-primary:#0f172a;--bg-secondary:#1e293b;--bg-tertiary:#334155;--bg-sidebar:#1e293b;--text-primary:#f1f5f9;--text-secondary:#cbd5e1;--text-tertiary:#64748b;--border-color:#334155}
+[data-theme="sepia"]{--bg-primary:#f4ecd8;--bg-secondary:#fdf6e3;--bg-tertiary:#eee5cc;--bg-sidebar:#fdf6e3;--text-primary:#5b4636;--text-secondary:#7a6455;--text-tertiary:#a89279;--border-color:#e6dcc3}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-fa);background:var(--bg-primary);color:var(--text-primary);overflow:hidden;height:100vh;transition:background .3s,color .3s}
+body.en-ui{font-family:var(--font-en);direction:ltr}
+body.en-ui .sidebar{direction:rtl}
+svg{direction:ltr}
+.topbar{position:fixed;top:0;left:0;right:0;height:var(--topbar-height);background:var(--bg-secondary);border-bottom:1px solid var(--border-color);display:flex;align-items:center;padding:0 20px;gap:16px;z-index:100;box-shadow:var(--shadow-sm)}
+.topbar-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--accent-primary)}
+.topbar-brand .logo{width:36px;height:36px;background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
+.topbar-nav{display:flex;align-items:center;gap:8px;flex:1;overflow-x:auto}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-secondary);white-space:nowrap}
+.breadcrumb-sep{color:var(--text-tertiary)}
+.topbar-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:38px;height:38px;border:1px solid var(--border-color);background:var(--bg-tertiary);border-radius:var(--radius-md);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);transition:all .2s;font-size:16px}
+.icon-btn:hover{background:var(--accent-primary);color:#fff;border-color:var(--accent-primary);transform:translateY(-1px)}
+.progress-container{position:fixed;top:var(--topbar-height);left:0;right:0;height:3px;background:var(--bg-tertiary);z-index:99}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--accent-primary),var(--accent-secondary));transition:width .5s ease;width:0}
+.sidebar{position:fixed;top:var(--topbar-height);right:0;width:var(--sidebar-width);height:calc(100vh - var(--topbar-height));background:var(--bg-sidebar);border-left:1px solid var(--border-color);display:flex;flex-direction:column;z-index:90;transition:transform .3s ease}
+body.en-ui .sidebar{right:auto;left:0;border-left:none;border-right:1px solid var(--border-color)}
+.sidebar-header{padding:16px;border-bottom:1px solid var(--border-color)}
+.sidebar-search{width:100%;padding:10px 14px;border:1px solid var(--border-color);border-radius:var(--radius-md);background:var(--bg-tertiary);color:var(--text-primary);font-family:inherit;font-size:13px;outline:none;transition:all .2s}
+.sidebar-search:focus{border-color:var(--accent-primary);box-shadow:0 0 0 3px rgba(59,130,246,.1)}
+.sidebar-stats{display:flex;gap:8px;margin-top:10px;font-size:11px}
+.stat-badge{padding:4px 10px;background:var(--bg-tertiary);border-radius:20px;color:var(--text-secondary);font-weight:500}
+.stat-badge .num{color:var(--accent-primary);font-weight:700}
+.sidebar-content{flex:1;overflow-y:auto;padding:8px}
+.sidebar-content::-webkit-scrollbar{width:6px}
+.sidebar-content::-webkit-scrollbar-thumb{background:var(--border-color);border-radius:3px}
+.tree-category{margin-bottom:4px}
+.tree-category-header{display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.5px;cursor:pointer;border-radius:var(--radius-sm);transition:background .2s}
+.tree-category-header:hover{background:var(--bg-tertiary)}
+.tree-category-header .arrow{transition:transform .2s;font-size:10px}
+.tree-category.collapsed .arrow{transform:rotate(-90deg)}
+.tree-category.collapsed .tree-units{display:none}
+.tree-units{padding-right:8px}
+body.en-ui .tree-units{padding-right:0;padding-left:8px}
+.tree-unit{display:flex;align-items:center;gap:8px;padding:7px 10px;font-size:13px;color:var(--text-secondary);cursor:pointer;border-radius:var(--radius-sm);margin-bottom:2px;transition:all .15s;border-right:3px solid transparent}
+body.en-ui .tree-unit{border-right:none;border-left:3px solid transparent}
+.tree-unit:hover{background:var(--bg-tertiary);color:var(--text-primary)}
+.tree-unit.active{background:rgba(59,130,246,.1);color:var(--accent-primary);border-right-color:var(--accent-primary);font-weight:600}
+body.en-ui .tree-unit.active{border-right-color:transparent;border-left-color:var(--accent-primary)}
+.tree-unit .unit-num{min-width:28px;height:22px;background:var(--bg-tertiary);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--text-tertiary)}
+.tree-unit.active .unit-num{background:var(--accent-primary);color:#fff}
+.tree-unit .check{margin-right:auto;color:var(--accent-success);font-size:12px}
+body.en-ui .tree-unit .check{margin-right:0;margin-left:auto}
+.tree-appendix{display:flex;align-items:center;gap:8px;padding:7px 10px;font-size:12px;color:var(--text-tertiary);cursor:pointer;border-radius:var(--radius-sm);margin-bottom:2px}
+.tree-appendix:hover{background:var(--bg-tertiary);color:var(--text-primary)}
+.main{position:fixed;top:var(--topbar-height);right:var(--sidebar-width);left:0;bottom:0;overflow-y:auto;padding:30px 40px 60px;transition:right .3s,left .3s}
+body.en-ui .main{right:0;left:var(--sidebar-width)}
+.main::-webkit-scrollbar{width:8px}
+.main::-webkit-scrollbar-thumb{background:var(--border-color);border-radius:4px}
+.content-wrapper{max-width:900px;margin:0 auto}
+.lesson-card{background:var(--bg-secondary);border-radius:var(--radius-lg);padding:32px;margin-bottom:24px;box-shadow:var(--shadow-md);border:1px solid var(--border-color)}
+.lesson-header{display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid var(--border-color)}
+.unit-badge{min-width:60px;height:60px;background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));border-radius:var(--radius-md);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:11px;line-height:1}
+.unit-badge .big{font-size:24px}
+.lesson-title{flex:1}
+.lesson-title h1{font-size:24px;font-weight:800;color:var(--text-primary);margin-bottom:4px}
+.lesson-title .subtitle{font-size:14px;color:var(--text-secondary)}
+.section{margin-bottom:28px}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.section-letter{width:36px;height:36px;background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;flex-shrink:0}
+.section-title{font-size:16px;font-weight:700;color:var(--text-primary)}
+.section-content{font-size:15px;line-height:1.8;color:var(--text-secondary);padding-right:48px}
+body.en-ui .section-content{padding-right:0;padding-left:48px}
+p[dir="ltr"]{text-align:left}
+.example-box{background:var(--bg-tertiary);border-right:4px solid var(--accent-primary);padding:16px 20px;border-radius:var(--radius-md);margin:12px 0;font-size:14px}
+body.en-ui .example-box{border-right:none;border-left:4px solid var(--accent-primary)}
+.example-box .en{font-family:var(--font-en);font-weight:500;color:var(--text-primary);margin-bottom:4px;direction:ltr;text-align:left}
+.example-box .fa{font-size:13px;color:var(--text-secondary)}
+.grammar-table{background:var(--bg-tertiary);border-radius:var(--radius-md);padding:16px;margin:16px 0;display:grid;grid-template-columns:auto auto auto 1fr;gap:8px 16px;font-family:var(--font-en);direction:ltr;text-align:left;border:2px solid var(--accent-primary)}
+.grammar-table .cell{padding:6px 10px;font-size:14px}
+.grammar-table .header{font-weight:700;color:var(--accent-primary);background:rgba(59,130,246,.1);border-radius:4px}
+.grammar-table .verb-list{grid-column:4;grid-row:span 3;background:rgba(139,92,246,.1);border-radius:var(--radius-md);padding:12px;display:flex;flex-direction:column;justify-content:center;font-weight:600;color:var(--accent-secondary);font-size:15px;line-height:1.8}
+.verb-form{display:inline-block;background:rgba(59,130,246,.15);color:var(--accent-primary);padding:2px 8px;border-radius:4px;font-family:var(--font-en);font-weight:600;font-size:13px;direction:ltr}
+.image-container{margin:16px 0;border-radius:var(--radius-md);overflow:hidden;background:var(--bg-tertiary);border:1px solid var(--border-color)}
+.image-container svg{width:100%;height:auto;display:block}
+.example-list{list-style:none;padding:0}
+.example-list li{padding:8px 0 8px 28px;position:relative;font-size:14px;color:var(--text-secondary);border-bottom:1px dashed var(--border-color)}
+.example-list li:last-child{border-bottom:none}
+.example-list li::before{content:'○';position:absolute;right:0;color:var(--accent-primary);font-size:16px}
+body.en-ui .example-list li{padding:8px 28px 8px 0}
+body.en-ui .example-list li::before{right:auto;left:0}
+.example-list .en{font-family:var(--font-en);direction:ltr;display:block;font-weight:500;color:var(--text-primary);margin-bottom:2px}
+.example-list .wrong{color:var(--accent-danger);font-style:italic;font-size:13px;font-family:var(--font-en);direction:ltr}
+.verb-groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.verb-group{background:var(--bg-tertiary);padding:12px;border-radius:var(--radius-md);font-family:var(--font-en);direction:ltr;text-align:left;font-size:13px;font-weight:600;color:var(--text-primary);line-height:1.8}
+.scene-3d-container{width:100%;height:360px;border-radius:var(--radius-md);overflow:hidden;margin:16px 0;position:relative;background:linear-gradient(180deg,#cfe8ff,#f8fafc);border:1px solid var(--border-color);cursor:grab}
+.scene-3d-container:active{cursor:grabbing}
+.scene-3d-container canvas{width:100%!important;height:100%!important;display:block}
+.scene-3d-overlay{position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,.65);color:#fff;padding:6px 12px;border-radius:20px;font-size:11px;pointer-events:none;direction:ltr}
+body.en-ui .scene-3d-overlay{right:auto;left:12px}
+.stage-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.stage-chip{padding:8px 14px;border:2px solid var(--border-color);background:var(--bg-tertiary);border-radius:20px;cursor:pointer;font-family:var(--font-en);font-weight:700;font-size:13px;color:var(--text-secondary);transition:all .2s;direction:ltr}
+.stage-chip:hover{border-color:var(--accent-primary);transform:translateY(-2px)}
+.stage-chip.on{background:var(--accent-primary);color:#fff;border-color:var(--accent-primary);transform:scale(1.07)}
+.stage-cap{margin-top:12px;padding:14px;background:var(--bg-tertiary);border-radius:var(--radius-md);text-align:center;font-family:var(--font-en);font-size:18px;font-weight:700;color:var(--text-primary);direction:ltr}
+.stage-cap .v{color:var(--accent-primary);background:rgba(59,130,246,.15);padding:2px 8px;border-radius:6px;text-decoration:underline wavy}
+.stage-cap-fa{text-align:center;font-size:14px;color:var(--text-secondary);margin-top:6px}
+.stage-tools{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.stage-tools button{padding:8px 16px;border:1px solid var(--border-color);background:var(--bg-secondary);border-radius:20px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;color:var(--text-secondary);transition:all .2s}
+.stage-tools button.on{background:var(--accent-success);color:#fff;border-color:var(--accent-success)}
+.exercise-card{background:var(--bg-secondary);border-radius:var(--radius-lg);padding:28px;margin-bottom:20px;box-shadow:var(--shadow-md);border:1px solid var(--border-color);border-top:4px solid var(--accent-secondary)}
+.exercise-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border-color)}
+.exercise-num{width:44px;height:44px;background:linear-gradient(135deg,var(--accent-secondary),var(--accent-primary));border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px}
+.exercise-title{flex:1}
+.exercise-title h3{font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:2px}
+.exercise-title p{font-size:13px;color:var(--text-secondary)}
+.exercise-images{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.exercise-image{background:var(--bg-tertiary);border-radius:var(--radius-md);overflow:hidden;border:2px solid var(--border-color);aspect-ratio:4/3;position:relative}
+.exercise-image svg{width:100%;height:100%;display:block}
+.exercise-image .img-num{position:absolute;top:8px;right:8px;width:24px;height:24px;background:var(--accent-primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+body.en-ui .exercise-image .img-num{right:auto;left:8px}
+.fill-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--border-color);font-size:14px;flex-wrap:wrap}
+.fill-num{width:24px;height:24px;background:var(--bg-tertiary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--text-secondary);flex-shrink:0}
+.fill-input{flex:1;min-width:150px;padding:8px 12px;border:2px solid var(--border-color);border-radius:var(--radius-sm);background:var(--bg-primary);color:var(--text-primary);font-family:var(--font-en);font-size:14px;direction:ltr;outline:none;transition:all .2s}
+.fill-input:focus{border-color:var(--accent-primary);box-shadow:0 0 0 3px rgba(59,130,246,.1)}
+.fill-input.correct{border-color:var(--accent-success);background:rgba(16,185,129,.1)}
+.fill-input.wrong{border-color:var(--accent-danger);background:rgba(239,68,68,.1)}
+.fill-hint{font-size:12px;color:var(--text-tertiary);font-family:var(--font-en);direction:ltr;min-width:120px;text-align:left}
+body.en-ui .fill-hint{text-align:right}
+.match-container{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;margin-bottom:16px}
+.match-col{display:flex;flex-direction:column;gap:8px}
+.match-item{padding:12px 14px;background:var(--bg-tertiary);border:2px solid var(--border-color);border-radius:var(--radius-md);font-size:13px;cursor:pointer;transition:all .2s;font-family:var(--font-en);direction:ltr;text-align:left}
+body.en-ui .match-item{text-align:right;direction:rtl}
+.match-item:hover{border-color:var(--accent-primary)}
+.match-item.selected{border-color:var(--accent-primary);background:rgba(59,130,246,.1);color:var(--accent-primary);font-weight:600}
+.match-item.matched{border-color:var(--accent-success);background:rgba(16,185,129,.1);color:var(--accent-success);pointer-events:none}
+.match-item.wrong-match{border-color:var(--accent-danger);background:rgba(239,68,68,.1);animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.match-connector{display:flex;align-items:center;justify-content:center;color:var(--text-tertiary);font-size:18px}
+.show-answer-btn{padding:10px 20px;background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));color:#fff;border:none;border-radius:var(--radius-md);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;margin-top:16px}
+.show-answer-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.answer-reveal{margin-top:16px;padding:16px;background:rgba(16,185,129,.1);border-right:4px solid var(--accent-success);border-radius:var(--radius-md);font-size:14px;display:none}
+body.en-ui .answer-reveal{border-right:none;border-left:4px solid var(--accent-success)}
+.answer-reveal.show{display:block;animation:slideDown .3s}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+.answer-reveal .ans-item{padding:6px 0;border-bottom:1px dashed var(--border-color);font-family:var(--font-en);direction:ltr;text-align:left}
+body.en-ui .answer-reveal .ans-item{text-align:right;direction:rtl}
+.answer-reveal .ans-num{color:var(--accent-primary);font-weight:700;margin-right:8px}
+.live-clock{background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));color:#fff;padding:20px;border-radius:var(--radius-lg);margin:20px 0;text-align:center;box-shadow:var(--shadow-lg)}
+.live-clock .time{font-size:32px;font-weight:800;font-family:var(--font-en);direction:ltr;margin-bottom:4px}
+.live-clock .date{font-size:14px;opacity:.9;margin-bottom:12px}
+.live-clock .sentence{font-size:15px;font-family:var(--font-en);direction:ltr;background:rgba(255,255,255,.2);padding:12px;border-radius:var(--radius-md)}
+.live-clock .sentence .verb{font-weight:800;text-decoration:underline;text-decoration-style:wavy}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:1000}
+.modal-overlay.show{display:flex;animation:fadeIn .2s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--bg-secondary);border-radius:var(--radius-lg);padding:28px;max-width:640px;width:92%;max-height:85vh;overflow-y:auto;box-shadow:var(--shadow-xl)}
+.modal h3{font-size:18px;font-weight:700;margin-bottom:16px;color:var(--text-primary)}
+.modal-btns{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.modal-btn{flex:1;min-width:120px;padding:10px 16px;border:1px solid var(--border-color);background:var(--bg-tertiary);color:var(--text-primary);border-radius:var(--radius-md);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.modal-btn:hover{background:var(--accent-primary);color:#fff;border-color:var(--accent-primary)}
+.modal-btn.danger{color:var(--accent-danger);border-color:var(--accent-danger)}
+.modal-btn.danger:hover{background:var(--accent-danger);color:#fff}
+.modal-btn.primary{background:var(--accent-primary);color:#fff;border-color:var(--accent-primary)}
+.toast-container{position:fixed;bottom:20px;left:20px;z-index:2000;display:flex;flex-direction:column;gap:8px}
+body.en-ui .toast-container{left:auto;right:20px}
+.toast{padding:12px 20px;background:var(--bg-secondary);border-radius:var(--radius-md);box-shadow:var(--shadow-lg);border-right:4px solid var(--accent-primary);font-size:13px;animation:slideIn .3s;max-width:300px}
+body.en-ui .toast{border-right:none;border-left:4px solid var(--accent-primary)}
+.toast.success{border-color:var(--accent-success)}
+.toast.error{border-color:var(--accent-danger)}
+@keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+.footer-nav{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:24px;border-top:1px solid var(--border-color)}
+.nav-btn{padding:12px 24px;background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:var(--radius-md);font-family:inherit;font-size:14px;font-weight:600;color:var(--text-primary);cursor:pointer;transition:all .2s}
+.nav-btn:hover{background:var(--accent-primary);color:#fff;border-color:var(--accent-primary);transform:translateY(-2px)}
+.nav-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+@media(max-width:900px){.sidebar{transform:translateX(100%)!important}body.en-ui .sidebar{transform:translateX(-100%)!important}.sidebar.open{transform:translateX(0)!important}.main{right:0!important;left:0!important;padding:20px}.exercise-images{grid-template-columns:repeat(2,1fr)}.verb-groups{grid-template-columns:1fr}}
+mark{background:rgba(245,158,11,.3);color:var(--text-primary);padding:2px 4px;border-radius:3px}
+.scroll-top{position:fixed;bottom:24px;left:24px;width:44px;height:44px;background:var(--accent-primary);color:#fff;border:none;border-radius:50%;cursor:pointer;box-shadow:var(--shadow-lg);display:none;align-items:center;justify-content:center;font-size:18px;z-index:50;transition:all .2s}
+body.en-ui .scroll-top{left:auto;right:24px}
+.scroll-top.show{display:flex}
+.compare-fab{position:fixed;bottom:24px;right:24px;padding:12px 18px;background:linear-gradient(135deg,var(--accent-warning),var(--accent-danger));color:#fff;border:none;border-radius:30px;cursor:pointer;box-shadow:var(--shadow-lg);font-family:inherit;font-size:14px;font-weight:700;z-index:50;transition:all .2s}
+body.en-ui .compare-fab{right:auto;left:24px}
+.compare-fab:hover{transform:translateY(-4px) scale(1.05)}
+.compare-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+.compare-table th,.compare-table td{border:1px solid var(--border-color);padding:10px;text-align:center}
+.compare-table th{background:var(--bg-tertiary)}
+.compare-table .en{font-family:var(--font-en);direction:ltr;display:block}
+.loading-screen{position:fixed;inset:0;background:var(--bg-primary);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .5s}
+.loading-screen.hide{opacity:0;pointer-events:none}
+.loading-spinner{width:60px;height:60px;border:4px solid var(--border-color);border-top-color:var(--accent-primary);border-radius:50%;animation:spin 1s linear infinite;margin-bottom:20px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:16px;color:var(--text-secondary);font-weight:500}
+.timeline-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.tl-col{border:2px solid var(--border-color);border-radius:var(--radius-md);padding:16px;transition:all .3s;opacity:.55}
+.tl-col.hot{opacity:1;border-color:var(--accent-primary);box-shadow:var(--shadow-md);transform:scale(1.02)}
+.tl-col h4{font-family:var(--font-en);direction:ltr;text-align:center;margin-bottom:8px;color:var(--accent-primary)}
+.tl-bar{position:relative;height:6px;background:var(--border-color);border-radius:3px;margin:18px 0 8px}
+.tl-bar .now-dot{position:absolute;top:-5px;left:50%;width:16px;height:16px;background:var(--accent-warning);border-radius:50%;transform:translateX(-50%)}
+.tl-bar .always-arrow{position:absolute;top:-3px;left:0;right:0;height:12px;background:linear-gradient(90deg,transparent,var(--accent-warning) 15%,var(--accent-warning) 85%,transparent);border-radius:6px}
+.tl-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--text-tertiary);font-family:var(--font-en)}
+.tl-toggle{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.tl-btn{padding:8px 18px;border:2px solid var(--border-color);background:var(--bg-tertiary);border-radius:20px;cursor:pointer;font-family:var(--font-en);font-weight:700;font-size:13px;color:var(--text-secondary);transition:all .2s}
+.tl-btn.on{background:var(--accent-primary);color:#fff;border-color:var(--accent-primary)}
+.keys-stage{position:relative;height:90px;background:var(--bg-tertiary);border-radius:var(--radius-md);overflow:hidden;margin:12px 0}
+.keys-stage .person{position:absolute;right:20px;top:20px;font-size:40px}
+.keys-stage .key{position:absolute;top:30px;font-size:26px;animation:keyDrop 3s infinite}
+.keys-stage .key.k2{animation-delay:1s}
+.keys-stage .key.k3{animation-delay:2s}
+@keyframes keyDrop{0%{right:70px;top:20px;opacity:1}60%{right:140px;top:60px;opacity:1}100%{right:200px;top:70px;opacity:0}}
+.keys-caption{text-align:center;font-family:var(--font-en);direction:ltr;font-weight:700;color:var(--accent-danger)}
+.habit-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--bg-tertiary);padding:14px;border-radius:var(--radius-md);margin:12px 0}
+.habit-form select,.habit-form input{padding:8px 10px;border:1px solid var(--border-color);border-radius:var(--radius-sm);background:var(--bg-secondary);color:var(--text-primary);font-family:inherit;font-size:13px;outline:none}
+.habit-form input[type=text]{font-family:var(--font-en);direction:ltr;flex:1;min-width:120px}
+.habit-out{margin-top:10px;padding:14px;background:rgba(59,130,246,.1);border-radius:var(--radius-md);font-family:var(--font-en);direction:ltr;text-align:left;font-size:16px;font-weight:700;color:var(--accent-primary);display:none}
+.habit-out.show{display:block;animation:slideDown .3s}
+.game-zones{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.drop-zone{min-height:150px;border:3px dashed var(--border-color);border-radius:var(--radius-md);padding:12px;text-align:center;transition:all .2s}
+.drop-zone h4{margin-bottom:8px;font-size:14px}
+.drop-zone .placed{display:inline-block;margin:3px;padding:5px 10px;border-radius:14px;font-family:var(--font-en);font-size:12px;font-weight:700;direction:ltr}
+.placed.ok{background:rgba(16,185,129,.2);color:var(--accent-success)}
+.placed.bad{background:rgba(239,68,68,.2);color:var(--accent-danger)}
+.verb-bank2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;background:var(--bg-tertiary);border-radius:var(--radius-md)}
+.vchip{padding:7px 14px;background:var(--bg-secondary);border:2px solid var(--border-color);border-radius:20px;font-family:var(--font-en);font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;direction:ltr}
+.vchip:hover{transform:translateY(-2px);border-color:var(--accent-primary)}
+.vchip.sel{background:var(--accent-primary);color:#fff;border-color:var(--accent-primary)}
+.vchip.done{opacity:.35;pointer-events:none}
+.game-score{text-align:center;font-weight:800;font-size:15px;margin-top:10px;color:var(--accent-secondary)}
+.think-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.think-card{padding:16px;border:2px solid var(--border-color);border-radius:var(--radius-md);cursor:pointer;text-align:center;font-family:var(--font-en);direction:ltr;font-weight:700;transition:all .2s;background:var(--bg-tertiary)}
+.think-card:hover{border-color:var(--accent-primary);transform:translateY(-3px)}
+.think-card.right{border-color:var(--accent-success);background:rgba(16,185,129,.15)}
+.think-card.wrongpick{border-color:var(--accent-danger);background:rgba(239,68,68,.15)}
+</style>
+</head>
+<body>
+<div class="loading-screen" id="loadingScreen"><div class="loading-spinner"></div><div class="loading-text">در حال بارگذاری...</div></div>
+<div class="topbar">
+  <div class="topbar-brand"><div class="logo">📚</div><span id="brandText">گرامر انگلیسی</span></div>
+  <div class="topbar-nav"><div class="breadcrumb" id="breadcrumb"></div></div>
+  <div class="topbar-actions">
+    <button class="icon-btn" id="btnMenu" title="منو">☰</button>
+    <button class="icon-btn" id="btnTheme" title="تم">🌙</button>
+    <button class="icon-btn" id="btnLang" title="زبان">EN</button>
+    <button class="icon-btn" id="btnBackup" title="پشتیبان">💾</button>
+    <button class="icon-btn" id="btnReset" title="بازنشانی">🔄</button>
+  </div>
+</div>
+<div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <input type="text" class="sidebar-search" id="searchInput" placeholder="جستجو در یونیت‌ها...">
+    <div class="sidebar-stats">
+      <span class="stat-badge"><span class="num" id="statCompleted">0</span> تکمیل‌شده</span>
+      <span class="stat-badge"><span class="num" id="statTotal">145</span> کل</span>
+      <span class="stat-badge"><span class="num" id="statPercent">0</span>٪</span>
+    </div>
+  </div>
+  <div class="sidebar-content" id="sidebarContent"></div>
+</aside>
+<main class="main" id="main">
+  <div class="content-wrapper" id="contentWrapper"></div>
+  <div class="footer-nav">
+    <button class="nav-btn" id="btnPrev">→ قبلی</button>
+    <button class="nav-btn" id="btnNext">بعدی ←</button>
+  </div>
+</main>
+<button class="scroll-top" id="scrollTop">↑</button>
+<button class="compare-fab" id="compareFab">📊 مقایسه زمان‌ها</button>
+<div class="toast-container" id="toastContainer"></div>
+<div class="modal-overlay" id="modalOverlay"><div class="modal" id="modalContent"></div></div>
+
+<script>
+/* ===== DATA ===== */
+const UNITS_DATA=[
+{category:"Present and past",units:[
+{id:1,title:"Present continuous (I am doing)",pages:2},
+{id:2,title:"Present simple (I do)",pages:4},
+{id:3,title:"Present continuous and present simple 1 (I am doing and I do)",pages:6},
+{id:4,title:"Present continuous and present simple 2 (I am doing and I do)",pages:8},
+{id:5,title:"Past simple (I did)",pages:10},
+{id:6,title:"Past continuous (I was doing)",pages:12}]},
+{category:"Present perfect and past",units:[
+{id:7,title:"Present perfect 1 (I have done)",pages:14},{id:8,title:"Present perfect 2 (I have done)",pages:16},
+{id:9,title:"Present perfect continuous (I have been doing)",pages:18},
+{id:10,title:"Present perfect continuous and simple",pages:20},
+{id:11,title:"how long have you (been) ...?",pages:22},{id:12,title:"for and since · when ...? and how long ...?",pages:24},
+{id:13,title:"Present perfect and past 1",pages:26},{id:14,title:"Present perfect and past 2",pages:28},
+{id:15,title:"Past perfect (I had done)",pages:30},{id:16,title:"Past perfect continuous (I had been doing)",pages:32},
+{id:17,title:"have and have got",pages:34},{id:18,title:"used to (do)",pages:36}]},
+{category:"Future",units:[
+{id:19,title:"Present tenses for the future",pages:38},{id:20,title:"I'm going to (do)",pages:40},
+{id:21,title:"will and shall 1",pages:42},{id:22,title:"will and shall 2",pages:44},
+{id:23,title:"I will and I'm going to",pages:46},{id:24,title:"will be doing and will have done",pages:48},
+{id:25,title:"when I do and when I've done · if and when",pages:50}]},
+{category:"Modals",units:[
+{id:26,title:"can, could and (be) able to",pages:52},{id:27,title:"could (do) and could have (done)",pages:54},
+{id:28,title:"must and can't",pages:56},{id:29,title:"may and might 1",pages:58},{id:30,title:"may and might 2",pages:60},
+{id:31,title:"have to and must",pages:62},{id:32,title:"must · mustn't · needn't",pages:64},
+{id:33,title:"should 1",pages:66},{id:34,title:"should 2",pages:68},{id:35,title:"I'd better ... · it's time ...",pages:70},
+{id:36,title:"would",pages:72},{id:37,title:"can/could/would you ...?",pages:74}]},
+{category:"if and wish",units:[
+{id:38,title:"if I do ... and if I did ...",pages:76},{id:39,title:"if I knew ... · I wish I knew ...",pages:78},
+{id:40,title:"if I had known ... · I wish I had known ...",pages:80},{id:41,title:"wish",pages:82}]},
+{category:"Passive",units:[
+{id:42,title:"Passive 1 (is done / was done)",pages:84},{id:43,title:"Passive 2 (be done / been done / being done)",pages:86},
+{id:44,title:"Passive 3",pages:88},{id:45,title:"it is said that ... · he is said to ...",pages:90},
+{id:46,title:"have something done",pages:92}]},
+{category:"Reported speech",units:[
+{id:47,title:"Reported speech 1 (he said that ...)",pages:94},{id:48,title:"Reported speech 2",pages:96}]},
+{category:"Questions and auxiliary verbs",units:[
+{id:49,title:"Questions 1",pages:98},{id:50,title:"Questions 2 (do you know where ...?)",pages:100},
+{id:51,title:"Auxiliary verbs · I think so / I hope so",pages:102},{id:52,title:"Question tags (do you? isn't it?)",pages:104}]},
+{category:"-ing and to ...",units:[
+{id:53,title:"Verb + -ing (enjoy doing / stop doing)",pages:106},{id:54,title:"Verb + to ... (decide to / forget to)",pages:108},
+{id:55,title:"Verb (+ object) + to ...",pages:110},{id:56,title:"Verb + -ing or to ... 1",pages:112},
+{id:57,title:"Verb + -ing or to ... 2",pages:114},{id:58,title:"Verb + -ing or to ... 3",pages:116},
+{id:59,title:"prefer and would rather",pages:118},{id:60,title:"Preposition + -ing",pages:120},
+{id:61,title:"be/get used to ...",pages:122},{id:62,title:"Verb + preposition + -ing",pages:124},
+{id:63,title:"there's no point in -ing",pages:126},{id:64,title:"to ... for ... and so that ...",pages:128},
+{id:65,title:"Adjective + to ...",pages:130},{id:66,title:"afraid to do and afraid of -ing",pages:132},
+{id:67,title:"see somebody do and see somebody doing",pages:134},{id:68,title:"-ing clauses",pages:136}]},
+{category:"Articles and nouns",units:[
+{id:69,title:"Countable and uncountable 1",pages:138},{id:70,title:"Countable and uncountable 2",pages:140},
+{id:71,title:"Countable nouns with a/an and some",pages:142},{id:72,title:"a/an and the",pages:144},
+{id:73,title:"the 1",pages:146},{id:74,title:"the 2 (school / the school)",pages:148},
+{id:75,title:"the 3 (children / the children)",pages:150},{id:76,title:"the 4 (the giraffe / the old)",pages:152},
+{id:77,title:"Names with and without the 1",pages:154},{id:78,title:"Names with and without the 2",pages:156},
+{id:79,title:"Singular and plural",pages:158},{id:80,title:"Noun + noun (a bus driver)",pages:160},
+{id:81,title:"-'s and of ...",pages:162}]},
+{category:"Pronouns and determiners",units:[
+{id:82,title:"myself/yourself/themselves",pages:164},{id:83,title:"a friend of mine · my own · on my own",pages:166},
+{id:84,title:"there ... and it ...",pages:168},{id:85,title:"some and any",pages:170},
+{id:86,title:"no/none/any · nothing/nobody",pages:172},{id:87,title:"much, many, little, few, a lot, plenty",pages:174},
+{id:88,title:"all / all of · most of · no / none of",pages:176},{id:89,title:"both / neither / either",pages:178},
+{id:90,title:"all · every · whole",pages:180},{id:91,title:"each and every",pages:182}]},
+{category:"Relative clauses",units:[
+{id:92,title:"Relative clauses 1: who/that/which",pages:184},{id:93,title:"Relative clauses 2",pages:186},
+{id:94,title:"Relative clauses 3: whose/whom/where",pages:188},{id:95,title:"Relative clauses 4",pages:190},
+{id:96,title:"Relative clauses 5",pages:192},{id:97,title:"-ing and -ed clauses",pages:194}]},
+{category:"Adjectives and adverbs",units:[
+{id:98,title:"Adjectives ending in -ing and -ed",pages:196},{id:99,title:"Adjectives: a nice new house",pages:198},
+{id:100,title:"Adjectives and adverbs 1",pages:200},{id:101,title:"Adjectives and adverbs 2",pages:202},
+{id:102,title:"so and such",pages:204},{id:103,title:"enough and too",pages:206},
+{id:104,title:"quite, pretty, rather and fairly",pages:208},{id:105,title:"Comparative 1",pages:210},
+{id:106,title:"Comparative 2",pages:212},{id:107,title:"Comparative 3 (as ... as / than)",pages:214},
+{id:108,title:"Superlative",pages:216},{id:109,title:"Word order 1",pages:218},{id:110,title:"Word order 2",pages:220},
+{id:111,title:"still · any more · yet · already",pages:222},{id:112,title:"even",pages:224}]},
+{category:"Conjunctions and prepositions",units:[
+{id:113,title:"although · though · even though · in spite of · despite",pages:226},{id:114,title:"in case",pages:228},
+{id:115,title:"unless · as long as · provided",pages:230},{id:116,title:"as (as I walked ...)",pages:232},
+{id:117,title:"like and as",pages:234},{id:118,title:"like · as if",pages:236},{id:119,title:"during · for · while",pages:238},
+{id:120,title:"by and until · by the time ...",pages:240}]},
+{category:"Prepositions",units:[
+{id:121,title:"at/on/in (time)",pages:242},{id:122,title:"on time and in time",pages:244},
+{id:123,title:"in/at/on (position) 1",pages:246},{id:124,title:"in/at/on (position) 2",pages:248},
+{id:125,title:"in/at/on (position) 3",pages:250},{id:126,title:"to, at, in and into",pages:252},
+{id:127,title:"in/on/at (other uses)",pages:254},{id:128,title:"by",pages:256},
+{id:129,title:"Noun + preposition",pages:258},{id:130,title:"Adjective + preposition 1",pages:260},
+{id:131,title:"Adjective + preposition 2",pages:262},{id:132,title:"Verb + preposition 1",pages:264},
+{id:133,title:"Verb + preposition 2",pages:266},{id:134,title:"Verb + preposition 3",pages:268},
+{id:135,title:"Verb + preposition 4",pages:270},{id:136,title:"Verb + preposition 5",pages:272}]},
+{category:"Phrasal verbs",units:[
+{id:137,title:"Phrasal verbs 1 · Introduction",pages:274},{id:138,title:"Phrasal verbs 2 · in/out",pages:276},
+{id:139,title:"Phrasal verbs 3 · out",pages:278},{id:140,title:"Phrasal verbs 4 · on/off (1)",pages:280},
+{id:141,title:"Phrasal verbs 5 · on/off (2)",pages:282},{id:142,title:"Phrasal verbs 6 · up/down",pages:284},
+{id:143,title:"Phrasal verbs 7 · up (1)",pages:286},{id:144,title:"Phrasal verbs 8 · up (2)",pages:288},
+{id:145,title:"Phrasal verbs 9 · away/back",pages:290}]}];
+const APPENDICES=[{id:'A1',title:'Regular and irregular verbs'},{id:'A2',title:'Present and past tenses'},{id:'A3',title:'The future'},{id:'A4',title:'Modal verbs'},{id:'A5',title:'Short forms'},{id:'A6',title:'Spelling'},{id:'A7',title:'American English'}];
+
+const STATE={currentUnit:1,theme:'light',lang:'fa',progress:{},exerciseAnswers:{},expandedCategories:{},sidebarOpen:false};
+const STORAGE_KEY='eng_grammar_app_v4';
+function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(STATE))}catch(e){}}
+function loadState(){try{const d=localStorage.getItem(STORAGE_KEY);if(d)Object.assign(STATE,JSON.parse(d))}catch(e){}}
+function exportBackup(){const b=new Blob([JSON.stringify(STATE,null,2)],{type:'application/json'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='grammar_backup.json';a.click();URL.revokeObjectURL(u);showToast('پشتیبان دانلود شد','success')}
+function importBackup(f){const r=new FileReader();r.onload=e=>{try{Object.assign(STATE,JSON.parse(e.target.result));saveState();applyTheme();applyLang();applySidebarPos();renderSidebar();renderContent();updateStats();showToast('بازیابی شد','success')}catch(err){showToast('فایل نامعتبر','error')}};r.readAsText(f)}
+function resetProgress(){if(confirm('تمام پیشرفت پاک شود؟')){STATE.progress={};STATE.exerciseAnswers={};saveState();renderSidebar();renderContent();updateStats();showToast('بازنشانی شد','success')}}
+function showToast(m,t='info'){const c=document.getElementById('toastContainer');const d=document.createElement('div');d.className='toast '+t;d.textContent=m;c.appendChild(d);setTimeout(()=>{d.style.opacity='0';setTimeout(()=>d.remove(),300)},3000)}
+function applyTheme(){document.documentElement.setAttribute('data-theme',STATE.theme);document.getElementById('btnTheme').textContent=STATE.theme==='dark'?'☀️':'🌙'}
+function cycleTheme(){const t=['light','dark','sepia'];STATE.theme=t[(t.indexOf(STATE.theme)+1)%3];applyTheme();saveState()}
+function applyLang(){document.body.classList.toggle('en-ui',STATE.lang==='en');document.getElementById('btnLang').textContent=STATE.lang==='fa'?'EN':'FA';document.getElementById('brandText').textContent=STATE.lang==='fa'?'گرامر انگلیسی':'English Grammar';document.getElementById('searchInput').placeholder=STATE.lang==='fa'?'جستجو در یونیت‌ها...':'Search units...';document.getElementById('btnPrev').textContent=STATE.lang==='fa'?'→ قبلی':'← Previous';document.getElementById('btnNext').textContent=STATE.lang==='fa'?'بعدی ←':'Next →';document.getElementById('compareFab').textContent=STATE.lang==='fa'?'📊 مقایسه زمان‌ها':'📊 Compare';applySidebarPos()}
+function toggleLang(){STATE.lang=STATE.lang==='fa'?'en':'fa';applyLang();renderSidebar();renderContent();saveState()}
+function findUnit(id){for(const c of UNITS_DATA){const u=c.units.find(x=>x.id===id);if(u)return{unit:u,category:c.category}}return null}
+function getAllUnits(){const l=[];UNITS_DATA.forEach(c=>c.units.forEach(u=>l.push(u)));return l}
+function applySidebarPos(){const sb=document.getElementById('sidebar'),mn=document.getElementById('main');
+ if(window.innerWidth<=900){sb.style.transform='';mn.style.right='';mn.style.left='';return}
+ if(STATE.sidebarOpen){sb.style.transform='translateX(0)';if(STATE.lang==='fa'){mn.style.right='var(--sidebar-width)';mn.style.left='0'}else{mn.style.left='var(--sidebar-width)';mn.style.right='0'}}
+ else{sb.style.transform=STATE.lang==='fa'?'translateX(100%)':'translateX(-100%)';mn.style.right='0';mn.style.left='0'}}
+function toggleSidebar(){STATE.sidebarOpen=!STATE.sidebarOpen;if(window.innerWidth<=900)document.getElementById('sidebar').classList.toggle('open',STATE.sidebarOpen);else applySidebarPos();saveState()}
+window.addEventListener('resize',applySidebarPos);
+function renderSidebar(filter=''){const c=document.getElementById('sidebarContent');c.innerHTML='';const fl=filter.toLowerCase();
+ UNITS_DATA.forEach(cat=>{const units=cat.units.filter(u=>!fl||u.title.toLowerCase().includes(fl)||String(u.id).includes(fl));
+  if(fl&&units.length===0)return;
+  const cd=document.createElement('div');cd.className='tree-category';
+  const expanded=fl?true:!!STATE.expandedCategories[cat.category];
+  if(!expanded)cd.classList.add('collapsed');
+  const h=document.createElement('div');h.className='tree-category-header';
+  h.innerHTML=`<span class="arrow">▼</span><span>${cat.category}</span>`;
+  h.onclick=()=>{cd.classList.toggle('collapsed');STATE.expandedCategories[cat.category]=!cd.classList.contains('collapsed');saveState()};
+  cd.appendChild(h);
+  const ul=document.createElement('div');ul.className='tree-units';
+  units.forEach(u=>{const it=document.createElement('div');it.className='tree-unit'+(u.id===STATE.currentUnit?' active':'');
+   it.innerHTML=`<span class="unit-num">${u.id}</span><span style="flex:1">${u.title}</span>${STATE.progress[u.id]?'<span class="check">✓</span>':''}`;
+   it.onclick=()=>{STATE.currentUnit=u.id;saveState();renderSidebar(filter);renderContent();if(window.innerWidth<=900){document.getElementById('sidebar').classList.remove('open');STATE.sidebarOpen=false}document.getElementById('main').scrollTop=0};
+   ul.appendChild(it)});
+  cd.appendChild(ul);c.appendChild(cd)});
+ if(!fl){const ad=document.createElement('div');ad.className='tree-category collapsed';ad.style.cssText='margin-top:16px;padding-top:12px;border-top:1px solid var(--border-color)';
+  const ah=document.createElement('div');ah.className='tree-category-header';ah.innerHTML='<span class="arrow">▼</span><span>Appendices</span>';
+  ah.onclick=()=>ad.classList.toggle('collapsed');ad.appendChild(ah);
+  const al=document.createElement('div');al.className='tree-units';
+  APPENDICES.forEach(a=>{const i=document.createElement('div');i.className='tree-appendix';i.innerHTML=`<span style="min-width:32px;font-weight:700;color:var(--accent-secondary)">${a.id}</span><span>${a.title}</span>`;al.appendChild(i)});
+  ad.appendChild(al);c.appendChild(ad)}}
+function updateStats(){const total=getAllUnits().length;const done=getAllUnits().filter(u=>STATE.progress[u.id]).length;const p=Math.round(done/total*100);
+ document.getElementById('statCompleted').textContent=done;document.getElementById('statTotal').textContent=total;document.getElementById('statPercent').textContent=p;document.getElementById('progressBar').style.width=p+'%'}
+function updateBreadcrumb(){const i=findUnit(STATE.currentUnit);if(!i)return;
+ document.getElementById('breadcrumb').innerHTML=`<span>${i.category}</span><span class="breadcrumb-sep">›</span><span style="color:var(--accent-primary);font-weight:600">Unit ${i.unit.id}</span><span class="breadcrumb-sep">›</span><span style="color:var(--text-primary)">${i.unit.title}</span>`}
+
+/* ===== SVG ===== */
+const SVG={
+sarah_car:`<svg viewBox="0 0 420 240"><defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient></defs><rect width="420" height="150" fill="url(#sky1)"/><rect y="150" width="420" height="90" fill="#475569"/><line x1="0" y1="200" x2="420" y2="200" stroke="#fbbf24" stroke-width="4" stroke-dasharray="24,18"/><path d="M70 175 L70 150 L95 122 L150 108 L235 108 L300 122 L330 150 L330 175 Z" fill="#dc2626" stroke="#991b1b" stroke-width="2"/><path d="M140 135 L150 114 L228 114 L242 135 Z" fill="#7dd3fc" opacity=".85"/><circle cx="188" cy="122" r="11" fill="#fcd34d"/><path d="M177 121 Q177 110 188 110 Q199 110 199 121 L199 116 Q199 106 188 106 Q177 106 177 116 Z" fill="#78350f"/><rect x="176" y="130" width="24" height="6" rx="3" fill="#3b82f6"/><circle cx="184" cy="121" r="1.4" fill="#000"/><circle cx="192" cy="121" r="1.4" fill="#000"/><circle cx="252" cy="140" r="8" fill="none" stroke="#1e293b" stroke-width="2.5"/><rect x="322" y="140" width="10" height="8" rx="2" fill="#fde047"/><circle cx="115" cy="175" r="21" fill="#1e293b"/><circle cx="115" cy="175" r="9" fill="#94a3b8"/><circle cx="285" cy="175" r="21" fill="#1e293b"/><circle cx="285" cy="175" r="9" fill="#94a3b8"/><line x1="30" y1="140" x2="62" y2="140" stroke="#94a3b8" stroke-width="2.5" opacity=".7"/><line x1="20" y1="158" x2="58" y2="158" stroke="#94a3b8" stroke-width="2.5" opacity=".7"/></svg>`,
+steve_phone:`<svg viewBox="0 0 320 260"><defs><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef9c3"/><stop offset="1" stop-color="#fde68a"/></linearGradient></defs><rect width="320" height="260" rx="10" fill="url(#bg2)"/><path d="M110 260 L110 190 Q110 165 140 160 L180 160 Q210 165 210 190 L210 260 Z" fill="#3b82f6"/><path d="M155 165 L165 165 L169 215 L160 226 L151 215 Z" fill="#dc2626"/><circle cx="160" cy="125" r="32" fill="#fcd34d"/><path d="M128 118 Q128 93 160 93 Q192 93 192 118 L192 108 Q192 88 160 88 Q128 88 128 108 Z" fill="#451a03"/><circle cx="149" cy="123" r="2.6" fill="#000"/><circle cx="171" cy="123" r="2.6" fill="#000"/><path d="M151 135 Q160 142 169 135" stroke="#000" stroke-width="2" fill="none"/><path d="M112 195 Q95 175 102 148" stroke="#fcd34d" stroke-width="12" fill="none" stroke-linecap="round"/><rect x="92" y="112" width="20" height="34" rx="4" fill="#1e293b"/><rect x="95" y="116" width="14" height="22" rx="2" fill="#60a5fa"/><path d="M196 40 L300 40 Q310 40 310 50 L310 100 Q310 110 300 110 L225 110 L205 128 L212 110 L196 110 Q186 110 186 100 L186 50 Q186 40 196 40 Z" fill="#fff" stroke="#3b82f6" stroke-width="2.5"/><text x="196" y="60" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#0f172a">I'm reading a really</text><text x="196" y="78" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#0f172a">good book at the</text><text x="196" y="96" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#0f172a">moment.</text></svg>`,
+alex_bed:`<svg viewBox="0 0 320 220"><rect width="320" height="220" rx="10" fill="#ede9fe"/><rect x="30" y="60" width="20" height="130" rx="4" fill="#7c3aed"/><rect x="40" y="120" width="240" height="60" rx="8" fill="#a78bfa"/><rect x="40" y="95" width="90" height="40" rx="10" fill="#f5f3ff"/><circle cx="95" cy="105" r="18" fill="#fcd34d"/><path d="M78 102 Q78 86 95 86 Q112 86 112 102 L112 96 Q112 82 95 82 Q78 82 78 96 Z" fill="#1e293b"/><circle cx="89" cy="104" r="1.6" fill="#000"/><circle cx="101" cy="104" r="1.6" fill="#000"/><path d="M90 112 Q95 115 100 112" stroke="#000" stroke-width="1.4" fill="none"/><text x="118" y="92" font-size="14" fill="#7c3aed" font-weight="700">z</text><text x="128" y="80" font-size="11" fill="#7c3aed" font-weight="700">z</text><path d="M120 120 L280 120 L280 165 Q280 175 268 175 L120 175 Z" fill="#22d3ee"/><rect x="270" y="50" width="14" height="140" rx="4" fill="#7c3aed"/><rect x="238" y="40" width="34" height="26" rx="4" fill="#fbbf24"/><rect x="252" y="66" width="6" height="20" fill="#92400e"/><text x="55" y="205" font-family="Inter" font-size="12" font-weight="700" fill="#5b21b6">Alex is in bed asleep. He is not driving.</text></svg>`,
+keys_svg:`<svg viewBox="0 0 300 160"><rect width="300" height="160" rx="10" fill="#fef3c7"/><circle cx="80" cy="60" r="22" fill="#fcd34d"/><path d="M58 56 Q58 36 80 36 Q102 36 102 56 L102 48 Q102 32 80 32 Q58 32 58 48 Z" fill="#78350f"/><circle cx="73" cy="58" r="2" fill="#000"/><circle cx="87" cy="58" r="2" fill="#000"/><path d="M74 68 Q80 64 86 68" stroke="#000" stroke-width="1.6" fill="none"/><path d="M58 85 L58 150 L102 150 L102 85 Q102 78 80 78 Q58 78 58 85 Z" fill="#0ea5e9"/><path d="M102 95 Q120 90 128 100" stroke="#fcd34d" stroke-width="8" fill="none" stroke-linecap="round"/><rect x="120" y="110" width="60" height="34" rx="6" fill="#be185d"/><text x="200" y="60" font-family="Inter" font-size="13" font-weight="700" fill="#b45309">I've lost my keys</text><text x="200" y="78" font-family="Inter" font-size="13" font-weight="700" fill="#b45309">again!</text><text x="205" y="120" font-size="22">🔑</text></svg>`,
+ex1_1:`<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#dbeafe"/><circle cx="100" cy="60" r="25" fill="#fcd34d"/><path d="M75 60 Q75 35 100 35 Q125 35 125 60 L125 50 Q125 30 100 30 Q75 30 75 50 Z" fill="#78350f"/><circle cx="92" cy="58" r="2" fill="#000"/><circle cx="108" cy="58" r="2" fill="#000"/><path d="M95 68 Q100 72 105 68" stroke="#000" stroke-width="1.5" fill="none"/><path d="M70 90 L70 140 L130 140 L130 90 Q130 80 100 80 Q70 80 70 90 Z" fill="#ec4899"/><rect x="110" y="75" width="35" height="25" rx="3" fill="#1e293b"/><circle cx="127" cy="87" r="8" fill="#475569"/><circle cx="127" cy="87" r="4" fill="#0f172a"/><circle cx="115" cy="100" r="6" fill="#fcd34d"/><circle cx="140" cy="100" r="6" fill="#fcd34d"/></svg>`,
+ex1_2:`<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#fef3c7"/><circle cx="100" cy="50" r="20" fill="#fcd34d"/><path d="M80 50 Q80 30 100 30 Q120 30 120 50 L120 42 Q120 25 100 25 Q80 25 80 42 Z" fill="#451a03"/><circle cx="93" cy="48" r="2" fill="#000"/><circle cx="107" cy="48" r="2" fill="#000"/><path d="M95 56 Q100 59 105 56" stroke="#000" stroke-width="1.5" fill="none"/><path d="M75 75 L75 110 L125 110 L125 75 Q125 68 100 68 Q75 68 75 75 Z" fill="#3b82f6"/><path d="M85 110 L85 140 L100 140 L100 110 Z" fill="#1e3a8a"/><path d="M100 110 L100 140 L115 140 L115 110 Z" fill="#1e3a8a"/><ellipse cx="92" cy="142" rx="12" ry="6" fill="#78350f"/><ellipse cx="108" cy="142" rx="12" ry="6" fill="#78350f"/><circle cx="95" cy="130" r="5" fill="#fcd34d"/><circle cx="105" cy="130" r="5" fill="#fcd34d"/><path d="M90 138 Q100 132 110 138" stroke="#fff" stroke-width="2" fill="none"/></svg>`,
+ex1_3:`<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#e0f2fe"/><rect y="100" width="200" height="50" fill="#475569"/><rect x="70" y="100" width="15" height="50" fill="#fff"/><rect x="95" y="100" width="15" height="50" fill="#fff"/><rect x="120" y="100" width="15" height="50" fill="#fff"/><circle cx="100" cy="70" r="12" fill="#fcd34d"/><path d="M88 70 Q88 58 100 58 Q112 58 112 70 L112 64 Q112 55 100 55 Q88 55 88 64 Z" fill="#1e293b"/><path d="M92 85 L92 110 L108 110 L108 85 Q108 80 100 80 Q92 80 92 85 Z" fill="#dc2626"/><path d="M95 110 L93 125 M105 110 L107 125" stroke="#1e3a8a" stroke-width="4"/><path d="M92 90 L85 100 M108 90 L115 100" stroke="#fcd34d" stroke-width="3"/></svg>`,
+ex1_4:`<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#fce7f3"/><circle cx="100" cy="60" r="25" fill="#fcd34d"/><path d="M75 60 Q75 35 100 35 Q125 35 125 60 L125 50 Q125 30 100 30 Q75 30 75 50 Z" fill="#78350f"/><circle cx="92" cy="58" r="2.5" fill="#000"/><circle cx="108" cy="58" r="2.5" fill="#000"/><path d="M93 68 Q100 65 107 68" stroke="#000" stroke-width="1.5" fill="none"/><path d="M70 90 L70 140 L130 140 L130 90 Q130 80 100 80 Q70 80 70 90 Z" fill="#ef4444"/><path d="M130 90 Q145 80 140 60 Q138 50 130 48" stroke="#fcd34d" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="130" cy="48" r="6" fill="#fcd34d"/><path d="M120 40 L125 45 M128 38 L130 44 M135 40 L132 46" stroke="#ef4444" stroke-width="1.5"/></svg>`,
+ex1_5:`<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#dcfce7"/><rect x="90" y="80" width="20" height="70" fill="#78350f"/><circle cx="100" cy="60" r="45" fill="#16a34a"/><circle cx="80" cy="70" r="25" fill="#15803d"/><circle cx="120" cy="70" r="25" fill="#15803d"/><circle cx="140" cy="95" r="12" fill="#fcd34d"/><path d="M128 95 Q128 83 140 83 Q152 83 152 95 L152 90 Q152 80 140 80 Q128 80 128 90 Z" fill="#78350f"/><circle cx="136" cy="94" r="1.5" fill="#000"/><circle cx="144" cy="94" r="1.5" fill="#000"/><path d="M125 110 L125 140 L155 140 L155 110 Q155 105 140 105 Q125 105 125 110 Z" fill="#ec4899"/><path d="M125 115 Q115 110 110 100" stroke="#fcd34d" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+ex1_6:`<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#fef3c7"/><circle cx="70" cy="55" r="18" fill="#fcd34d"/><path d="M52 55 Q52 37 70 37 Q88 37 88 55 L88 48 Q88 33 70 33 Q52 33 52 48 Z" fill="#451a03"/><circle cx="64" cy="53" r="2" fill="#000"/><circle cx="76" cy="53" r="2" fill="#000"/><path d="M65 62 Q70 66 75 62" stroke="#000" stroke-width="1.5" fill="none"/><path d="M50 78 L50 140 L90 140 L90 78 Q90 72 70 72 Q50 72 50 78 Z" fill="#3b82f6"/><path d="M90 85 Q105 75 100 55" stroke="#fcd34d" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="100" cy="52" r="6" fill="#fcd34d"/><circle cx="140" cy="60" r="18" fill="#fcd34d"/><path d="M122 60 Q122 42 140 42 Q158 42 158 60 L158 53 Q158 38 140 38 Q122 38 122 53 Z" fill="#1e293b"/><circle cx="134" cy="58" r="2" fill="#000"/><circle cx="146" cy="58" r="2" fill="#000"/><path d="M135 67 Q140 71 145 67" stroke="#000" stroke-width="1.5" fill="none"/><path d="M120 83 L120 140 L160 140 L160 83 Q160 77 140 77 Q120 77 120 83 Z" fill="#10b981"/><path d="M120 90 Q105 80 110 60" stroke="#fcd34d" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="110" cy="57" r="6" fill="#fcd34d"/></svg>`};
+
+/* ===== 3D STAGE: pure "view of the actor" (no wall, no window) ===== */
+const MODES=[
+{id:'reading',emoji:'📖',en:"I am <span class='v'>reading</span> a book right now.",fa:'من همین الان دارم کتاب می‌خوانم.'},
+{id:'cooking',emoji:'🍳',en:"She is <span class='v'>cooking</span> dinner.",fa:'او دارد شام می‌پزد.'},
+{id:'talking',emoji:'📞',en:"He is <span class='v'>talking</span> on the phone.",fa:'او دارد با تلفن صحبت می‌کند.'},
+{id:'drinking',emoji:'☕',en:"I am <span class='v'>drinking</span> coffee.",fa:'من دارم قهوه می‌نوشم.'},
+{id:'writing',emoji:'✍️',en:"She is <span class='v'>writing</span> a letter.",fa:'او دارد نامه می‌نویسد.'},
+{id:'music',emoji:'🎧',en:"He is <span class='v'>listening</span> to music.",fa:'او دارد به موسیقی گوش می‌دهد.'}];
+let stage=null;
+function initStage(container){
+ if(!window.THREE){container.innerHTML='<div style="padding:40px;text-align:center;color:#334155">3D unavailable</div>';return null}
+ const scene=new THREE.Scene();
+ const bgCv=document.createElement('canvas');bgCv.width=2;bgCv.height=256;
+ const bx=bgCv.getContext('2d');const gr=bx.createLinearGradient(0,0,0,256);
+ gr.addColorStop(0,'#cfe8ff');gr.addColorStop(1,'#f8fafc');bx.fillStyle=gr;bx.fillRect(0,0,2,256);
+ scene.background=new THREE.CanvasTexture(bgCv);
+ const camera=new THREE.PerspectiveCamera(55,container.clientWidth/container.clientHeight,.1,100);
+ const renderer=new THREE.WebGLRenderer({antialias:true});
+ renderer.setSize(container.clientWidth,container.clientHeight);
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));renderer.shadowMap.enabled=true;
+ if(THREE.sRGBEncoding)renderer.outputEncoding=THREE.sRGBEncoding;
+ container.appendChild(renderer.domElement);
+ scene.add(new THREE.AmbientLight(0xffffff,.75));
+ const dl=new THREE.DirectionalLight(0xfff2cc,.95);dl.position.set(4,8,6);dl.castShadow=true;dl.shadow.mapSize.set(1024,1024);scene.add(dl);
+ const pmat=c=>new THREE.MeshStandardMaterial({color:c});
+ /* shadow-only ground + stage ring = the "frame" of our view */
+ const ground=new THREE.Mesh(new THREE.CircleGeometry(6,40),new THREE.ShadowMaterial({opacity:.28}));
+ ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+ const ring=new THREE.Mesh(new THREE.RingGeometry(2.05,2.2,64),new THREE.MeshBasicMaterial({color:0x3b82f6,transparent:true,opacity:.4,side:THREE.DoubleSide}));
+ ring.rotation.x=-Math.PI/2;ring.position.y=.01;scene.add(ring);
+ /* person rig */
+ const person=new THREE.Group();scene.add(person);
+ const body=new THREE.Mesh(new THREE.CylinderGeometry(.34,.44,1.1,16),pmat(0x3b82f6));body.position.y=1.05;body.castShadow=true;person.add(body);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.32,16,16),pmat(0xfcd34d));head.position.y=1.85;head.castShadow=true;person.add(head);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.33,16,10,0,Math.PI*2,0,Math.PI/2),pmat(0x451a03));hair.position.y=1.87;person.add(hair);
+ const mkLimb=(px,py,len,rad,c)=>{const piv=new THREE.Group();piv.position.set(px,py,0);person.add(piv);
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,len,8),pmat(c));m.position.y=-len/2;m.castShadow=true;piv.add(m);return piv};
+ const shL=mkLimb(-.45,1.5,.7,.09,0xfcd34d),shR=mkLimb(.45,1.5,.7,.09,0xfcd34d);
+ const hipL=mkLimb(-.18,.55,.55,.11,0x1e3a8a),hipR=mkLimb(.18,.55,.55,.11,0x1e3a8a);
+ /* props */
+ let propsWorld=null,handItems=[],propIdle=()=>{};
+ const clearProps=()=>{if(propsWorld){scene.remove(propsWorld);propsWorld.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()})}
+  handItems.forEach(m=>m.parent&&m.parent.remove(m));handItems=[];propIdle=()=>{}};
+ const hand=m=>{person.add(m);handItems.push(m);return m};
+ function setProps(id){clearProps();propsWorld=new THREE.Group();scene.add(propsWorld);
+  const W=(geo,mat,x=0,y=0,z=0)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;propsWorld.add(m);return m};
+  const wb=(w,h,d,c,x,y,z)=>W(new THREE.BoxGeometry(w,h,d),pmat(c),x,y,z);
+  const wc=(rt,rb,h,c,x,y,z)=>W(new THREE.CylinderGeometry(rt,rb,h,14),pmat(c),x,y,z);
+  if(id==='reading'){
+   const bg2=new THREE.Group();bg2.position.set(0,1.14,.44);hand(bg2);
+   const cover=new THREE.Mesh(new THREE.BoxGeometry(.5,.05,.36),pmat(0x8b5cf6));cover.castShadow=true;bg2.add(cover);
+   const pg=new THREE.Mesh(new THREE.BoxGeometry(.4,.02,.32),pmat(0xffffff));pg.position.y=.045;bg2.add(pg);
+   propIdle=t=>{pg.rotation.y=Math.sin(t*.9)*.08}}
+  else if(id==='cooking'){
+   wb(.8,.5,.55,0x334155,0,.25,.8);wc(.28,.26,.3,0x1e293b,0,.63,.8);
+   const spoon=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.5,8),pmat(0x94a3b8));hand(spoon);spoon.position.set(.45,.85,.1);shR.add(spoon);spoon.position.set(0,-.75,0);
+   const steam=[];for(let i=0;i<3;i++){const s=W(new THREE.SphereGeometry(.07,8,8),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.6}),0,1,.8);steam.push(s)}
+   propIdle=t=>{shR.rotation.x=-1+Math.sin(t*5)*.12;
+    steam.forEach((s,i)=>{const f=((t*.45)+(i/3))%1;s.position.y=.85+f*.9;s.material.opacity=.6*(1-f);s.position.x=Math.sin(f*6+i)*.1})}}
+  else if(id==='talking'){
+   const phone=new THREE.Mesh(new THREE.BoxGeometry(.09,.2,.06),pmat(0x1e293b));hand(phone);shR.add(phone);phone.position.set(0,-.72,.06);
+   propIdle=t=>{shL.rotation.z=.35+Math.sin(t*3)*.4;head.rotation.y=Math.sin(t*1.6)*.18}}
+  else if(id==='drinking'){
+   const cup=new THREE.Mesh(new THREE.CylinderGeometry(.08,.06,.14,12),pmat(0xef4444));hand(cup);shR.add(cup);cup.position.set(0,-.76,0);
+   propIdle=t=>{const r=Math.max(0,Math.sin(t*1.1));shR.rotation.x=-1.25-r*.85;head.rotation.x=r*.15}}
+  else if(id==='writing'){
+   wb(1.1,.08,.65,0x92400e,0,.72,.75);
+   for(const sx of[-.45,.45])for(const sz of[.45,1.05])wb(.07,.7,.07,0x78350f,sx,.35,sz);
+   wb(.45,.02,.32,0xffffff,0,.77,.75);
+   propIdle=t=>{shR.rotation.z=Math.sin(t*9)*.12}}
+  else if(id==='music'){
+   const band=new THREE.Mesh(new THREE.TorusGeometry(.34,.045,8,20,Math.PI),pmat(0x1e293b));hand(band);band.position.y=1.85;
+   for(const sx of[-.33,.33]){const e=new THREE.Mesh(new THREE.SphereGeometry(.09,10,10),pmat(0x1e293b));hand(e);e.position.set(sx,1.83,0)}
+   propIdle=t=>{person.rotation.z=Math.sin(t*4)*.07;shL.rotation.z=1.1+Math.sin(t*4)*.25;shR.rotation.z=-1.1-Math.sin(t*4)*.25;head.position.y=1.85+Math.abs(Math.sin(t*4))*.06}}
+ }
+ function zeroPose(){[shL,shR,hipL,hipR].forEach(l=>l.rotation.set(0,0,0));head.rotation.set(0,0,0);person.rotation.z=0;person.position.y=0;head.position.y=1.85}
+ function pose(id){zeroPose();
+  if(id==='reading'){shL.rotation.x=-1.25;shR.rotation.x=-1.25;head.rotation.x=.25}
+  else if(id==='cooking'){shR.rotation.x=-1;shL.rotation.x=-.15;head.rotation.x=.15}
+  else if(id==='talking'){shR.rotation.x=-2.3;shR.rotation.z=-.25;shL.rotation.z=.3}
+  else if(id==='drinking'){shR.rotation.x=-1.25;shL.rotation.z=.12}
+  else if(id==='writing'){shR.rotation.x=-1.05;shL.rotation.x=-.95;head.rotation.x=.3}}
+ /* state machine */
+ let mode=0,phase='enter',px=4.6,auto=false,showFA=false,idleAcc=0;
+ const chipsBox=document.getElementById('stageChips');chipsBox.innerHTML='';
+ MODES.forEach((m,i)=>{const b=document.createElement('button');b.className='stage-chip'+(i===0?' on':'');b.textContent=m.emoji+' '+m.id;
+  b.onclick=()=>stageSet(i);chipsBox.appendChild(b)});
+ const capEn=document.getElementById('stageCapEn'),capFa=document.getElementById('stageCapFa');
+ const btnAuto=document.getElementById('btnAuto'),btnFA=document.getElementById('btnFA');
+ btnAuto.classList.remove('on');btnAuto.textContent='▶️ Auto';btnFA.classList.remove('on');
+ btnAuto.onclick=()=>{auto=!auto;btnAuto.classList.toggle('on',auto);btnAuto.textContent=auto?'⏸️ Auto: ON':'▶️ Auto'};
+ btnFA.onclick=()=>{showFA=!showFA;btnFA.classList.toggle('on',showFA);capFa.hidden=!showFA};
+ function caption(){capEn.innerHTML=MODES[mode].en;capFa.textContent=MODES[mode].fa}
+ function stageSet(i){if(i===mode||phase!=='idle')return;mode=i;idleAcc=0;
+  chipsBox.querySelectorAll('.stage-chip').forEach((c,k)=>c.classList.toggle('on',k===mode));
+  caption();phase='exit'}
+ caption();setProps(MODES[0].id);pose(MODES[0].id);
+ /* orbit (clamped front view) */
+ let theta=.3,phi=1.2,rad=7.5,down=false,lx=0,ly=0;
+ const el=renderer.domElement;
+ el.addEventListener('pointerdown',e=>{down=true;lx=e.clientX;ly=e.clientY;el.setPointerCapture(e.pointerId)});
+ el.addEventListener('pointermove',e=>{if(!down)return;theta=Math.min(1.2,Math.max(-1.2,theta-(e.clientX-lx)*.005));phi=Math.min(1.45,Math.max(.7,phi-(e.clientY-ly)*.004));lx=e.clientX;ly=e.clientY});
+ el.addEventListener('pointerup',()=>down=false);el.addEventListener('pointerleave',()=>down=false);
+ el.addEventListener('wheel',e=>{e.preventDefault();rad=Math.min(12,Math.max(4,rad+e.deltaY*.01))},{passive:false});
+ el.addEventListener('dblclick',()=>{theta=.3;phi=1.2;rad=7.5});
+ let anim,last=performance.now();
+ function walk(t){const s=Math.sin(t*11);hipL.rotation.x=s*.6;hipR.rotation.x=-s*.6;shL.rotation.x=-s*.5;shR.rotation.x=s*.5;person.position.y=Math.abs(Math.sin(t*11))*.06}
+ function animate(){anim=requestAnimationFrame(animate);
+  const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;const t=now*.001;
+  if(phase==='exit'){px-=dt*4.2;walk(t);if(px<-4.6){setProps(MODES[mode].id);pose(MODES[mode].id);phase='enter';px=4.6}}
+  else if(phase==='enter'){px-=dt*3.4;walk(t);if(px<=0){px=0;phase='idle';zeroPose();pose(MODES[mode].id)}}
+  else{propIdle(t);idleAcc+=dt;if(auto&&idleAcc>5){idleAcc=0;stageSet((mode+1)%MODES.length)}}
+  person.position.x=px;
+  camera.position.set(rad*Math.sin(phi)*Math.sin(theta),rad*Math.cos(phi)+1.2,rad*Math.sin(phi)*Math.cos(theta));
+  camera.lookAt(0,1.2,0);renderer.render(scene,camera)}
+ animate();
+ const ro=new ResizeObserver(()=>{if(!container.clientWidth)return;camera.aspect=container.clientWidth/container.clientHeight;camera.updateProjectionMatrix();renderer.setSize(container.clientWidth,container.clientHeight)});
+ ro.observe(container);
+ return{dispose(){cancelAnimationFrame(anim);ro.disconnect();renderer.dispose();if(renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement)}}
+}
+
+/* ===== EXERCISES ===== */
+const EX={
+'1.1':{type:'fill',imgs:['ex1_1','ex1_2','ex1_3','ex1_4','ex1_5','ex1_6'],verbs:['cross','hide','scratch','take','tie','wave'],items:[
+ {a:"She's taking",h:'a picture'},{a:"He's tying",h:'a shoelace'},{a:"They're crossing",h:'the road'},
+ {a:"He's scratching",h:'his head'},{a:"She's hiding",h:'behind a tree'},{a:"They're waving",h:'to somebody'}]},
+'1.2':{type:'match',left:["Please don't make so much noise.","We need to leave soon.","I don't have anywhere to live right now.","I need to eat something soon.","They don't need their car any more.","Things are not so good at work.","It isn't true what they say.","We're going to get wet."],
+ right:["I'm getting hungry.","They're lying.","It's starting to rain.","They're trying to sell it.","It's getting late.","I'm trying to work.","I'm staying with friends.","The company is losing money."],pairs:{0:5,1:4,2:6,3:0,4:3,5:7,6:1,7:2}},
+'1.3':{type:'fill',items:[{q:"What's all that noise?",a:"What's happening?",h:'what / happen?'},{q:"What's the matter?",a:"Why are you crying?",h:'why / you / cry?'},{q:"Where's your mother?",a:"Is she working today?",h:'she / work / today?'},{q:"I haven't seen you for ages.",a:"What are you doing these days?",h:'what / you / do / these days?'},{q:"Amy is a student.",a:"What is she studying?",h:'what / she / study?'},{q:"Who are those people?",a:"What are they doing?",h:'what / they / do?'},{q:"I heard you started a new job.",a:"Are you enjoying it?",h:'you / enjoy / it?'},{q:"We're not in a hurry.",a:"Why are you walking so fast?",h:'why / you / walk / so fast?'}]},
+'1.4':{type:'fill',items:[{t:"Please don't make so much noise.",a:"I'm trying",h:'(I / try) to work.'},{t:"Let's go out now.",a:"It isn't raining",alt:["it's not raining"],h:'(it / rain) any more.'},{t:"You can turn off the radio.",a:"I'm not listening",h:'(I / listen) to it.'},{t:"Kate phoned last night. She's on holiday.",a:"She's having",h:"(She / have) a great time."},{t:"Andrew started evening classes recently.",a:"He's learning",h:'(He / learn) Japanese.'},{t:"Paul and Sarah have had an argument and now",a:"they're not speaking",alt:["they aren't speaking"],h:'(they / speak) to one another.'},{t:"The situation is already very bad and now",a:"it's getting",h:'(it / get) worse.'},{t:"Tim ... today. He's taken the day off.",a:"isn't working",h:'(work)'},{t:"... for Sophie. Do you know where she is?",a:"I'm looking",h:'(I / look)'},{t:"The washing machine has been repaired.",a:"It's working",h:'(it / work) now.'},{t:"... a new hospital. It will be finished next year.",a:"They're building",h:'(they / build)'},{t:"Ben is a student, but he's not very happy.",a:"He isn't enjoying",h:'(He / enjoy) his course.'},{t:"Look at those clouds.",a:"The weather is changing",h:'(The weather / change)'},{t:"Dan has been in the same job for a long time.",a:"He's starting",h:'(He / start) to get bored.'}]},
+'2.1':{type:'fill',verbs:['cause(s)','close(s)','connect(s)','go(es)','live(s)','speak(s)','take(s)'],items:[
+ {t:'Tanya ... German very well.',a:'speaks'},{t:'Ben and Jack ... to the same school.',a:'go'},
+ {t:'Bad driving ... many accidents.',a:'causes'},{t:"The museum ... at 4 o'clock on Sundays.",a:'closes'},
+ {t:'My parents ... in a very small flat.',a:'live'},{t:'The Olympic Games ... place every four years.',a:'take'},
+ {t:'The Panama Canal ... the Atlantic and Pacific oceans.',a:'connects'}]},
+'2.2':{type:'fill',items:[{t:'Julia ... tea very often.',a:"doesn't drink",h:'(not / drink)'},{t:'What time ... here?',a:'do the banks close',h:'(the banks / close)'},{t:'I have a car, but I ... it much.',a:"don't use",h:'(not / use)'},{t:'Where ... ? Is she Spanish?',a:'does Maria come',h:'(Maria / come)'},{t:"'What ... ?' 'I'm an electrician.'",a:'do you do',h:'(you / do)'},{t:'Look at this sentence. What ... ?',a:'does this word mean',h:'(this word / mean)'},{t:"David isn't very fit. He ... any sport.",a:"doesn't do",h:'(not / do)'},{t:'It ... me an hour to get to work. How long ... you?',a:'takes ... does it take',h:'(it / take)'}]},
+'2.3':{type:'fill',verbs:['believe','eat','flow','go','grow','make','rise','tell','translate'],items:[
+ {t:'The earth ... round the sun.',a:'goes'},{t:'Rice ... in cold climates.',a:"doesn't grow"},
+ {t:'The sun ... in the east.',a:'rises'},{t:'Bees ... honey.',a:'make'},
+ {t:'Vegetarians ... meat.',a:"don't eat"},{t:'An atheist ... in God.',a:"doesn't believe"},
+ {t:'An interpreter ... from one language into another.',a:'translates'},
+ {t:'Liars are people who ... the truth.',a:"don't tell"},{t:'The River Amazon ... into the Atlantic Ocean.',a:'flows'}]},
+'2.4':{type:'fill',items:[{t:'You know Lisa plays tennis. Ask how often.',a:'How often do you play tennis?'},{t:"Perhaps Lisa's sister plays tennis too. Ask Lisa.",a:'Does your sister play tennis?'},{t:'Lisa goes to the cinema a lot. Ask how often.',a:'How often do you go to the cinema?'},{t:"Lisa's brother works. Ask what he does.",a:'What does your brother do?'},{t:"You're not sure whether Lisa speaks Spanish. Ask.",a:'Does Lisa speak Spanish?'},{t:"You don't know where Lisa's grandparents live. Ask.",a:'Where do your grandparents live?'}]},
+'2.5':{type:'fill',verbs:['I agree','I apologise','I insist','I promise','I recommend','I suggest'],items:[
+ {t:'Mr Evans is not in the office today. ... you try calling him tomorrow.',a:'I suggest'},
+ {t:"I won't tell anybody what you said. ...",a:'I promise'},
+ {t:'(in a restaurant) You must let me pay for the meal. ...',a:'I insist'},
+ {t:"... for what I said. I shouldn't have said it.",a:'I apologise'},
+ {t:'The new restaurant in Baker Street is very good. ... it.',a:'I recommend'},
+ {t:"I think you're absolutely right. ... with you.",a:'I agree'}]},
+'3.1':{type:'fill',items:[{t:'Water boils at 100 degrees Celsius.',a:'OK'},{t:'How often are you going to the cinema?',a:'do you go'},{t:'Ben tries to find a job, but no luck yet.',a:'is trying'},{t:'Martina is phoning her mother every day.',a:'phones'},{t:'The moon goes round the earth in about 27 days.',a:'OK'},{t:'What do they talk about?',a:'are they talking'},{t:'What do you do in your spare time?',a:'OK'},{t:"Sarah is a vegetarian. She doesn't eat meat.",a:'OK'},{t:'I must go now. It gets late.',a:'is getting'},{t:"'OK, I come.'",a:"I'm coming"},{t:"He's always starting work on time.",a:'always starts'},{t:"They're always arguing.",a:'OK'}]},
+'3.2':{type:'fill',items:[{t:'a) I ... hungry in the afternoon.',a:'usually get',h:'(I / usually / get)'},{t:"b) ... hungry. Let's eat.",a:"I'm getting",h:'(I / get)'},{t:"a) ... to the radio? 'No, turn it off.'",a:'Are you listening',h:'(you / listen)'},{t:'b) ... to the radio a lot?',a:'Do you listen',h:'(you / listen)'},{t:'a) The River Nile ... into the Mediterranean.',a:'flows',h:'(flow)'},{t:'b) The river ... very fast today.',a:'is flowing',h:'(flow)'},{t:"a) I'm not very active. I ... any sport.",a:"don't do",h:'(I / not / do)'},{t:'b) What ... at weekends?',a:'do you usually do',h:'(you / usually / do)'},{t:"a) Rachel is in New York now. She ... at the Park Hotel.",a:"is staying",h:'(She / stay)'},{t:"b) She ... there when she's in New York.",a:'always stays',h:'(She / always / stay)'}]},
+'3.3':{type:'fill',items:[{t:'Why are all these people here? What ...?',a:"What's happening",h:'(What / happen)'},{t:'Julia is good at languages. She ... four languages.',a:'speaks',h:'(She / speak)'},{t:'Are you ready yet? ... for you?',a:'Is everybody waiting',h:'(Everybody / wait)'},{t:"I've never heard this word. How ... it?",a:'do you pronounce',h:'(you / pronounce)'},{t:"Kate ... this week. She's on holiday.",a:"isn't working",h:'(not / work)'},{t:'I think my English ... slowly.',a:'is improving',h:'(improve)'},{t:'Nicola ... in Manchester.',a:'lives',h:'(live)'},{t:'Can we stop walking soon? I ... tired.',a:"am starting",h:'(I / start)'},{t:'Sam and Tina are in Madrid now. They ... a friend.',a:"are visiting",h:'(They / visit)'},{t:"'What ... ?' 'He's an architect.'",a:'does your father do',h:'(your father / do)'},{t:'Most days ... so long.',a:"it doesn't take",h:'(it / not / take)'},{t:'I ... to drive. My father ... me.',a:"am learning ... is teaching",h:'(I / learn) (teach)'}]},
+'3.4':{type:'fill',items:[{t:"A: I've lost my keys again. B: ...",a:"You're always losing your keys"},{t:'A: The car has broken down again. B: It ...',a:"'s always breaking down"},{t:"A: You've made the same mistake again. B: I ...",a:"'m always making the same mistake"},{t:"A: I've left my phone at home again. B: You ...",a:"'re always leaving your phone at home"}]}
+};
+function fillRows(id,items){return items.map((it,i)=>`
+ <div class="fill-row"><span class="fill-num">${i+1}</span><div style="flex:2;font-size:13px;color:var(--text-secondary)">${it.q||it.t||''}</div></div>
+ <div class="fill-row" style="padding-top:0"><span class="fill-num" style="visibility:hidden">·</span>
+ <input type="text" class="fill-input" data-ex="${id}" data-idx="${i}" placeholder="..." autocomplete="off">
+ <span class="fill-hint">${it.h||''}</span></div>`).join('')}
+function fillCard(id,title,desc,items,verbBank,imgs){
+ return `<div class="exercise-card"><div class="exercise-header"><div class="exercise-num">${id}</div>
+ <div class="exercise-title"><h3>${title}</h3><p>${desc}</p></div></div>
+ ${verbBank?`<div class="verb-bank2" style="margin-bottom:14px">${verbBank.map(v=>`<span class="vchip" style="cursor:default">${v}</span>`).join('')}</div>`:''}
+ ${imgs?`<div class="exercise-images">${imgs.map((s,i)=>`<div class="exercise-image"><div class="img-num">${i+1}</div>${SVG[s]}</div>`).join('')}</div>`:''}
+ ${fillRows(id,items)}
+ <button class="show-answer-btn" onclick="toggleAnswer('ans${id.replace('.','_')}')">نمایش پاسخ / Show Answer</button>
+ <div class="answer-reveal" id="ans${id.replace('.','_')}">${items.map((it,i)=>`<div class="ans-item"><span class="ans-num">${i+1}.</span> ${it.a}</div>`).join('')}</div></div>`}
+function matchCard(id,title,desc,d){
+ const L=d.left.map((s,i)=>`<div class="match-item" data-side="left" data-idx="${i}">${i+1}. ${s}</div>`).join('');
+ const R=d.right.map((s,i)=>`<div class="match-item" data-side="right" data-idx="${i}">${String.fromCharCode(97+i)}. ${s}</div>`).join('');
+ const ans=Object.keys(d.pairs).map(k=>`<div class="ans-item"><span class="ans-num">${+k+1}.</span> ${String.fromCharCode(97+d.pairs[k])}</div>`).join('');
+ return `<div class="exercise-card"><div class="exercise-header"><div class="exercise-num">${id}</div>
+ <div class="exercise-title"><h3>${title}</h3><p>${desc}</p></div></div>
+ <div class="match-container"><div class="match-col">${L}</div><div class="match-connector">⟷</div><div class="match-col">${R}</div></div>
+ <button class="show-answer-btn" onclick="toggleAnswer('ans${id.replace('.','_')}')">نمایش پاسخ / Show Answer</button>
+ <div class="answer-reveal" id="ans${id.replace('.','_')}">${ans}</div></div>`}
+function toggleAnswer(id){document.getElementById(id).classList.toggle('show')}
+
+/* ===== UNIT RENDERERS ===== */
+function renderUnit1(){return `
+<div class="lesson-card"><div class="lesson-header"><div class="unit-badge"><span class="big">1</span><span>UNIT</span></div>
+<div class="lesson-title"><h1>Present continuous (I am doing)</h1><div class="subtitle">حال استمراری - کاری که همین الان در جریان است</div></div></div>
+<div class="section"><div class="section-header"><div class="section-letter">A</div><div class="section-title">Study this example situation</div></div>
+<div class="section-content">
+<div class="example-box"><div class="en">Sarah is in her car. She is on her way to work.<br>She's <mark>driving</mark> to work. (= She is driving ...)</div><div class="fa">سارا در ماشینش است و دارد رانندگی می‌کند - همین الان، در لحظه صحبت.</div></div>
+<p dir="ltr">This means: she is driving now, at the time of speaking. The action is not finished.</p>
+<p dir="ltr" style="margin-top:10px"><span class="verb-form">am/is/are</span> + <span class="verb-form">-ing</span> = <b>present continuous</b>:</p>
+<div class="grammar-table"><div class="cell header">I</div><div class="cell header">am</div><div class="cell header">(= I'm)</div>
+<div class="verb-list"><div>driving</div><div>working</div><div>doing etc.</div></div>
+<div class="cell">he/she/it</div><div class="cell">is</div><div class="cell">(= he's etc.)</div>
+<div class="cell">we/you/they</div><div class="cell">are</div><div class="cell">(= we're etc.)</div></div>
+<div class="image-container">${SVG.sarah_car}</div>
+<div class="example-box"><div class="en" style="font-weight:700">مثال‌های بیشتر / More examples:</div></div>
+<ul class="example-list"><li><span class="en">Look! The bus <b>is coming</b>. 🚌</span></li><li><span class="en">I <b>am reading</b> a great book right now. 📖</span></li><li><span class="en">They <b>are playing</b> football in the park. ⚽</span></li><li><span class="en">She <b>is cooking</b> dinner for her family. 🍳</span></li><li><span class="en">The children <b>are sleeping</b> quietly. 😴</span></li></ul>
+</div></div>
+<div class="section"><div class="section-header"><div class="section-letter">B</div><div class="section-title">I am doing = started but not finished (in the middle of it)</div></div>
+<div class="section-content">
+<ul class="example-list"><li><span class="en">Please don't make so much noise. <b>I'm trying</b> to work. <span class="wrong">(not try)</span></span></li><li><span class="en">'Where's Mark?' '<b>He's having</b> a shower.' <span class="wrong">(not He has)</span></span></li><li><span class="en">Let's go out now. It <b>isn't raining</b> any more.</span></li><li><span class="en">How's your new job? <b>Are you enjoying</b> it?</span></li><li><span class="en">What's all that noise? What's <b>going on</b>? / What's <b>happening</b>?</span></li></ul>
+<p dir="ltr" style="margin-top:12px">Sometimes the action is <i>not</i> happening at the time of speaking:</p>
+<div class="image-container">${SVG.steve_phone}</div>
+<p dir="ltr">Steve says <b>'I'm reading ...'</b> but he is <i>not</i> reading the book at the time of speaking. He has started it and is in the middle of it.</p>
+<ul class="example-list"><li><span class="en">Kate wants to work in Italy, so she's <b>learning</b> Italian.</span></li><li><span class="en">Some friends of mine are <b>building</b> their own house.</span></li></ul>
+<div class="example-box"><div class="en" style="font-weight:700">مثال‌های بیشتر / More examples:</div></div>
+<ul class="example-list"><li><span class="en">I <b>am studying</b> medicine at university. 🎓</span></li><li><span class="en">She <b>is writing</b> a novel this year. ✍️</span></li><li><span class="en">They <b>are renovating</b> their kitchen. 🔨</span></li><li><span class="en">He <b>is training</b> for the marathon. 🏃</span></li></ul>
+</div></div>
+<div class="section"><div class="section-header"><div class="section-letter">C</div><div class="section-title">with today / this week / this year (periods around now)</div></div>
+<div class="section-content">
+<ul class="example-list"><li><span class="en">A: You're <b>working</b> hard <b>today</b>. <span class="wrong">(not You work hard today)</span></span></li><li><span class="en">B: Yes, I have a lot to do.</span></li><li><span class="en">The company I work for <b>isn't doing</b> so well <b>this year</b>.</span></li></ul>
+<div class="example-box"><div class="en" style="font-weight:700">مثال‌های بیشتر / More examples:</div></div>
+<ul class="example-list"><li><span class="en">I <b>am reading</b> three books <b>this month</b>. 📚</span></li><li><span class="en">She <b>is staying</b> with her parents <b>this week</b>. 🏠</span></li><li><span class="en">We <b>are saving</b> money <b>this year</b> for a new car. 💰</span></li></ul>
+</div></div>
+<div class="section"><div class="section-header"><div class="section-letter">D</div><div class="section-title">A change that has started to happen</div></div>
+<div class="section-content">
+<div class="verb-groups"><div class="verb-group">getting, becoming<br>starting, beginning</div><div class="verb-group">changing, improving<br>increasing, rising, falling, growing</div></div>
+<ul class="example-list"><li><span class="en">Is your English <b>getting</b> better? <span class="wrong">(not Does ... get)</span></span></li><li><span class="en">The population of the world <b>is increasing</b> very fast.</span></li><li><span class="en">At first I didn't like my job, but I'm <b>starting</b> to enjoy it now.</span></li></ul>
+<div class="example-box"><div class="en" style="font-weight:700">مثال‌های بیشتر / More examples:</div></div>
+<ul class="example-list"><li><span class="en">The weather <b>is getting</b> warmer. 🌡️</span></li><li><span class="en">Your pronunciation <b>is improving</b> every day. 🗣️</span></li><li><span class="en">The cost of living <b>is rising</b> quickly. 💸</span></li><li><span class="en">Technology <b>is changing</b> our lives rapidly. 💻</span></li></ul>
+</div></div>
+<div class="live-clock"><div class="time" id="liveTime">--:--:--</div><div class="date" id="liveDate">--</div><div class="sentence">Right now, you <span class="verb">are studying</span> English grammar. 📚</div></div>
+<div class="section"><div class="section-header"><div class="section-letter" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)">3D</div><div class="section-title">صحنه تعاملی - هر جمله، یک کنش</div></div>
+<div class="section-content">
+<p dir="ltr">Click a chip: the actor walks in and performs the action. 🖱️ Drag = rotate · Wheel = zoom · Double-click = reset view</p>
+<div class="stage-chips" id="stageChips"></div>
+<div class="scene-3d-container" id="scene3d"><div class="scene-3d-overlay">🎮 Drag = rotate · Wheel = zoom · DblClick = reset</div></div>
+<div class="stage-cap"><span id="stageCapEn"></span></div>
+<div class="stage-cap-fa" id="stageCapFa" hidden></div>
+<div class="stage-tools"><button id="btnAuto">▶️ Auto</button><button id="btnFA">🌐 فارسی</button></div>
+</div></div></div>
+${fillCard('1.1',"What's happening in the pictures?",'Choose from these verbs:',EX['1.1'].items,EX['1.1'].verbs,EX['1.1'].imgs)}
+${matchCard('1.2','Match the sentences','The sentences on the right follow those on the left.',EX['1.2'])}
+${fillCard('1.3','Write questions','Use the present continuous.',EX['1.3'].items)}
+${fillCard('1.4','Put the verb into the correct form','positive (I\'m doing) or negative (I\'m not doing)',EX['1.4'].items)}`}
+function renderUnit2(){return `
+<div class="lesson-card"><div class="lesson-header"><div class="unit-badge"><span class="big">2</span><span>UNIT</span></div>
+<div class="lesson-title"><h1>Present simple (I do)</h1><div class="subtitle">حال ساده - عادت‌ها و حقایق کلی</div></div></div>
+<div class="section"><div class="section-header"><div class="section-letter">A</div><div class="section-title">Study this example situation</div></div>
+<div class="section-content">
+<div class="image-container">${SVG.alex_bed}</div>
+<div class="example-box"><div class="en">Alex is a bus driver, but now he is in bed asleep.<br>He is not driving a bus. (He is asleep.)<br>but He <mark>drives</mark> a bus. He is a bus driver.</div><div class="fa">الکس راننده اتوبوس است - نه یعنی الان رانندگی می‌کند، یعنی شغل او این است.</div></div>
+<div class="grammar-table" style="grid-template-columns:auto auto auto"><div class="cell">I/we/you/they</div><div class="cell header">drive / work / do</div><div class="cell">etc.</div>
+<div class="cell">he/she/it</div><div class="cell header">drives / works / does</div><div class="cell">etc.</div></div>
+</div></div>
+<div class="section"><div class="section-header"><div class="section-letter">B</div><div class="section-title">Things in general / repeated / always true</div></div>
+<div class="section-content">
+<ul class="example-list"><li><span class="en">Nurses <b>look</b> after patients in hospitals.</span></li><li><span class="en">I usually <b>go</b> away at weekends.</span></li><li><span class="en">The earth <b>goes</b> round the sun.</span></li><li><span class="en">The cafe <b>opens</b> at 7.30 in the morning.</span></li></ul>
+<div class="verb-groups"><div class="verb-group">I <b>work</b> · but · he <b>works</b><br>they <b>teach</b> · but · my sister <b>teaches</b></div><div class="verb-group">you <b>go</b> · but · it <b>goes</b><br>I <b>have</b> · but · he <b>has</b></div></div>
+<p dir="ltr">For spelling (-s or -es), see Appendix 6.</p>
+<div class="example-box"><div class="en" style="font-weight:700">مثال‌های بیشتر / More examples:</div></div>
+<ul class="example-list"><li><span class="en">Water <b>boils</b> at 100 degrees Celsius. 💧</span></li><li><span class="en">Banks <b>open</b> at 9 o'clock in Iran. 🏦</span></li><li><span class="en">My father <b>watches</b> the news every night. 📺</span></li><li><span class="en">Cats <b>hate</b> getting wet. 🐱</span></li></ul>
+</div></div>
+<div class="section"><div class="section-header"><div class="section-letter">C</div><div class="section-title">do / does for questions and negatives</div></div>
+<div class="section-content">
+<div class="grammar-table" style="grid-template-columns:auto auto auto"><div class="cell header">do</div><div class="cell">I/we/you/they</div><div class="cell">work? / drive? / do?</div>
+<div class="cell header">does</div><div class="cell">he/she/it</div><div class="cell"></div>
+<div class="cell">I/we/you/they<br>he/she/it</div><div class="cell header">don't<br>doesn't</div><div class="cell">work / drive / do</div></div>
+<ul class="example-list"><li><span class="en">I come from Canada. Where <b>do</b> you <b>come</b> from?</span></li><li><span class="en">I <b>don't go</b> away very often.</span></li><li><span class="en">What <b>does</b> this word <b>mean</b>? <span class="wrong">(not What means ...)</span></span></li><li><span class="en">Rice <b>doesn't grow</b> in cold climates.</span></li></ul>
+<p dir="ltr" style="margin-top:10px"><b>do</b> can also be the main verb:</p>
+<ul class="example-list"><li><span class="en">'What <b>do</b> you <b>do</b>?' 'I work in a shop.'</span></li><li><span class="en">He's always so lazy. He <b>doesn't do</b> anything to help.</span></li></ul>
+</div></div>
+<div class="section"><div class="section-header"><div class="section-letter">D</div><div class="section-title">How often: every morning / usually / always ...</div></div>
+<div class="section-content">
+<ul class="example-list"><li><span class="en">I <b>get up</b> at 8 o'clock <b>every morning</b>.</span></li><li><span class="en"><b>How often do</b> you <b>go</b> to the dentist?</span></li><li><span class="en">Julie <b>doesn't drink</b> tea <b>very often</b>.</span></li><li><span class="en">Robert usually <b>goes</b> away <b>two or three times a year</b>.</span></li></ul>
+<div class="example-box"><div class="en" style="font-weight:700">🛠️ Habit Builder - جمله عادت خودت را بساز:</div>
+<div class="habit-form">
+<select id="hbSubj"><option value="I">I</option><option value="you">You</option><option value="we">We</option><option value="they">They</option><option value="he">He</option><option value="she">She</option><option value="it">It</option></select>
+<input type="text" id="hbVerb" placeholder="verb (e.g. watch / study / go)">
+<select id="hbFreq"><option>every day</option><option>every morning</option><option>at weekends</option><option>twice a week</option><option>usually</option><option>often</option><option>never</option></select>
+<button class="show-answer-btn" style="margin:0" onclick="buildHabit()">بساز جمله ✨</button>
+</div>
+<div class="habit-out" id="hbOut"></div>
+<div class="fa" style="font-size:12px;margin-top:6px">💡 قانون: برای he/she/it به فعل <b>-s</b> یا <b>-es</b> اضافه می‌شود (watch→watches، study→studies، go→goes).</div></div>
+</div></div>
+<div class="section"><div class="section-header"><div class="section-letter">E</div><div class="section-title">I promise / I apologise / I suggest ... (performative verbs)</div></div>
+<div class="section-content">
+<div class="example-box" style="border-color:var(--accent-warning)"><div class="fa" style="font-size:14px">🔑 <b>نکته کلیدی به فارسی:</b> این افعال «کنشی-گفتاری» هستند؛ یعنی <b>خودِ گفتنِ جمله = انجامِ عمل</b>. وقتی می‌گویید <span class="verb-form">I promise</span>، در همان لحظه دارید قول می‌دهید. به همین دلیل با حال ساده می‌آید: <span class="wrong">(not I am promising)</span></div></div>
+<ul class="example-list"><li><span class="en">I <b>promise</b> I won't be late. <span class="wrong">(not I'm promising)</span></span></li><li><span class="en">'What do you <b>suggest</b> I do?' 'I <b>suggest</b> that you ...'</span></li></ul>
+<p dir="ltr" style="margin-top:10px">In the same way: <span class="verb-form">I apologise</span> · <span class="verb-form">I advise</span> · <span class="verb-form">I insist</span> · <span class="verb-form">I agree</span> · <span class="verb-form">I refuse</span></p>
+<div class="example-box"><div class="en" style="font-weight:700">مثال‌های بیشتر / More examples:</div></div>
+<ul class="example-list"><li><span class="en">I <b>apologise</b> for the delay. 🙏</span></li><li><span class="en">I <b>insist</b> on paying for dinner. 💳</span></li><li><span class="en">I <b>refuse</b> to argue about it. 🚫</span></li><li><span class="en">I <b>agree</b> with your opinion. ✅</span></li></ul>
+</div></div></div>
+${fillCard('2.1','Complete the sentences','using the following verbs:',EX['2.1'].items,EX['2.1'].verbs)}
+${fillCard('2.2','Put the verb into the correct form','',EX['2.2'].items)}
+${fillCard('2.3','Complete the sentences','Sometimes you need the negative.',EX['2.3'].items,EX['2.3'].verbs)}
+${fillCard('2.4','Ask Lisa questions','Write the questions.',EX['2.4'].items)}
+${fillCard('2.5','Complete using the following','',EX['2.5'].items,EX['2.5'].verbs)}`}
+function renderUnit3(){return `
+<div class="lesson-card"><div class="lesson-header"><div class="unit-badge"><span class="big">3</span><span>UNIT</span></div>
+<div class="lesson-title"><h1>Present continuous and present simple 1</h1><div class="subtitle">(I am doing and I do) - مقایسه دو زمان</div></div></div>
+<div class="section"><div class="section-header"><div class="section-letter">A</div><div class="section-title">Compare - با دکمه‌ها تفاوت را ببینید</div></div>
+<div class="section-content">
+<div class="tl-toggle"><button class="tl-btn on" id="tlNow" onclick="tlSet('now')">now (اکنون)</button><button class="tl-btn" id="tlAlways" onclick="tlSet('always')">always / every day (همیشه)</button></div>
+<div class="timeline-wrap">
+<div class="tl-col hot" id="tlCont"><h4>present continuous (I am doing)</h4>
+<p dir="ltr" style="font-size:13px">For things happening at or around the time of speaking. The action is not complete.</p>
+<div class="tl-bar"><div class="now-dot"></div></div><div class="tl-labels"><span>past</span><span>now</span><span>future</span></div>
+<ul class="example-list"><li><span class="en">The water <b>is boiling</b>. Be careful.</span></li><li><span class="en">It <b>isn't raining</b> now.</span></li><li><span class="en">I'm <b>getting</b> hungry.</span></li></ul>
+<p dir="ltr" style="font-size:12px;margin-top:8px"><i>temporary:</i> I'm <b>living</b> with some friends until I find a place of my own.</p></div>
+<div class="tl-col" id="tlSimp"><h4>present simple (I do)</h4>
+<p dir="ltr" style="font-size:13px">For things in general or things that happen repeatedly.</p>
+<div class="tl-bar"><div class="always-arrow"></div></div><div class="tl-labels"><span>past</span><span>now</span><span>future</span></div>
+<ul class="example-list"><li><span class="en">Water <b>boils</b> at 100 degrees Celsius.</span></li><li><span class="en">It <b>doesn't rain</b> much in summer.</span></li><li><span class="en">I always <b>get</b> hungry in the afternoon.</span></li></ul>
+<p dir="ltr" style="font-size:12px;margin-top:8px"><i>permanent:</i> My parents <b>live</b> in London. They have lived there all their lives.</p></div>
+</div></div></div>
+<div class="section"><div class="section-header"><div class="section-letter">B</div><div class="section-title">I always do and I'm always doing</div></div>
+<div class="section-content">
+<p dir="ltr"><b>I always do</b> = I do it every time:</p>
+<ul class="example-list"><li><span class="en">I <b>always go</b> to work by car. <span class="wrong">(not I'm always going)</span></span></li></ul>
+<p dir="ltr" style="margin-top:10px"><b>I'm always doing</b> = I do it too often, more than normal (complaint):</p>
+<div class="image-container">${SVG.keys_svg}</div>
+<div class="keys-stage"><span class="person">🧍</span><span class="key">🔑</span><span class="key k2">🔑</span><span class="key k3">🔑</span></div>
+<div class="keys-caption">I'm always losing my keys! (= I lose them too often)</div>
+<ul class="example-list"><li><span class="en">Paul is never satisfied. He's <b>always complaining</b>.</span></li><li><span class="en">You're <b>always looking</b> at your phone. Don't you have anything else to do?</span></li></ul>
+<div class="example-box"><div class="en" style="font-weight:700">مثال‌های بیشتر / More examples:</div></div>
+<ul class="example-list"><li><span class="en">She's <b>always interrupting</b> me! 😤</span></li><li><span class="en">That dog is <b>always barking</b> at night. 🐕</span></li><li><span class="en">I <b>always brush</b> my teeth before bed. 🪥</span></li></ul>
+</div></div></div>
+${fillCard('3.1','Are the underlined verbs OK?','Correct them where necessary.',EX['3.1'].items)}
+${fillCard('3.2','Present continuous or present simple?','',EX['3.2'].items)}
+${fillCard('3.3','Put the verb into the correct form','',EX['3.3'].items)}
+${fillCard('3.4',"Finish B's sentences",'Use always + -ing.',EX['3.4'].items)}`}
+const GAME_VERBS=[{v:'like',s:1},{v:'run',s:0},{v:'know',s:1},{v:'eat',s:0},{v:'want',s:1},{v:'play',s:0},{v:'believe',s:1},{v:'sleep',s:0},{v:'understand',s:1},{v:'write',s:0},{v:'seem',s:1},{v:'drive',s:0},{v:'prefer',s:1},{v:'rain',s:0},{v:'belong',s:1},{v:'work',s:0},{v:'contain',s:1},{v:'cook',s:0},{v:'remember',s:1},{v:'dance',s:0}];
+function renderUnit4(){return `
+<div class="lesson-card"><div class="lesson-header"><div class="unit-badge"><span class="big">4</span><span>UNIT</span></div>
+<div class="lesson-title"><h1>Present continuous and present simple 2</h1><div class="subtitle">افعال State و افعال Action</div></div></div>
+<div class="section"><div class="section-header"><div class="section-letter">A</div><div class="section-title">State verbs are not normally used in the continuous</div></div>
+<div class="section-content">
+<p dir="ltr">We use continuous forms (I'm waiting, it's raining) for actions that have started but not finished. But verbs like <span class="verb-form">know</span> and <span class="verb-form">like</span> are not normally continuous:</p>
+<div class="example-box"><div class="en">We say 'I <b>know</b>', 'they <b>like</b>'. <span class="wrong">(not I am knowing / they are liking)</span></div></div>
+<div class="verb-groups"><div class="verb-group">like · want · need · prefer<br>know · realise · understand · recognise<br>believe · suppose · remember · mean</div><div class="verb-group">belong · fit · contain · consist · seem</div></div>
+<ul class="example-list"><li><span class="en">I'm hungry. I <b>want</b> something to eat. <span class="wrong">(not I'm wanting)</span></span></li><li><span class="en"><b>Do</b> you <b>understand</b> what I <b>mean</b>?</span></li><li><span class="en">Anna <b>doesn't seem</b> very happy right now.</span></li></ul>
+</div></div>
+<div class="section"><div class="section-header"><div class="section-letter">B</div><div class="section-title">think: believe vs consider</div></div>
+<div class="section-content">
+<p dir="ltr">When <b>think</b> means 'believe / have an opinion' → <b>simple</b>:</p>
+<ul class="example-list"><li><span class="en">I <b>think</b> Mary is Canadian, but I'm not sure. <span class="wrong">(not I'm thinking)</span></span></li><li><span class="en">What do you <b>think</b> of my idea?</span></li></ul>
+<p dir="ltr" style="margin-top:10px">When <b>think</b> means 'consider' → <b>continuous</b> possible:</p>
+<ul class="example-list"><li><span class="en">I'm <b>thinking</b> about what happened.</span></li><li><span class="en">Nicky is <b>thinking</b> of giving up her job.</span></li></ul>
+<div class="example-box" style="border-color:var(--accent-warning)"><div class="fa" style="font-weight:700">🎯 چالش think: کدام یعنی «الان دارد در نظر می‌گیرد»؟ روی کارت درست کلیک کن:</div>
+<div class="think-cards"><div class="think-card" onclick="thinkPick(this,false)">I think it's a good idea.</div><div class="think-card" onclick="thinkPick(this,true)">I'm thinking about the problem.</div></div>
+<div id="thinkFb" style="font-size:13px;text-align:center"></div></div>
+</div></div>
+<div class="section"><div class="section-header"><div class="section-letter">C</div><div class="section-title">see · hear · smell · taste · look · feel</div></div>
+<div class="section-content">
+<ul class="example-list"><li><span class="en"><b>Do</b> you <b>see</b> that man over there? <span class="wrong">(not are you seeing)</span></span></li><li><span class="en">The room <b>smells</b>. Let's open a window.</span></li><li><span class="en">This soup <b>doesn't taste</b> very good.</span></li></ul>
+<p dir="ltr" style="margin-top:10px">For how somebody looks/feels now, simple or continuous both work:</p>
+<ul class="example-list"><li><span class="en">You <b>look</b> well today. / You<b>'re looking</b> well today.</span></li><li><span class="en">How <b>do</b> you <b>feel</b> now? / How <b>are</b> you <b>feeling</b> now?</span></li><li><span class="en"><i>but:</i> I usually <b>feel</b> tired in the morning. <span class="wrong">(not I'm usually feeling)</span></span></li></ul>
+</div></div>
+<div class="section"><div class="section-header"><div class="section-letter">D</div><div class="section-title">am/is/are being = behaving now (not personality)</div></div>
+<div class="section-content">
+<ul class="example-list"><li><span class="en">I can't understand why he's <b>being</b> so selfish.</span></li><li><span class="en">'The path is icy. Don't slip.' 'Don't worry. I'm <b>being</b> very careful.'</span></li></ul>
+<p dir="ltr" style="margin-top:10px">Compare:</p>
+<ul class="example-list"><li><span class="en">He never thinks about other people. He<b>'s</b> very selfish. (general)</span></li><li><span class="en">I don't like to take risks. I<b>'m</b> a very careful person.</span></li><li><span class="en">Sam <b>is</b> ill. <span class="wrong">(not is being ill)</span></span></li><li><span class="en"><b>Are</b> you tired? <span class="wrong">(not Are you being tired)</span></span></li></ul>
+</div></div>
+<div class="section"><div class="section-header"><div class="section-letter" style="background:linear-gradient(135deg,#10b981,#06b6d4)">🎮</div><div class="section-title">بازی: State یا Action؟</div></div>
+<div class="section-content">
+<p>روی هر فعل کلیک کن، سپس آن را در سبد درست بگذار:</p>
+<div class="verb-bank2" id="gameBank">${GAME_VERBS.map((g,i)=>`<span class="vchip" data-i="${i}" onclick="gameSel(this)">${g.v}</span>`).join('')}</div>
+<div class="game-zones">
+<div class="drop-zone" id="zoneState" onclick="gameDrop(1)"><h4>🧠 STATE (حالت - بدون continuous)</h4></div>
+<div class="drop-zone" id="zoneAction" onclick="gameDrop(0)"><h4>🏃 ACTION (کنش - با continuous)</h4></div>
+</div>
+<div class="game-score" id="gameScore">امتیاز: 0 / ${GAME_VERBS.length}</div>
+<button class="show-answer-btn" onclick="gameReset()">شروع دوباره 🔄</button>
+</div></div></div>
+<div class="exercise-card"><div class="exercise-header"><div class="exercise-num">4.x</div>
+<div class="exercise-title"><h3>تمرین‌های کتاب یونیت 4</h3><p>به زودی با ارسال تصویر صفحه تمرین‌ها اضافه می‌شود. فعلاً با بازی بالا تمرین کنید! 🎮</p></div></div></div>`}
+function renderPlaceholder(info){return `
+<div class="lesson-card"><div class="lesson-header"><div class="unit-badge"><span class="big">${info.unit.id}</span><span>UNIT</span></div>
+<div class="lesson-title"><h1>${info.unit.title}</h1><div class="subtitle">${info.category} · Page ${info.unit.pages}</div></div></div>
+<div class="section"><div class="section-content" style="text-align:center;padding:40px 20px">
+<div style="font-size:64px;margin-bottom:16px">🚧</div>
+<h2 style="color:var(--text-primary);margin-bottom:12px">این یونیت به زودی اضافه می‌شود</h2>
+<p style="color:var(--text-secondary)">This unit content will be added soon.<br>لطفاً تصویر صفحات این یونیت را ارسال کنید.</p>
+</div></div></div>`}
+
+/* ===== HELPERS ===== */
+function thirdPerson(v){v=v.trim().toLowerCase();if(/(s|sh|ch|x|z|o)$/.test(v))return v+'es';if(/[^aeiou]y$/.test(v))return v.slice(0,-1)+'ies';return v+'s'}
+function buildHabit(){const s=document.getElementById('hbSubj').value,v=document.getElementById('hbVerb').value.trim(),f=document.getElementById('hbFreq').value;
+ if(!v){showToast('فعل را وارد کنید','error');return}
+ const verb=(s==='he'||s==='she'||s==='it')?thirdPerson(v):v;
+ const out=document.getElementById('hbOut');out.textContent=`${s.charAt(0).toUpperCase()+s.slice(1)} ${verb} ${f}.`;out.classList.add('show');showToast('جمله ساخته شد ✨','success')}
+function tlSet(m){document.getElementById('tlNow').classList.toggle('on',m==='now');document.getElementById('tlAlways').classList.toggle('on',m==='always');
+ document.getElementById('tlCont').classList.toggle('hot',m==='now');document.getElementById('tlSimp').classList.toggle('hot',m==='always')}
+function thinkPick(el,ok){document.querySelectorAll('.think-card').forEach(c=>c.classList.remove('right','wrongpick'));
+ el.classList.add(ok?'right':'wrongpick');
+ document.getElementById('thinkFb').innerHTML=ok?'✅ درست! <b>I\'m thinking</b> = الان دارم در نظر می‌گیرم.':'❌ نه! این یعنی «به عقیده من». گزینه دیگر درست است.'}
+let gameSelIdx=null,gameScore=0,gameDone=0;
+function gameSel(el){if(el.classList.contains('done'))return;document.querySelectorAll('#gameBank .vchip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');gameSelIdx=+el.dataset.i}
+function gameDrop(zone){if(gameSelIdx===null){showToast('اول یک فعل انتخاب کن','error');return}
+ const g=GAME_VERBS[gameSelIdx];const chip=document.querySelector(`#gameBank .vchip[data-i="${gameSelIdx}"]`);
+ const ok=g.s===zone;const z=document.getElementById(zone?'zoneState':'zoneAction');
+ const tag=document.createElement('span');tag.className='placed '+(ok?'ok':'bad');tag.textContent=g.v;z.appendChild(tag);
+ chip.classList.add('done');chip.classList.remove('sel');
+ if(ok){gameScore++;showToast('✓ '+g.v+' درست!','success')}else showToast('✗ '+g.v+' اشتباه بود','error');
+ gameDone++;document.getElementById('gameScore').textContent=`امتیاز: ${gameScore} / ${GAME_VERBS.length}`;gameSelIdx=null;
+ if(gameDone===GAME_VERBS.length)showToast(gameScore>=16?'🏆 عالی! '+gameScore:'پایان! امتیاز: '+gameScore,'success')}
+function gameReset(){gameScore=0;gameDone=0;gameSelIdx=null;document.getElementById('gameScore').textContent=`امتیاز: 0 / ${GAME_VERBS.length}`;
+ document.querySelectorAll('.drop-zone .placed').forEach(p=>p.remove());
+ document.querySelectorAll('#gameBank .vchip').forEach(c=>c.classList.remove('done','sel'))}
+
+/* ===== ROUTER ===== */
+function renderContent(){
+ if(stage&&STATE.currentUnit!==1){stage.dispose();stage=null}
+ const w=document.getElementById('contentWrapper');const info=findUnit(STATE.currentUnit);
+ if(!info){w.innerHTML='<div class="lesson-card">Not found</div>';return}
+ const map={1:renderUnit1,2:renderUnit2,3:renderUnit3,4:renderUnit4};
+ w.innerHTML=map[info.unit.id]?map[info.unit.id]():renderPlaceholder(info);
+ setTimeout(()=>{const c=document.getElementById('scene3d');if(c&&!stage)stage=initStage(c);bindExercises()},80);
+ updateBreadcrumb();updateNavButtons()}
+function normalize(s){return s.replace(/[^a-z']/gi,'').toLowerCase().replace(/\bim\b/,"i'm").replace(/\bisnt\b/,"isn't").replace(/\barent\b/,"aren't").replace(/\bdont\b/,"don't").replace(/\bdoesnt\b/,"doesn't").replace(/\btheyre\b/,"they're").replace(/\bshes\b/,"she's").replace(/\bhes\b/,"he's").replace(/\bits\b/,"it's").replace(/\bwhats\b/,"what's").replace(/\byoure\b/,"you're")}
+function matchesAns(val,correct){
+ const vn=normalize(val),cn=normalize(correct);
+ if(vn===cn)return true;
+ if(cn.length>=6&&vn.includes(cn))return true;
+ return correct.split(' ... ').some(p=>normalize(p).length>3&&vn.includes(normalize(p)))}
+function checkFill(input){const id=input.dataset.ex,idx=+input.dataset.idx,val=input.value.trim();if(!val)return;
+ const d=EX[id];if(!d)return;const item=d.items[idx];
+ const ok=matchesAns(val,item.a)||(item.alt||[]).some(a=>matchesAns(val,a));
+ input.classList.toggle('correct',ok);input.classList.toggle('wrong',!ok);
+ if(ok){STATE.exerciseAnswers[id+'_'+idx]=true;saveState()}}
+function bindExercises(){
+ document.querySelectorAll('.fill-input').forEach(i=>{i.addEventListener('keypress',e=>{if(e.key==='Enter')checkFill(i)});i.addEventListener('blur',()=>checkFill(i))});
+ let sL=null,sR=null;
+ document.querySelectorAll('.match-item').forEach(it=>{it.addEventListener('click',()=>{
+  if(it.classList.contains('matched'))return;
+  const side=it.dataset.side,idx=+it.dataset.idx;
+  document.querySelectorAll(`.match-item[data-side="${side}"]`).forEach(x=>x.classList.remove('selected'));
+  it.classList.add('selected');
+  if(side==='left')sL=idx;else sR=idx;
+  if(sL!==null&&sR!==null){
+   const id=it.closest('.exercise-card').querySelector('.exercise-num').textContent;const d=EX[id];
+   if(d&&d.pairs[sL]===sR){
+    document.querySelector(`.match-item[data-side="left"][data-idx="${sL}"]`).classList.add('matched');
+    document.querySelector(`.match-item[data-side="right"][data-idx="${sR}"]`).classList.add('matched');
+    showToast('✓ Correct!','success')}
+   else{
+    document.querySelector(`.match-item[data-side="left"][data-idx="${sL}"]`).classList.add('wrong-match');
+    document.querySelector(`.match-item[data-side="right"][data-idx="${sR}"]`).classList.add('wrong-match');
+    setTimeout(()=>document.querySelectorAll('.wrong-match').forEach(x=>x.classList.remove('wrong-match','selected')),500)}
+   sL=null;sR=null}})})}
+function updateNavButtons(){const u=getAllUnits(),i=u.findIndex(x=>x.id===STATE.currentUnit);
+ document.getElementById('btnPrev').disabled=i<=0;document.getElementById('btnNext').disabled=i>=u.length-1}
+document.getElementById('btnPrev').onclick=()=>{const u=getAllUnits(),i=u.findIndex(x=>x.id===STATE.currentUnit);if(i>0){STATE.currentUnit=u[i-1].id;saveState();renderSidebar();renderContent();document.getElementById('main').scrollTop=0}};
+document.getElementById('btnNext').onclick=()=>{const u=getAllUnits(),i=u.findIndex(x=>x.id===STATE.currentUnit);if(i<u.length-1){STATE.currentUnit=u[i+1].id;STATE.progress[STATE.currentUnit]=true;saveState();renderSidebar();renderContent();updateStats();document.getElementById('main').scrollTop=0}};
+function updateClock(){const n=new Date();const t=document.getElementById('liveTime'),d=document.getElementById('liveDate');
+ if(t)t.textContent=n.toLocaleTimeString('en-US',{hour12:false});
+ if(d)d.textContent=n.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}
+function showModal(c){document.getElementById('modalContent').innerHTML=c;document.getElementById('modalOverlay').classList.add('show')}
+function hideModal(){document.getElementById('modalOverlay').classList.remove('show')}
+document.getElementById('modalOverlay').onclick=e=>{if(e.target.id==='modalOverlay')hideModal()};
+document.getElementById('btnTheme').onclick=cycleTheme;
+document.getElementById('btnLang').onclick=toggleLang;
+document.getElementById('btnMenu').onclick=toggleSidebar;
+document.getElementById('btnBackup').onclick=()=>showModal(`<h3>💾 Backup & Restore</h3><p style="color:var(--text-secondary)">پشتیبان‌گیری و بازیابی پیشرفت</p>
+<div class="modal-btns" style="flex-direction:column">
+<button class="modal-btn primary" onclick="exportBackup();hideModal()">📥 دانلود پشتیبان</button>
+<label class="modal-btn" style="display:block;text-align:center;cursor:pointer">📤 بارگذاری پشتیبان<input type="file" accept=".json" style="display:none" onchange="importBackup(this.files[0]);hideModal()"></label>
+<button class="modal-btn" onclick="hideModal()">بستن</button></div>`);
+document.getElementById('btnReset').onclick=()=>showModal(`<h3>🔄 Reset Progress</h3><p style="color:var(--text-secondary)">این عمل قابل بازگشت نیست.</p>
+<div class="modal-btns"><button class="modal-btn danger" onclick="resetProgress();hideModal()">بله، بازنشانی کن</button><button class="modal-btn" onclick="hideModal()">انصراف</button></div>`);
+document.getElementById('searchInput').oninput=e=>renderSidebar(e.target.value);
+document.getElementById('scrollTop').onclick=()=>document.getElementById('main').scrollTo({top:0,behavior:'smooth'});
+document.getElementById('main').onscroll=e=>{document.getElementById('scrollTop').classList.toggle('show',e.target.scrollTop>300)};
+document.getElementById('compareFab').onclick=()=>showModal(`<h3>📊 مقایسه Present Simple و Present Continuous</h3>
+<table class="compare-table"><tr><th>موضوع</th><th>Present Simple (I do)</th><th>Present Continuous (I am doing)</th></tr>
+<tr><td>کاربرد</td><td><span class="en">habits, facts, routines</span>عادت‌ها و حقایق کلی</td><td><span class="en">happening now / around now</span>در جریانِ اکنون</td></tr>
+<tr><td>نشانه زمان</td><td><span class="en">always, usually, every day</span></td><td><span class="en">now, at the moment, today</span></td></tr>
+<tr><td>مثال</td><td><span class="en">I <b>work</b> every day.</span></td><td><span class="en">I <b>am working</b> now.</span></td></tr>
+<tr><td>سوالی</td><td><span class="en"><b>Do</b> you work?</span></td><td><span class="en"><b>Are</b> you working?</span></td></tr>
+<tr><td>منفی</td><td><span class="en">I <b>don't</b> work.</span></td><td><span class="en">I<b>'m not</b> working.</span></td></tr>
+<tr><td>افعال خاص</td><td><span class="en">performative: I promise / I suggest</span></td><td><span class="en">state verbs: know, like, want ...</span></td></tr>
+<tr><td>گلایه</td><td><span class="en">I always do (عادت)</span></td><td><span class="en">I'm always doing (گلایه)</span></td></tr></table>
+<div class="modal-btns"><button class="modal-btn" onclick="hideModal()">بستن</button></div>`);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowLeft')document.getElementById('btnNext').click();
+ if(e.key==='ArrowRight')document.getElementById('btnPrev').click();
+ if(e.key==='Escape')hideModal()});
+function init(){loadState();applyTheme();applyLang();applySidebarPos();
+ renderSidebar();renderContent();updateStats();updateClock();setInterval(updateClock,1000);
+ setTimeout(()=>document.getElementById('loadingScreen').classList.add('hide'),500)}
+init();
+</script>
+</body>
+</html>
